@@ -1,19 +1,19 @@
 # Ist-Zustand
-## 1. Wie macht der Kunde heute sein Geschäft? (Business)
+- 1. Wie macht der Kunde heute sein Geschäft? (Business)
 Frage an den Kunden: Wie sieht der aktuelle Arbeitsablauf/Prozess derzeit aus? Welche Werkzeuge, Programme oder manuellen Schritte (z. B. Excel, Zettel, verschiedene Apps) werden aktuell genutzt?
 
 Selbst beantworten / Dokumentieren: Den aktuellen Ablauf kurz und verständlich zusammenfassen.
 
-## 2. Wo ist das Problem / Bedürfnis?
+- 2. Wo ist das Problem / Bedürfnis?
 Fragen an den Kunden:
 
-## Was funktioniert im aktuellen Ablauf schlecht oder gar nicht?
+- Was funktioniert im aktuellen Ablauf schlecht oder gar nicht?
 
-## Wo geht wertvolle Zeit verloren?
+- Wo geht wertvolle Zeit verloren?
 
-## Welche Fehler passieren häufig?
+- Welche Fehler passieren häufig?
 
-## Welche Kosten oder Nachteile entstehen durch den aktuellen Zustand?
+- Welche Kosten oder Nachteile entstehen durch den aktuellen Zustand?
 
 Selbst beantworten / Dokumentieren: Die Kernprobleme in Stichpunkten herausarbeiten (z. B. Zeitverlust, Intransparenz, Fehlende Schnittstellen).
 
@@ -38,24 +38,24 @@ Selbst beantworten: Erstellt eine Tabelle für eingehende/ausgehende Daten und z
 1. UML Use-Case-Diagramm (Soll-Zustand)
 Fragen an den Kunden:
 
-## Wer soll das neue System später nutzen? (Welche Benutzerrollen gibt es?)
+- Wer soll das neue System später nutzen? (Welche Benutzerrollen gibt es?)
 
-## Gibt es Drittsysteme oder Partner, die angebunden werden müssen (z. B. Zahlungsanbieter, Kartendienste)?
+- Gibt es Drittsysteme oder Partner, die angebunden werden müssen (z. B. Zahlungsanbieter, Kartendienste)?
 
-## Welche Aktionen/Funktionen soll jeder Akteur im neuen System ausführen können?
+- Welche Aktionen/Funktionen soll jeder Akteur im neuen System ausführen können?
 
 Selbst beantworten: Das finale Soll-Use-Case-Diagramm zeichnen und die Akteure beschreiben.
 
 2. DFD (Data Flow Diagram – Soll)
 Selbst beantworten (im Team erarbeiten):
 
-## Welche Hintergrund-Prozesse muss euer System ausführen (z. B. Preis-Service, Routing-Service)?
+- Welche Hintergrund-Prozesse muss euer System ausführen (z. B. Preis-Service, Routing-Service)?
 
-## Welche Datenspeicher/Datenbanken braucht ihr?
+- Welche Datenspeicher/Datenbanken braucht ihr?
 
-## Welche Daten fließen als Input hinein (z. B. Standort, Präferenzen)?
+- Welche Daten fließen als Input hinein (z. B. Standort, Präferenzen)?
 
-## Welche Daten gehen als Output an den Nutzer oder Schnittstellen (z. B. Empfehlungen, Benachrichtigungen)?
+- Welche Daten gehen als Output an den Nutzer oder Schnittstellen (z. B. Empfehlungen, Benachrichtigungen)?
 
 3. API (Soll-Schnittstellen)
 Selbst beantworten (technische Planung aus den Kundenanforderungen):
@@ -67,9 +67,9 @@ Welche externen Schnittstellen (APIs von Händlern, Zahlungsanbietern etc.) müs
 4. UI / UX (Soll-Konzept)
 Fragen an den Kunden:
 
-## Welche Ansichten/Screens sind enthalten?
+- Welche Ansichten/Screens sind enthalten?
 
-## Auf welchen Geräten wird die Anwendung hauptsächlich genutzt? (Mobile First / Desktop / Tablet?)
+- Auf welchen Geräten wird die Anwendung hauptsächlich genutzt? (Mobile First / Desktop / Tablet?)
 
 Selbst beantworten / Ausarbeiten:
 
