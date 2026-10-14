@@ -44,7 +44,7 @@ Der Gesamtpreis wird aus den hinterlegten Preisen der gewählten Bestandteile be
 Die Webapp dient der Konfiguration und Angebotsanfrage. Ein direkter Kauf mit Onlinezahlung ist nicht vorgesehen.
 
 ## Use-Case Diagramm
-<img width="1056" height="1126" alt="Use-Case-Diagramm" src="https://github.com/user-attachments/assets/2e0d71d8-7a95-4670-9731-f09898f06d49" />
+<img width="926" height="1032" alt="Use Case Diagramm SYP" src="https://github.com/user-attachments/assets/eb5cd3d6-a3c3-43ba-8c1d-f34da49b64e1" />
 
 
 ### 3.2 Welche Daten verarbeitet und speichert die Webapp?
