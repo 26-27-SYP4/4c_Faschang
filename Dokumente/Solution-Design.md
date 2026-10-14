@@ -68,7 +68,7 @@ SvelteKit dient der Oberfläche und Navigation. Fachliche Logik wird zentral im 
 | --- | --- |
 | Benutzer | Benutzer-ID, Name, E-Mail und Rolle; Anmeldung über Identity. |
 | Konfigurationsoption | Kategorie (Grundkorpus, Seitenwände, Dach, Zubehör), Bezeichnung, Preis, Vorschaubild und Aktivstatus. |
-| Kompatibilitätsregel | Zulässige oder ausgeschlossene Kombinationen von Optionen. Die konkrete Regelstruktur ist noch festzulegen. |
+| Kompatibilitätsregel |  Verfügbare Kombinationen von Optionen.  |
 | Anfrage | Kunde, Kontaktdaten zum Anfragezeitpunkt, Erstellungszeitpunkt, Status und Gesamtpreis. |
 | Anfrageposition | Gewählte Option, Bezeichnung und Einzelpreis zum Anfragezeitpunkt sowie Menge. |
 | Angebotsdokument | Zugehörige Anfrage, Erstellungszeitpunkt und Dokumentversion; Speicherung noch offen. |
@@ -81,7 +81,7 @@ Eine Anfrage speichert die damaligen Bezeichnungen und Preise als eigene Werte. 
 
 1. Das Frontend lädt verfügbare Optionen aus der API.
 2. Der Kunde wählt Grundkorpus, Seitenwände, Dach und Zubehör.
-3. Die Vorschau aktualisiert sich; das Backend liefert den berechneten Preis und prüft die Kombination.
+3. Die Vorschau aktualisiert sich; das Backend liefert den berechneten Preis.
 4. Eine Zusammenfassung zeigt die Auswahl und den aktuellen Preis.
 5. Beim Absenden prüft das Backend Auswahl, Kontaktdaten und Berechtigung erneut. Ein vom Browser übermittelter Gesamtpreis wird nicht als maßgeblich übernommen.
 6. Falls sich der Preis seit der Zusammenfassung geändert hat, wird er vor der endgültigen Bestätigung erneut angezeigt.
@@ -93,7 +93,7 @@ Ein Fehler bei der PDF-Erstellung darf eine gespeicherte Anfrage nicht verlieren
 
 ## 4.2 Verwaltung
 
-Admins pflegen Optionen und Preise und bearbeiten eingegangene Anfragen. Als mögliche Statuswerte werden Neu, In Bearbeitung, Angebot erstellt und Abgeschlossen vorgeschlagen. Die endgültigen Statuswerte und Übergänge sind mit der Firma abzustimmen.
+Admins pflegen Optionen und Preise und bearbeiten eingegangene Anfragen. Als mögliche Statuswerte werden Neu, In Bearbeitung, Angebot erstellt und Abgeschlossen vorgeschlagen.
 
 # 5. Sicherheit und API
 
@@ -114,16 +114,13 @@ Die Umsetzung folgt dem dokumentierten Sprint- und Git-Ablauf: kleine Aufgaben, 
 4. PDF-Erstellung und Admin-Verwaltung.
 5. Abnahme, mobile Bedienung sowie Backup und Wiederherstellung.
 
-Besonders relevante Prüffälle sind korrekte Preise, unzulässige Kombinationen, deaktivierte Optionen, Zugriff auf fremde Anfragen, Adminberechtigungen und unveränderte historische Preise. Zusätzlich wird ein vollständiger Ablauf von der Konfiguration bis zum PDF geprüft. CI-Prüfungen berücksichtigen sowohl .NET als auch das TypeScript-Frontend.
+Besonders relevante Prüffälle sind korrekte Preise, unzulässige Kombinationen, Zugriff auf fremde Anfragen, Adminberechtigungen und unveränderte historische Preise. Zusätzlich wird ein vollständiger Ablauf von der Konfiguration bis zum PDF geprüft. CI-Prüfungen berücksichtigen sowohl .NET als auch das TypeScript-Frontend.
 
 # 7. Offene Entscheidungen
 
 - PostgreSQL oder SQL Server sowie konkrete, kompatible Technologieversionen.
 - Hostinganbieter, Budget, Betriebsverantwortung und SvelteKit-Betriebsart.
 - Anmeldung: Empfehlung ist freie Konfiguration und Anmeldung spätestens beim Absenden; endgültiger Ablauf noch offen.
-- Verbindliche Liste erlaubter Bauteilkombinationen.
-- Benötigte 2D-Bilder in gleicher Perspektive, Größe und Ausrichtung.
-- Preisregeln für Steuern, Lieferung, Montage, Mengen und Rundung.
 - Bedeutung des automatisch erzeugten PDFs: fertiges Angebot oder zunächst Konfigurationsübersicht mit anschließender Freigabe durch den Verkäufer.
 - PDF-Bibliothek, Dokumentaufbewahrung und möglicher E-Mail-Versand. Ein Versanddienst wäre eine zusätzliche externe Schnittstelle.
 - Bearbeitungsstatus, Backupintervall und Aufbewahrungsdauer.
