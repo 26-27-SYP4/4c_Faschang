@@ -94,9 +94,4 @@ Die folgenden Ziele gelten für die Projektabnahme. Der Abnahmetermin und die no
 | Anfragen zentral bearbeiten | Eine abgesendete Anfrage erscheint vollständig im Admin-Dashboard und ist dort bearbeitbar. |
 | Daten selbst pflegen | Ein Admin kann Preise und Optionen ohne Codeänderung anpassen; Änderungen erscheinen im Konfigurator. |
 
-### 4.2 Welche Angaben sind noch zu klären?
-
-- Welche Grundkorpusse, Seitenwände, Dächer und Zubehörteile gibt es? Etwaige Einschränkungen bei Kombinationen werden später mit dem Unternehmen geklärt.
-- Wie lange dauert die Angebotserstellung heute, und welche Zeitersparnis soll erreicht werden?
-- Wann findet die Projektabnahme statt?
 
