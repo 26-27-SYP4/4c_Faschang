@@ -1,111 +1,102 @@
-# Ist-Zustand
-- 1. Wie macht der Kunde heute sein Geschäft? (Business)
-Frage an den Kunden: Wie sieht der aktuelle Arbeitsablauf/Prozess derzeit aus? Welche Werkzeuge, Programme oder manuellen Schritte (z. B. Excel, Zettel, verschiedene Apps) werden aktuell genutzt?
+# Product Goal – Fragen und Anforderungen
 
-Aktuell läuft die Ofenberatung und der Verkauf größtenteils über persönliche Gespräche vorallem auf Messen statt. Kundenvorstellungen werden oft handschriftlich auf Notizzetteln oder in klassischen Formularen festgehalten. Angebote werden manuell in Word oder Excel zusammengestellt, kalkuliert und als PDF per E-Mail verschickt. Es gibt kein zentrales digitales System, in dem Kunden ihre Öfen selbst vorab konfigurieren können.
+## 1. Ist-Zustand
 
-- 2. Wo ist das Problem / Bedürfnis?
+### 1.1 Wie laufen Beratung und Angebotserstellung heute ab?
 
-Was funktioniert schlecht: Es gibt keine visuelle Vorschau der verschiedenen Ofen-Varianten (z. B. Arten von den Öfenseiten, verschiedene Platten, sowie verschiedene Dächer) für den Kunden vorab.
+Die Firma Faschang berät und verkauft Innviertler Holzbacköfen hauptsächlich persönlich, besonders auf Messen. Kundenwünsche werden auf Zetteln oder Formularen erfasst. Preise werden in Excel kalkuliert, Angebote in Word erstellt und als PDF per E-Mail verschickt. Kunden können ihren Ofen bisher nicht selbst online konfigurieren.
 
-Zeitverlust: Das Heraussuchen von Preisen und das manuelle Erstellen von Angeboten dauert unnötig lange.
+### 1.2 Welches Problem soll gelöst werden?
 
-Fehler: Unstimmigkeiten bei Maßen, Ausstattungen oder Sonderwünschen bei der telefonischen Aufnahme.
+Der bisherige Ablauf ist ineffizient: Wünsche, Bauteile und Preise müssen manuell zusammengestellt und in mehrere Programme übertragen werden. Das kostet Zeit und erhöht das Fehlerrisiko. Zudem fehlt eine visuelle Vorschau, mit der Kunden ihre gewünschte Ausführung vor einer Anfrage beurteilen können.
 
-Nachteile: Kein moderner digitaler Auftritt, keine Möglichkeit für Kunden, dauerhaft direkt Konfigurationen einzusehen oder eine Anfrage zu starten.
+## 2. Ist-Kontext
 
-# Ist-Kontext
-1. UML Use-Case-Diagramm (Ist)
-1.1 Akteure: Wer (Personen, Rollen, externe Systeme) ist aktuell am Prozess beteiligt?
+### 2.1 Welche Akteure und Anwendungsfälle zeigt das Ist-Use-Case-Diagramm?
 
-1.2 Zentrale Use Cases: Was tun diese Akteure derzeit konkret? Welche Aufgaben führen sie aus?
+- **Kunde:** Wünsche nennen, Beratung erhalten und Angebot prüfen.
+- **Verkäufer:** Wünsche erfassen, passende Ausführung zusammenstellen, Preis berechnen und Angebot verschicken.
 
-Selbst beantworten: Zeichnet das Use-Case-Diagramm für den Ist-Zustand.
+**Diagramm-Aufgabe:** Diese Anwendungsfälle und ihre Zuordnung zu den beiden Akteuren darstellen.
 
-2. DFD (Data Flow Diagram – Ist)
-Welche Daten fließen aktuell im System?
+### 2.2 Welche Daten fließen im bisherigen Ablauf?
 
-Input: Welche Daten gibt der Nutzer oder ein externes System aktuell ein?
+| Datenfluss | Inhalt |
+| --- | --- |
+| Kunde → Verkäufer | Kontaktdaten, gewünschte Ofenausführung, Zubehör und Sonderwünsche |
+| Verkäufer → Kalkulation | Gewählte Bestandteile und zugehörige Preise |
+| Kalkulation → Angebot | Zusammenstellung und berechneter Gesamtpreis |
+| Verkäufer → Kunde | PDF-Angebot per E-Mail |
 
-Output: Welche Daten oder Berichte kommen aktuell heraus?
+**DFD-Aufgabe:** Wunschaufnahme, Kalkulation und Angebotserstellung mit den verwendeten Zetteln, Excel- und Word-Dateien darstellen.
 
-Selbst beantworten: Erstellt eine Tabelle für eingehende/ausgehende Daten und zeichnet ggf. das DFD.
+## 3. Soll-Kontext
 
-# Soll-Kontext
-1. UML Use-Case-Diagramm (Soll-Zustand)
-Fragen an den Kunden:
+### 3.1 Wer nutzt die Webapp und welche Funktionen werden benötigt?
 
-- Wer soll das neue System später nutzen? (Welche Benutzerrollen gibt es?)
+- **Kunde:** Grundkorpus, Seitenwände, Dach und Zubehör auswählen, Vorschau und aktuellen Preis sehen sowie eine Anfrage senden. Ein Kundenkonto ermöglicht den Zugriff auf eigene Anfragen.
+- **Admin / Verkäufer:** Konfigurationsoptionen und Preise pflegen sowie eingegangene Anfragen einsehen und bearbeiten.
 
-Rollen: 
-        - Kunde kann Öfen konfigurieren, sich einloggen, Anfragen abschicken 
-        - Admin / Verkäufer: Firma Faschang – kann Preise anpassen, neue Optionen hinzufügen, Aufträge einsehen und bearbeiten.
+**Ablauf:** Ofen konfigurieren → Vorschau und Preis prüfen → Anfrage senden → PDF-Angebot automatisch erzeugen → Anfrage im Admin-Dashboard anzeigen und bearbeiten.
 
+Der Gesamtpreis wird aus den hinterlegten Preisen der gewählten Bestandteile berechnet und in das PDF-Angebot übernommen.
 
-Drittsysteme: Keine zwingenden Drittsysteme (wie Zahlungsanbieter nötig, da reiner Anfrage- und kein direkter Onlineshop-Kauf).
+Die Webapp dient der Konfiguration und Angebotsanfrage. Ein direkter Kauf mit Onlinezahlung ist nicht vorgesehen.
 
-Aktionen: Kunde wählt Ofenmodell + Zubehör im Konfigurator, sieht Live-Preis, sendet Auftrag ab -> Backend generiert PDF-Angebot -> Admin sieht Auftrag im Dashboard.
+**Diagramm-Aufgabe:** Die genannten Funktionen den beiden Rollen zuordnen.
 
-Selbst beantworten: Das finale Soll-Use-Case-Diagramm zeichnen und die Akteure beschreiben.
+### 3.2 Welche Daten verarbeitet und speichert die Webapp?
 
-2. DFD (Data Flow Diagram – Soll)
-Selbst beantworten (im Team erarbeiten):
+| Bereich | Inhalt |
+| --- | --- |
+| Eingaben | Login-Daten, Auswahl von Grundkorpus, Seitenwänden, Dach und Zubehör; Kontaktdaten; Preis- und Optionsänderungen durch Admins |
+| Verarbeitung | Auswahl erfassen, Gesamtpreis anhand hinterlegter Preise berechnen, Anfrage speichern und PDF-Angebot automatisch erzeugen; Anmeldung und Zugriffsrechte prüfen |
+| Speicherung | Ofenbestandteile, verfügbare Optionen, Preise, Benutzer und Anfragen in einer relationalen SQL-Datenbank |
+| Ausgaben | Visuelle Vorschau, aktueller Gesamtpreis, PDF-Angebot und Anfragenübersicht |
 
-Hintergrund-Prozesse: Preiskalkulations-Service, PDF-Generierungs-Service, Authentifizierungs-Service.
+**DFD-Aufgabe:** Kunde, Admin, Verarbeitung und Datenbank mit diesen Datenflüssen verbinden.
 
-Datenspeicher: Relationale SQL-Datenbank (für Ofenmodelle, Teile, Preise, Benutzer, Bestellungen).
+### 3.3 Welche Schnittstellen benötigt die Webapp?
 
-Input: Nutzer-Klicks im Konfigurator, Admin-Eingaben für Preisänderungen.
+Die interne API ermöglicht die Anmeldung, das Laden der Konfigurationsoptionen und die Preisberechnung. Kunden können Konfigurationsanfragen senden und im Kundenkonto wieder ansehen. Das PDF-Angebot wird automatisch aus der gewählten Konfiguration und den hinterlegten Preisen erzeugt. Geschützte Admin-Funktionen ermöglichen die Pflege von Optionen und Preisen sowie die Bearbeitung aller Anfragen. Externe Schnittstellen sind bisher nicht vorgesehen.
 
-Output: Live-Preise sowie Live-Konfiguration, visuelle Ofen-Vorschau, generiertes PDF-Angebot, Admin-Dashboard-Ansicht.
+### 3.4 Wie soll die Bedienung aussehen?
 
-3. API (Soll-Schnittstellen)
-Selbst beantworten (technische Planung aus den Kundenanforderungen):
+Die Webapp soll auf Desktop, Tablet und Smartphone bedienbar sein. Im Konfigurator wählen Kunden schrittweise Grundkorpus, Seitenwände, Dach und Zubehör. Vorschau und Gesamtpreis aktualisieren sich bei Änderungen. Vor dem Absenden zeigt eine Zusammenfassung die gewählte Ausführung.
 
-Welche Endpunkte braucht euer System (z. B. für Login, Profil, Kernfunktionen)?
+**Zentrale Ansichten:** Startseite mit Konfigurator, Anfrageformular, Anmeldung, eigene Anfragen und Admin-Verwaltung.
 
-Welche externen Schnittstellen (APIs von Händlern, Zahlungsanbietern etc.) müssen integriert werden?
+**Berechtigungen:** Kunden sehen nur ihre eigenen Anfragen. Admins verwalten alle Anfragen, Optionen und Preise. Die Oberfläche soll verständliche Bezeichnungen und ein zum Betrieb passendes Design verwenden.
 
-4. UI / UX (Soll-Konzept)
-Fragen an den Kunden:
+### 3.5 Welche Qualitätsanforderungen gelten?
 
-- Ansichten / Geräte: Web-App (Responsive, nutzbar auf Desktop, Tablet im Verkaufsraum und Smartphone).
+| Merkmal | Konkrete Anforderung |
+| --- | --- |
+| Wartbarkeit | Das .NET-Backend ist modular aufgebaut; Optionen und Preise sind über Admin-Masken pflegbar. |
+| Benutzbarkeit | Kunden können die Konfiguration ohne technische Vorkenntnisse durchführen. |
+| Performance | Preis und Vorschau aktualisieren sich nach einer Auswahl zügig, sodass die Konfiguration flüssig und ohne störende Wartezeiten bedienbar bleibt. |
+| Sicherheit | Passwörter werden sicher gehasht; Anmeldung und Rollenprüfung schützen eigene Anfragen und Admin-Funktionen. |
+| Kompatibilität | Die Kernfunktionen sind in aktuellen Versionen von Chrome, Safari, Firefox und Edge nutzbar. |
+| Zuverlässigkeit | Gespeicherte Anfragen bleiben erhalten; automatisierte Backups und eine geprüfte Wiederherstellung sichern die Daten. |
 
-- Rollen & Berechtigungen: 
-    - Kunde (nur Konfigurator, eigene Anfragen)  
-    - Admin (Vollzugriff auf Verwaltung, Preisgestaltung und alle Kundenaufträge).
+## 4. Ziele
 
-Selbst beantworten / Ausarbeiten:
+### 4.1 Wann ist das Projekt erfolgreich und wie wird das geprüft?
 
-Rollen: Welche Berechtigungen haben Nutzer vs. Admin?
+Die folgenden Ziele gelten für die Projektabnahme. Der Abnahmetermin und die noch offenen Messwerte müssen gemeinsam festgelegt werden.
 
-Zentrale Screens: Wireframes oder Figma-Entwürfe für die Haupt-Bildschirme erstellen und beschreiben.
+| Ziel | Nachweis bei der Abnahme |
+| --- | --- |
+| Ofen selbst konfigurieren | Grundkorpus, Seitenwände, Dach und Zubehör lassen sich auswählen und in einer Vorschau prüfen. |
+| Manuelle Arbeit reduzieren | Konfiguration und Preis werden ohne erneute Übertragung in Excel oder Word in die Anfrage und das PDF-Angebot übernommen. |
+| Bearbeitungszeit verkürzen | Zeit für einen vergleichbaren Angebotsfall vor und nach Einführung messen; Ausgangswert und angestrebte Reduktion noch festlegen. |
+| Fehler vermeiden | Die gewählten Bestandteile und ihre hinterlegten Preise werden korrekt in Anfrage und PDF-Angebot übernommen; Beispielkonfigurationen bestätigen dies. |
+| Anfragen zentral bearbeiten | Eine abgesendete Anfrage erscheint vollständig im Admin-Dashboard und ist dort bearbeitbar. |
+| Daten selbst pflegen | Ein Admin kann Preise und Optionen ohne Codeänderung anpassen; Änderungen erscheinen im Konfigurator. |
 
-UX-Prinzipien: Einfache, intuitive Bedienung (auch für nicht-technische Kunden und den Admin), Echtzeit-Preisanzeige, sauberes Corporate Design passend zum Thema.
+### 4.2 Welche Angaben sind noch zu klären?
 
+- Welche Grundkorpusse, Seitenwände, Dächer und Zubehörteile gibt es? Etwaige Einschränkungen bei Kombinationen werden später mit dem Unternehmen geklärt.
+- Wie lange dauert die Angebotserstellung heute, und welche Zeitersparnis soll erreicht werden?
+- Wann findet die Projektabnahme statt?
 
-
-Fragen an den Kunden / Selbst beantworten:
-
-Änderbarkeit / Wartbarkeit: Hohe Modularität durch .NET-Backend und saubere Code-Struktur, damit die Firma auch ohne IT-Abteilung (durch einfache Admin-Masken) Daten pflegen kann.
-
-Benutzbarkeit: Zielgruppe sind Ofenkäufer jeden Alters sowie der Betrieb – es bedarf einer selbsterklärenden UI.
-
-Effizienz / Performance: Ladezeiten der Konfiguration und Preisberechnung unter 1 Sekunde.
-
-Sicherheit: Sichere Passwort-Speicherung (Hashing), JWT-Token-Authentifizierung, Schutz des Admin-Bereichs vor unbefugtem Zugriff.
-
-Übertragbarkeit: Läuft in allen modernen Browsern (Chrome, Safari, Firefox, Edge) dank Cloud-Hosting.
-
-Zuverlässigkeit: Hohe Verfügbarkeit durch Cloud-Hosting (Docker) und automatisierte Backups. Überprüfung durch Unit-Tests und Funktionstests.
-
-# Ziele (SMART-Ziele)
-Fragen an den Kunden / Gemeinsam festlegen:
-
-Wann ist das Projekt für euch ein Erfolg?
-
-Welche konkreten, messbaren Verbesserungen erwartet ihr euch?
-
-Selbst beantworten: Formuliert 5–8 SMART-Ziele (Spezifisch, Messbar, Aktraktiv, Realistisch, Terminiert).
-
-Schema: Spezifisch: Was genau soll erreicht werden? | Messbar: Vorher/Nachher-Zahl (z. B. Einkaufsplanung von 30 Minuten auf unter 10 Minuten reduzieren).
