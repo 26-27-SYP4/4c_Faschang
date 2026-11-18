@@ -38,12 +38,9 @@ Als Möglichkeiten wurden die Bereitstellung ab Werk sowie eine Lieferung mit Ei
 
 Die schriftlich aufgenommenen Kundenwünsche müssen für die Angebotserstellung manuell in AMS-ERP übertragen werden. Die digitale Unterstützung der Produktauswahl soll den Vertrieb verbessern und eine strukturierte Grundlage für die weitere Bearbeitung schaffen.
 
-### 2.1 Welche Akteure und Anwendungsfälle zeigt das Ist-Use-Case-Diagramm?
+# Ist-Use-Case Diagramm
+<img width="686" height="840" alt="image" src="https://github.com/user-attachments/assets/f5de2f72-6ede-4799-8b0e-1f4dc6de01c7" />
 
-- **Kunde:** Wünsche nennen, Beratung erhalten und Angebot prüfen.
-- **Verkäufer:** Wünsche erfassen, passende Ausführung zusammenstellen und das offizielle Angebot in AMS-ERP erstellen.
-
-**Diagramm-Aufgabe:** Diese Anwendungsfälle und ihre Zuordnung zu den beiden Akteuren darstellen.
 
 ### 2.2 Welche Daten fließen im bisherigen Ablauf?
 
@@ -68,7 +65,7 @@ Der angezeigte Gesamtpreis wird anhand der hinterlegten Preise der gewählten Be
 
 Die Webapp dient der Konfiguration und Angebotsanfrage. Ein direkter Kauf mit Onlinezahlung ist nicht vorgesehen. Herstellung, Lagerverwaltung, Lieferung und Rechnungslegung werden durch das Projekt nicht neu umgesetzt.
 
-### Use-Case-Diagramm
+### Soll-Use-Case Diagramm
 
 <img width="940" height="1056" alt="Use-Case-Diagramm" src="https://github.com/user-attachments/assets/b463d911-22fe-4611-adc6-c792ab32ed31" />
 
