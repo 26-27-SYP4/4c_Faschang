@@ -280,23 +280,23 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 Die folgenden Fragen müssen geklärt werden, bevor die jeweils betroffenen Anforderungen als **Fix** gelten. Wenn eine Antwort für die nächste Bearbeitung nötig ist, wird sie im Chat erfragt.
 
-- **F-01.2:** Welche Optionen gibt es in jeder Kategorie, und welche Angaben sollen zu jeder Option gespeichert werden?
-- **F-01.3:** Muss pro Kategorie genau eine, mindestens eine oder dürfen mehrere Optionen ausgewählt werden? Welche Auswahl darf abgewählt werden?
+- **F-01.2:** Welche Optionen gibt es in jeder Kategorie, und welche Angaben sollen zu jeder Option gespeichert werden? 
+- **F-01.3:** Muss pro Kategorie genau eine, mindestens eine oder dürfen mehrere Optionen ausgewählt werden? Welche Auswahl darf abgewählt werden? Wir machen intern eine bool variable mit pflichtfach oder nicht
 - **F-02.1:** Gibt es Komponenten, die nicht miteinander kombiniert werden dürfen? Wenn ja, welche Kombinationen sind erlaubt oder ausgeschlossen?
-- **F-02.2:** Welche Erklärung soll erscheinen, wenn eine Kombination ungültig ist, insbesondere wenn mehrere Änderungen möglich wären?
-- **F-02.3:** Soll eine ungültige Konfiguration immer das Absenden blockieren?
-- **F-03.1:** Welche Komponenten sollen in der Vorschau sichtbar sein, und welche Bilder oder 3D-Modelle stehen dafür zur Verfügung?
+- **F-02.2:** Welche Erklärung soll erscheinen, wenn eine Kombination ungültig ist, insbesondere wenn mehrere Änderungen möglich wären? so etwas wie "Kmponente Inkompatibel"
+- **F-02.3:** Soll eine ungültige Konfiguration immer das Absenden blockieren? ja
+- **F-03.1:** Welche Komponenten sollen in der Vorschau sichtbar sein, und welche Bilder oder 3D-Modelle stehen dafür zur Verfügung? 
 - **F-04.2:** Welche Währung, Rundungs-, Steuer- und Länderregeln gelten? Werden Lieferkosten oder weitere Zuschläge einberechnet?
-- **F-06.1:** Welche Kontaktdaten sind Pflichtfelder? Dürfen Gäste ohne Konto eine Anfrage absenden?
-- **F-06.2:** Welche Formatregeln sollen für die einzelnen Eingabefelder gelten?
+- **F-06.1:** Welche Kontaktdaten sind Pflichtfelder? Dürfen Gäste ohne Konto eine Anfrage absenden? noch nicht geklärt, Gäste ohne Konto keine Anfragen
+- **F-06.2:** Welche Formatregeln sollen für die einzelnen Eingabefelder gelten? unwichtig
 - **F-06.4:** Reicht eine Bestätigung auf der Webseite oder soll zusätzlich eine E-Mail versendet werden?
 - **F-07.2:** Welche Angaben muss das PDF enthalten? Soll der Kunde es selbst herunterladen können?
 - **F-08.1:** Muss die Anfrage die ursprüngliche Komponentenauswahl behalten, auch wenn Optionen später geändert oder deaktiviert werden?
 - **F-08.2:** Muss die Anfrage die ursprünglichen Preise speichern? Ist der gespeicherte Preis nur eine Momentaufnahme oder hat er weitere Bedeutung?
-- **F-09.2:** Soll das PDF im Kundenkonto abrufbar sein?
-- **F-09.3:** Ist ein Kundenkonto zum Absenden verpflichtend? Welche Abläufe für Registrierung, Passwortzurücksetzung und Kontolöschung werden benötigt?
-- **F-10.1:** Welche Felder können Admins bei Optionen pflegen? Dürfen Optionen gelöscht werden oder nur deaktiviert/archiviert?
+- **F-09.2:** Soll das PDF im Kundenkonto abrufbar sein? ja
+- **F-09.3:** Ist ein Kundenkonto zum Absenden verpflichtend? Welche Abläufe für Registrierung, Passwortzurücksetzung und Kontolöschung werden benötigt? ist verpflichtend
+- **F-10.1:** Welche Felder können Admins bei Optionen pflegen? Dürfen Optionen gelöscht werden oder nur deaktiviert/archiviert? wird noch genauer gesagt, deaktivieren und löschen + details ändern/beschreibungen ändern + preise ändern
 - **F-10.2:** Welche Preisfelder sind nötig, insbesondere für Länder, Währungen und Steuerbehandlung?
-- **F-11.3:** Welche Angaben dürfen Admins bearbeiten? Welche Statuswerte, internen Notizen oder Zuweisungen werden benötigt?
+- **F-11.3:** Welche Angaben dürfen Admins bearbeiten? Welche Statuswerte, internen Notizen oder Zuweisungen werden benötigt? siehe Frage F-10.1
 - **F-11.4:** Soll die manuelle Übernahme nach AMS-ERP in der Webapp als erledigt markiert werden können?
 - **F-13.1:** Wo und wie soll der Konfigurator in die bestehende Homepage eingebunden werden (Hosting, Domain/Unterpfad und Navigation)?
