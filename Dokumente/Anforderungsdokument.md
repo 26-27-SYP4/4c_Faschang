@@ -39,7 +39,7 @@ Dieses Dokument definiert Zweck, Umfang, Rollen und den bestätigten Prozess. Be
 
 ### Arbeitsauftrag #2 – Funktionale Anforderungen ausarbeiten
 
-Die vollständigen funktionalen Anforderungen stehen in [Funktionale Anforderungen](Anforderungen/Funktionale-Anforderungen.md). Jede Anforderung hat eine ID, Priorität, Bestätigungsstatus und überprüfbare Akzeptanzkriterien. Vorgeschlagene Verhaltensweisen bleiben klar von bestätigten Anforderungen unterscheidbar.
+Die vollständigen funktionalen Anforderungen stehen in [Funktionale Anforderungen](Anforderungen/Funktionale-Anforderungen.md). Jede Anforderung hat eine ID, Priorität, Status und überprüfbare Akzeptanzkriterien. Bei „Nicht fix“ steht eine kurze Erklärung; offene Fragen sind am Ende des Dokuments nach Anforderungs-ID gesammelt. Fragen, die für die nächste Bearbeitung geklärt werden müssen, werden im Chat gestellt.
 
 ### Arbeitsauftrag #3 – Qualitätsanforderungen ausarbeiten
 
@@ -58,8 +58,8 @@ Vor der Abnahme Product Goal, Solution Design, funktionale Anforderungen, Qualit
 - `F-xx`: funktionale Anforderung
 - `Q-xx`: Qualitätsanforderung
 - `UAT-xx`: Nutzerabnahmetest
-- **Priorität:** Muss, Soll oder Kann. Eine vorgeschlagene Priorität ist bis zur Bestätigung durch das Team als Vorschlag markiert.
-- **Status:** Bestätigt, Vorgeschlagen oder Offen.
+- **Priorität:** Muss, Soll oder Kann.
+- **Status:** Fix oder Nicht fix. Bei „Nicht fix“ steht eine kurze Erklärung und ein Verweis auf die zugehörige offene Frage.
 
 ## Verbindliche Grundlagen und offene Punkte
 
