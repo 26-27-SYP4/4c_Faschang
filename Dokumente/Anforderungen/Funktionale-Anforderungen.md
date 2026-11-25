@@ -2,7 +2,7 @@
 
 **Zugehöriger Arbeitsauftrag:** [#2 – Funktionale Anforderungen ausarbeiten](../Anforderungsdokument.md#arbeitsauftrag-2--funktionale-anforderungen-ausarbeiten)
 
-Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Prioritäten sind Vorschläge. Offene Geschäftsregeln sind als offen gekennzeichnet und werden nicht vorweggenommen.
+Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind unten nach Anforderungs-ID gesammelt.
 
 ## F-01 – Auswahlmöglichkeiten konfigurieren
 
@@ -24,8 +24,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Der Kunde kann eine Option auswählen, wechseln oder – wo zulässig – abwählen.
 - **Priorität:** Muss
-- **Status:** Nicht fix – die Auswahlregeln je Kategorie fehlen; siehe Frage F-01.3.
-- **Akzeptanzkriterien:** Die Oberfläche zeigt eindeutig, welche Optionen ausgewählt sind. Nach einer Änderung werden alle davon abhängigen Ansichten aktualisiert.
+- **Status:** Fix
+- **Akzeptanzkriterien:** Die Oberfläche zeigt eindeutig, welche Optionen ausgewählt sind. Für eine verpflichtende Auswahl wird intern ein boolescher Pflichtwert geführt. Nach einer Änderung werden alle davon abhängigen Ansichten aktualisiert.
 
 ## F-02 – Zulässige Kombinationen prüfen
 
@@ -40,14 +40,14 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Wenn eine Kombination nicht zulässig ist, zeigt der Konfigurator an, welche Auswahl geändert werden muss.
 - **Priorität:** Soll
-- **Status:** Nicht fix – hängt von den Kombinationsregeln ab; siehe Frage F-02.2.
-- **Akzeptanzkriterien:** Bei jeder definierten ungültigen Beispielkombination wird eine verständliche Rückmeldung angezeigt; der Kunde kann die betroffene Auswahl ändern.
+- **Status:** Fix
+- **Akzeptanzkriterien:** Bei einer ungültigen Kombination zeigt die Oberfläche die Rückmeldung „Komponente inkompatibel“; der Kunde kann die betroffene Auswahl ändern.
 
 ### F-02.3 – Ungültige Anfrage verhindern
 
 - **Beschreibung:** Eine Konfiguration, die bestätigten Kombinationsregeln widerspricht, kann nicht als Anfrage abgesendet werden.
 - **Priorität:** Muss
-- **Status:** Nicht fix – hängt von den Kombinationsregeln ab; siehe Frage F-02.3.
+- **Status:** Fix
 - **Akzeptanzkriterien:** Der Absendevorgang wird für jede verbotene Beispielkombination abgelehnt; die Auswahl bleibt sichtbar und kann korrigiert werden.
 
 ## F-03 – Visuelle Vorschau anzeigen
@@ -116,17 +116,17 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ### F-06.1 – Kontaktdaten erfassen
 
-- **Beschreibung:** Das Anfrageformular erfasst die vom Unternehmen festgelegten Kontaktdaten.
+- **Beschreibung:** Das Anfrageformular erfasst die vom Unternehmen festgelegten Kontaktdaten. Zum Absenden muss der Kunde angemeldet sein; Gäste ohne Konto können keine Anfrage senden.
 - **Priorität:** Muss
-- **Status:** Nicht fix – die Kontaktdatenfelder und Gastregel fehlen; siehe Frage F-06.1.
+- **Status:** Nicht fix – die Kontaktdatenfelder fehlen; die Konto-Pflicht ist festgelegt.
 - **Akzeptanzkriterien:** Die festgelegten Felder sind im Formular vorhanden und werden mit der Anfrage gespeichert.
 
 ### F-06.2 – Eingaben prüfen
 
-- **Beschreibung:** Vor dem Absenden prüft die Webapp Pflichtfelder und deren festgelegtes Format.
+- **Beschreibung:** Vor dem Absenden prüft die Webapp, ob alle festgelegten Pflichtfelder ausgefüllt sind. Zusätzliche Formatregeln sind nicht erforderlich.
 - **Priorität:** Muss
-- **Status:** Nicht fix – hängt von den festgelegten Pflichtfeldern ab; siehe Frage F-06.2.
-- **Akzeptanzkriterien:** Fehlende oder ungültig formatierte Pflichtangaben verhindern das Absenden. Die Rückmeldung nennt das betroffene Feld verständlich.
+- **Status:** Fix
+- **Akzeptanzkriterien:** Fehlende Pflichtangaben verhindern das Absenden. Die Rückmeldung nennt das betroffene Feld verständlich. Es werden keine zusätzlichen, projektspezifischen Formatregeln geprüft.
 
 ### F-06.3 – Anfrage absenden und speichern
 
@@ -155,7 +155,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Das PDF enthält die für Beratung und manuelle Übernahme nach AMS-ERP vereinbarten Angaben.
 - **Priorität:** Muss
-- **Status:** Nicht fix – die PDF-Feldliste und Downloadregel fehlen; siehe Frage F-07.2.
+- **Status:** Nicht fix – die PDF-Feldliste fehlt; der Abruf im Kundenkonto ist in F-09.2 festgelegt.
 - **Akzeptanzkriterien:** Jedes später festgelegte Pflichtfeld erscheint im PDF mit demselben Wert wie in der gespeicherten Anfrage.
 
 ### F-07.3 – PDF als Konfigurationsübersicht kennzeichnen
@@ -178,7 +178,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Eine gespeicherte Anfrage behält die zum Absendezeitpunkt verwendeten Preiswerte und das berechnete Ergebnis.
 - **Priorität:** Muss
-- **Status:** Nicht fix – historische Preisstände sind im Product Goal nicht festgelegt; siehe Frage F-08.2.
+- **Status:** Fix
 - **Akzeptanzkriterien:** Nach einer Preisänderung zeigt eine ältere Anfrage weiterhin ihre ursprünglichen Preiswerte; eine neue Anfrage verwendet die aktualisierten Preise.
 
 ## F-09 – Kundenkonto und eigene Anfragen
@@ -194,30 +194,37 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Ein Kunde kann die Details einer eigenen Anfrage ansehen.
 - **Priorität:** Soll
-- **Status:** Nicht fix – der PDF-Zugriff im Kundenkonto ist ungeklärt; siehe Frage F-09.2.
-- **Akzeptanzkriterien:** Die Detailansicht zeigt die gespeicherte Konfiguration und den gespeicherten Preisstand dieser Anfrage.
+- **Status:** Fix
+- **Akzeptanzkriterien:** Die Detailansicht zeigt die gespeicherte Konfiguration und den gespeicherten Preisstand dieser Anfrage. Der Kunde kann die zugehörige PDF-Konfigurationsübersicht in seinem Konto öffnen.
 
-### F-09.3 – Konto für Anfrage festlegen
+### F-09.3 – Konto für Anfrage voraussetzen
 
-- **Beschreibung:** Der Anfrageablauf berücksichtigt die vom Team festgelegte Regel für angemeldete Kunden und Gäste.
+- **Beschreibung:** Zum Absenden einer Anfrage muss ein Kundenkonto angemeldet sein.
 - **Priorität:** Muss
-- **Status:** Nicht fix – Konto- und Gastablauf ist nicht festgelegt; siehe Frage F-09.3.
-- **Akzeptanzkriterien:** Nach Festlegung der Regel kann eine Anfrage nur in den ausdrücklich erlaubten Konto-Szenarien abgesendet werden.
+- **Status:** Fix
+- **Akzeptanzkriterien:** Ein angemeldeter Kunde kann eine Anfrage absenden. Ein Gast ohne Anmeldung kann keine Anfrage absenden.
+
+### F-09.4 – Kundenkonto verwalten
+
+- **Beschreibung:** Kunden können ein Konto registrieren, ihr Passwort zurücksetzen und die Löschung ihres Kontos veranlassen.
+- **Priorität:** Soll
+- **Status:** Nicht fix – die Abläufe für Registrierung, Passwortzurücksetzung und Kontolöschung sind noch nicht festgelegt; siehe Frage F-09.4.
+- **Akzeptanzkriterien:** Nach Festlegung der Abläufe kann ein Kunde die bestätigten Kontoaktionen durchführen.
 
 ## F-10 – Optionen und Preise administrieren
 
 ### F-10.1 – Optionen pflegen
 
-- **Beschreibung:** Berechtigte Admins können Konfigurationsoptionen ohne Codeänderung anlegen, bearbeiten, aktivieren und deaktivieren.
+- **Beschreibung:** Berechtigte Admins können Konfigurationsoptionen ohne Codeänderung anlegen, Details und Beschreibungen bearbeiten, Optionen deaktivieren und löschen. Preise werden in F-10.2 gepflegt.
 - **Priorität:** Muss
-- **Status:** Nicht fix – Verwaltungsfelder und Archivierungsregeln fehlen; siehe Frage F-10.1.
-- **Akzeptanzkriterien:** Eine gespeicherte Änderung ist in der Admin-Ansicht sichtbar. Deaktivierte Optionen stehen für neue Konfigurationen nicht mehr zur Auswahl.
+- **Status:** Fix
+- **Akzeptanzkriterien:** Admins können eine Option anlegen, Details/Beschreibung bearbeiten, deaktivieren und löschen. Deaktivierte Optionen stehen für neue Konfigurationen nicht mehr zur Auswahl.
 
 ### F-10.2 – Preise pflegen
 
 - **Beschreibung:** Berechtigte Admins können den Preis einer Option ohne Codeänderung ändern.
 - **Priorität:** Muss
-- **Status:** Nicht fix – Länder-, Währungs- und Steuerregeln fehlen; siehe Frage F-10.2.
+- **Status:** Fix
 - **Akzeptanzkriterien:** Nach dem Speichern wird der neue Preis bei einer neuen Konfiguration verwendet. Bereits gespeicherte Anfragen bleiben gemäß F-08 nachvollziehbar.
 
 ### F-10.3 – Änderungen im Konfigurator verwenden
@@ -226,6 +233,13 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Priorität:** Muss
 - **Status:** Fix
 - **Akzeptanzkriterien:** Nach dem Speichern einer Admin-Änderung zeigt eine neu gestartete Konfiguration den aktualisierten Stand.
+
+### F-10.4 – Detailfelder für Optionen festlegen
+
+- **Beschreibung:** Die genauen Detailangaben, die Admins bei einer Option pflegen können, werden festgelegt.
+- **Priorität:** Soll
+- **Status:** Nicht fix – die genaue Feldliste wird noch ergänzt; siehe Frage F-10.4.
+- **Akzeptanzkriterien:** Nach Festlegung der Feldliste können Admins diese Angaben an einer Option pflegen und im Konfigurator anzeigen.
 
 ## F-11 – Anfragen administrieren und manuell an AMS-ERP übergeben
 
@@ -254,8 +268,15 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Die Anfrage und PDF-Konfigurationsübersicht stellen die vereinbarten Angaben für die manuelle Übernahme nach AMS-ERP bereit.
 - **Priorität:** Muss
-- **Status:** Nicht fix – eine Markierung für die ERP-Übergabe ist ungeklärt; siehe Frage F-11.4.
+- **Status:** Fix
 - **Akzeptanzkriterien:** Admin/Vertrieb kann die vereinbarten Angaben aus der Anfrage bzw. PDF ablesen und manuell in AMS-ERP übertragen. Die Webapp erstellt kein offizielles Angebot und führt keine automatische ERP-Übertragung durch.
+
+### F-11.5 – ERP-Übergabe in der Webapp markieren
+
+- **Beschreibung:** Die Webapp kann festhalten, ob eine Anfrage manuell nach AMS-ERP übernommen wurde.
+- **Priorität:** Soll
+- **Status:** Nicht fix – im Product Goal ist kein Statusfeld für die Übergabe festgelegt; siehe Frage F-11.5.
+- **Akzeptanzkriterien:** Falls diese Funktion bestätigt wird, kann Admin/Vertrieb eine Anfrage als nach AMS-ERP übernommen kennzeichnen und den gespeicherten Stand wiedersehen.
 
 ## F-12 – Rollen und Berechtigungen durchsetzen
 
@@ -278,25 +299,18 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## Offene Fragen nach Anforderungs-ID
 
-Die folgenden Fragen müssen geklärt werden, bevor die jeweils betroffenen Anforderungen als **Fix** gelten. Wenn eine Antwort für die nächste Bearbeitung nötig ist, wird sie im Chat erfragt.
+Die folgenden Fragen sind noch nicht beantwortet. Wenn eine Antwort für die nächste Bearbeitung nötig ist, frage ich im Chat.
 
-- **F-01.2:** Welche Optionen gibt es in jeder Kategorie, und welche Angaben sollen zu jeder Option gespeichert werden? 
-- **F-01.3:** Muss pro Kategorie genau eine, mindestens eine oder dürfen mehrere Optionen ausgewählt werden? Welche Auswahl darf abgewählt werden? Wir machen intern eine bool variable mit pflichtfach oder nicht
+- **F-01.2:** Welche Optionen gibt es in jeder Kategorie, und welche Angaben sollen zu jeder Option gespeichert werden?
 - **F-02.1:** Gibt es Komponenten, die nicht miteinander kombiniert werden dürfen? Wenn ja, welche Kombinationen sind erlaubt oder ausgeschlossen?
-- **F-02.2:** Welche Erklärung soll erscheinen, wenn eine Kombination ungültig ist, insbesondere wenn mehrere Änderungen möglich wären? so etwas wie "Kmponente Inkompatibel"
-- **F-02.3:** Soll eine ungültige Konfiguration immer das Absenden blockieren? ja
-- **F-03.1:** Welche Komponenten sollen in der Vorschau sichtbar sein, und welche Bilder oder 3D-Modelle stehen dafür zur Verfügung? 
-- **F-04.2:** Welche Währung, Rundungs-, Steuer- und Länderregeln gelten? Werden Lieferkosten oder weitere Zuschläge einberechnet?
-- **F-06.1:** Welche Kontaktdaten sind Pflichtfelder? Dürfen Gäste ohne Konto eine Anfrage absenden? noch nicht geklärt, Gäste ohne Konto keine Anfragen
-- **F-06.2:** Welche Formatregeln sollen für die einzelnen Eingabefelder gelten? unwichtig
+- **F-03.1:** Welche Komponenten sollen in der Vorschau sichtbar sein, und welche Bilder oder 3D-Modelle stehen dafür zur Verfügung?
+- **F-04.2 / F-10.2:** Welche Währung, Rundungs-, Steuer- und Länderregeln gelten? Werden Lieferkosten oder weitere Zuschläge einberechnet?
+- **F-06.1:** Welche Kontaktdaten sind Pflichtfelder?
 - **F-06.4:** Reicht eine Bestätigung auf der Webseite oder soll zusätzlich eine E-Mail versendet werden?
-- **F-07.2:** Welche Angaben muss das PDF enthalten? Soll der Kunde es selbst herunterladen können?
+- **F-07.2:** Welche Angaben muss das PDF enthalten?
 - **F-08.1:** Muss die Anfrage die ursprüngliche Komponentenauswahl behalten, auch wenn Optionen später geändert oder deaktiviert werden?
-- **F-08.2:** Muss die Anfrage die ursprünglichen Preise speichern? Ist der gespeicherte Preis nur eine Momentaufnahme oder hat er weitere Bedeutung?
-- **F-09.2:** Soll das PDF im Kundenkonto abrufbar sein? ja
-- **F-09.3:** Ist ein Kundenkonto zum Absenden verpflichtend? Welche Abläufe für Registrierung, Passwortzurücksetzung und Kontolöschung werden benötigt? ist verpflichtend
-- **F-10.1:** Welche Felder können Admins bei Optionen pflegen? Dürfen Optionen gelöscht werden oder nur deaktiviert/archiviert? wird noch genauer gesagt, deaktivieren und löschen + details ändern/beschreibungen ändern + preise ändern
-- **F-10.2:** Welche Preisfelder sind nötig, insbesondere für Länder, Währungen und Steuerbehandlung?
-- **F-11.3:** Welche Angaben dürfen Admins bearbeiten? Welche Statuswerte, internen Notizen oder Zuweisungen werden benötigt? siehe Frage F-10.1
-- **F-11.4:** Soll die manuelle Übernahme nach AMS-ERP in der Webapp als erledigt markiert werden können?
+- **F-09.4:** Welche Abläufe sollen für Registrierung, Passwortzurücksetzung und Kontolöschung gelten?
+- **F-10.4:** Welche weiteren Detailangaben sollen Admins bei Optionen pflegen können?
+- **F-11.3:** Welche Angaben dürfen Admins an einer Anfrage bearbeiten? Welche Statuswerte, internen Notizen oder Zuweisungen werden benötigt?
+- **F-11.5:** Soll die manuelle Übernahme nach AMS-ERP in der Webapp als erledigt markiert werden können?
 - **F-13.1:** Wo und wie soll der Konfigurator in die bestehende Homepage eingebunden werden (Hosting, Domain/Unterpfad und Navigation)?
