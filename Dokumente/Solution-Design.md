@@ -12,7 +12,7 @@ Dieses Dokument beschreibt den technischen Entwurf zur Umsetzung des Product Goa
 | UI | Responsive Angular-Komponenten und CSS | Bedienung auf Desktop, Tablet und Smartphone. Eine zusätzliche UI-Bibliothek ist noch offen. |
 | State Management | Angular Signals in einem Konfigurator-Service | Verwaltet die ausgewählten Bestandteile, Vorschau und angezeigten Preise. Eine zusätzliche State-Bibliothek ist zunächst nicht vorgesehen. |
 | Authentifizierung | Empfehlung: ASP.NET Core Identity mit HttpOnly-Cookies | Benutzerverwaltung und Rollen Kunde/Admin; Berechtigungen werden im Backend geprüft. |
-| Datenbank | Relationale SQL-Datenbank; PostgreSQL oder SQL Server noch offen | Speichert Benutzer, Optionen, Preise und Anfragen. |
+| Datenbank | Relationale SQL-Datenbank; PostgreSQL | Speichert Benutzer, Optionen, Preise und Anfragen. |
 | ORM | Entity Framework Core | Datenbankzugriff und versionierte Schemaänderungen durch Migrationen. Der Provider richtet sich nach der Datenbank. |
 | Ofenvorschau | Erste Umsetzung: 2D-Vorschau mit transparenten Bildschichten | Gewählte Bauteile werden in einer festen Perspektive kombiniert. Eine 3D-Vorschau wäre eine spätere Erweiterung. |
 | Navigation | Angular Router | Routen für Konfigurator, Anmeldung, eigene Anfragen und Adminbereich. |
@@ -21,7 +21,7 @@ Dieses Dokument beschreibt den technischen Entwurf zur Umsetzung des Product Goa
 | API-Validierung | Serverseitige Eingabe- und Fachprüfung | Prüft Pflichtfelder, verfügbare Optionen und Preise; Kombinationsregeln nur, wenn entsprechende Einschränkungen fachlich bestätigt sind. |
 | PDF-Erstellung | PDF-Konfigurationsübersicht im Backend; Bibliothek noch offen, beispielsweise QuestPDF | Grundlage für die manuelle Datenübernahme in AMS-ERP. Das offizielle Angebot entsteht im ERP-System. Lizenz vor Auswahl prüfen. |
 | Hintergrundjobs | Zunächst keine eigene Job-Infrastruktur vorgesehen | Bei späterem Hintergrundversand oder längeren PDF-Aufgaben erneut bewerten. |
-| CI/CD | Empfehlung: GitHub Actions | Baut und prüft Frontend und Backend bei Pull Requests. Automatisches Deployment bleibt offen. |
+| CI/CD | GitHub Actions | Baut und prüft Frontend und Backend bei Pull Requests. Automatisches Deployment bleibt offen. |
 | Monitoring | Anwendungslogging und Erreichbarkeitsprüfung | Fehler bei Anfragen und Dokumenterstellung sollen nachvollziehbar sein. |
 
 ## 1.1 Infrastruktur
@@ -89,11 +89,6 @@ erDiagram
     ANFRAGE ||--o{ KONFIGURATIONSDOKUMENT : dokumentiert
 ```
 
-- Ein Benutzer kann keine, eine oder mehrere Anfragen stellen; jede Anfrage gehört genau einem Benutzer.
-- Eine gespeicherte Anfrage enthält mindestens eine Position; jede Position gehört genau einer Anfrage und verweist auf eine Konfigurationsoption.
-- Eine Option kann in mehreren Anfragepositionen vorkommen. Ihre Deaktivierung verändert die gespeicherten historischen Positionsdaten nicht.
-- Eine Anfrage kann mehrere Dokumentversionen besitzen. Vor der ersten erfolgreichen PDF-Erstellung kann noch kein Dokument vorhanden sein. Die Beziehung gilt unabhängig davon, ob später die PDF-Datei oder nur die zu ihrer Reproduktion nötigen Daten gespeichert werden.
-- Optionale Kompatibilitätsregeln sind nicht im Diagramm enthalten. Ihre Beziehungen werden erst nach Klärung der tatsächlichen Einschränkungen ergänzt.
 
 ## 3.2 Preisbezogene Daten
 
@@ -105,7 +100,7 @@ Welche Preise als Netto- oder Bruttopreise geführt werden und wie Verkaufsland,
 
 1. Das Frontend lädt verfügbare Optionen aus der API.
 2. Der Kunde wählt Grundkorpus, Seitenwände, Dach und Zubehör.
-3. Die 2D-Vorschau aktualisiert sich; das Backend liefert den berechneten Preis nach den vereinbarten Preisregeln. Fachlich bestätigte Kombinationseinschränkungen werden berücksichtigt.
+3. Die 2D-Vorschau aktualisiert sich; das Backend liefert den berechneten Preis nach den vereinbarten Preisregeln. Fachlich bestätigte Kombinationseinschränkungen werden berücksichtigt sowie Landabhängigkeiten.
 4. Eine Zusammenfassung zeigt die Auswahl und den aktuellen Preis.
 5. Beim Absenden prüft das Backend Auswahl, Kontaktdaten und Berechtigung erneut. Ein vom Browser übermittelter Gesamtpreis wird nicht als maßgeblich übernommen.
 6. Falls sich der Preis seit der Zusammenfassung geändert hat, wird er vor der endgültigen Bestätigung erneut angezeigt.
@@ -142,13 +137,13 @@ Die Umsetzung folgt dem dokumentierten Sprint- und Git-Ablauf: kleine Aufgaben, 
 4. PDF-Konfigurationsübersicht und Admin-Verwaltung mit manuell dokumentierter Übernahme in AMS-ERP.
 5. Abnahme, mobile Bedienung sowie Backup und Wiederherstellung.
 
-Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länder-, Steuer- und Lieferkostenregeln, Zugriff auf fremde Anfragen, Adminberechtigungen und unveränderte historische Preise. Unzulässige Kombinationen werden geprüft, sofern fachliche Einschränkungen bestätigt sind. Zusätzlich wird der vollständige Ablauf von der Konfiguration bis zur PDF-Konfigurationsübersicht geprüft. Ein Verkäufer prüft an einem Beispielfall, ob sich die erforderlichen Angaben manuell in AMS-ERP übernehmen lassen. CI-Prüfungen berücksichtigen sowohl .NET als auch das Angular-Frontend: Backend-Build und Tests sowie Frontend-Build und relevante Komponenten- und Service-Tests. Direkte Aufrufe und Neuladen von Frontend-Routen sowie Anmeldung und API-Zugriff werden beim Deployment geprüft.
+Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länder-, Steuer- und Lieferkostenregeln, Zugriff auf fremde Anfragen, Adminberechtigungen und unveränderte historische Preise. Unzulässige Kombinationen werden geprüft, sofern fachliche Einschränkungen bestätigt sind. Zusätzlich wird der vollständige Ablauf von der Konfiguration bis zur PDF-Konfigurationsübersicht geprüft. Ein Verkäufer prüft an einem Beispielfall, ob sich die erforderlichen Angaben manuell in AMS-ERP übernehmen lassen. Die Kernfunktionen werden in aktuellen Versionen von Chrome, Safari, Firefox und Edge geprüft. CI-Prüfungen berücksichtigen sowohl .NET als auch das Angular-Frontend: Backend-Build und Tests sowie Frontend-Build und relevante Komponenten- und Service-Tests. Direkte Aufrufe und Neuladen von Frontend-Routen sowie Anmeldung und API-Zugriff werden beim Deployment geprüft.
 
 # 7. Offene Entscheidungen und Klärungszeitpunkte
 
 | Entscheidung | Noch zu klären | Spätestens erforderlich |
 | --- | --- | --- |
-| Datenbank | PostgreSQL oder SQL Server und passender EF-Core-Provider. | Vor den ersten verbindlichen Datenbankmigrationen. |
+| Datenbank | PostgreSQL ist gewählt; passender EF-Core-Provider und Betriebskonfiguration sind festzulegen. | Vor den ersten verbindlichen Datenbankmigrationen. |
 | Technologieversionen | Kompatible Versionen von .NET, EF Core, Angular, TypeScript und Node.js. | Vor dem Anlegen der Anwendungsprojekte; anschließend im README festhalten. |
 | Hosting und Homepage | Anbieter, Budget, Betriebsverantwortung, URL-Pfad und Einbindung der Angular-SPA; möglichst gemeinsame Domain mit der API. | Vor der Hosting-Einrichtung und der endgültigen Cookie-Konfiguration. |
 | Anmeldung | Freie Konfiguration und Anmeldung spätestens beim Absenden sind empfohlen; Gastanfragen sind noch nicht beschlossen. | Vor Umsetzung der Benutzerzuordnung und des Anfrageformulars. |
@@ -159,5 +154,3 @@ Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länd
 | Bearbeitungsstatus | Endgültige Statuswerte und erlaubte Übergänge. | Vor Umsetzung der Statusbearbeitung im Adminbereich. |
 | Datensicherung | Backupintervall, Aufbewahrungsdauer und Verantwortlichkeit für Wiederherstellung. | Vor dem produktiven Betrieb; Wiederherstellung vor Abnahme prüfen. |
 | Abnahme | Termin und messbare Zielwerte aus dem Product Goal. | Vor der verbindlichen Abnahmeplanung. |
-
-Die Teamentscheidungen werden mit Begründung in diesem Dokument nachgetragen. Fachliche Regeln, PDF-Inhalte und der Ablauf der manuellen ERP-Übernahme werden mit der Firma abgestimmt. Eine 3D-Vorschau wird nur bei einer späteren ausdrücklichen Erweiterung des Projektumfangs geplant.
