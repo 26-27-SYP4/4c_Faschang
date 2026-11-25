@@ -2,107 +2,293 @@
 
 **Zugehöriger Arbeitsauftrag:** [#2 – Funktionale Anforderungen ausarbeiten](../Anforderungsdokument.md#arbeitsauftrag-2--funktionale-anforderungen-ausarbeiten)
 
-Jede Anforderung beschreibt ein beobachtbares Verhalten. Wo Geschäftsregeln noch fehlen, ist die Anforderung als offen markiert und erfindet keine Regel.
+Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Prioritäten sind Vorschläge. Offene Geschäftsregeln sind als offen gekennzeichnet und werden nicht vorweggenommen.
 
-## F-01 – Konfigurationsoptionen anzeigen
+## F-01 – Auswahlmöglichkeiten konfigurieren
 
-- **Beschreibung:** Der Konfigurator bietet die verfügbaren Auswahlmöglichkeiten für Grundkorpus, Seitenwände, Dach und Zubehör an.
-- **Priorität:** Muss (Vorschlag)
-- **Status:** Bestätigt durch das Product Goal; konkreter Katalog offen
-- **Akzeptanzkriterien:** Alle vom Admin freigegebenen Optionen werden in der passenden Kategorie mit ihrer verständlichen Bezeichnung angezeigt. Nicht verfügbare Optionen können nicht ausgewählt werden.
-- **Offen:** Vollständiger Optionskatalog und erforderliche Detailangaben.
+### F-01.1 – Kategorien anzeigen
 
-## F-02 – Gültige Kombinationen berücksichtigen
-
-- **Beschreibung:** Der Konfigurator verhindert oder kennzeichnet Kombinationen, die laut den bestätigten Geschäftsregeln nicht zulässig sind.
-- **Priorität:** Muss (Vorschlag)
-- **Status:** Offen
-- **Akzeptanzkriterien:** Nach Festlegung der Kombinationsregeln werden erlaubte und nicht erlaubte Beispielkombinationen dokumentiert und gegen das konfigurierte Verhalten geprüft.
-- **Offen:** Es ist noch nicht bekannt, ob und welche Kombinationen ausgeschlossen werden müssen.
-
-## F-03 – Vorschau aktualisieren
-
-- **Beschreibung:** Die visuelle Vorschau stellt die ausgewählte Ofenausführung dar und aktualisiert sich bei einer Auswahländerung.
+- **Beschreibung:** Der Konfigurator zeigt die Kategorien Grundkorpus, Seitenwände, Dach und Zubehör.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Akzeptanzkriterien:** Nach Änderung einer Komponente zeigt die Vorschau die gewählte Ausführung; die angezeigten Bestandteile stimmen mit der Zusammenfassung überein.
-- **Offen:** Welche Komponenten visuell dargestellt werden können und welche Bilder/Modelle bereitgestellt werden.
+- **Akzeptanzkriterien:** Alle vier Kategorien sind im Konfigurator erkennbar. Eine Kategorie ohne verfügbare Optionen wird nicht als auswählbar dargestellt.
+
+### F-01.2 – Verfügbare Optionen je Kategorie anzeigen
+
+- **Beschreibung:** Innerhalb einer Kategorie zeigt der Konfigurator alle dafür freigegebenen Optionen mit verständlicher Bezeichnung.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Grundfunktion bestätigt; Optionskatalog offen
+- **Akzeptanzkriterien:** Jede aktive Option erscheint genau in ihrer vorgesehenen Kategorie. Archivierte oder deaktivierte Optionen können nicht neu ausgewählt werden.
+- **Offen:** Vollständiger Optionskatalog und erforderliche Angaben je Option.
+
+### F-01.3 – Auswahl ändern
+
+- **Beschreibung:** Der Kunde kann eine Option auswählen, wechseln oder – wo zulässig – abwählen.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigt durch das Product Goal
+- **Akzeptanzkriterien:** Die Oberfläche zeigt eindeutig, welche Optionen ausgewählt sind. Nach einer Änderung werden alle davon abhängigen Ansichten aktualisiert.
+- **Offen:** Ob in jeder Kategorie genau eine, mindestens eine oder mehrere Optionen gewählt werden müssen.
+
+## F-02 – Zulässige Kombinationen prüfen
+
+### F-02.1 – Kombinationsregeln anwenden
+
+- **Beschreibung:** Der Konfigurator prüft die Auswahl anhand der vom Unternehmen bestätigten Kombinationsregeln.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Offen
+- **Akzeptanzkriterien:** Für jede bestätigte Regel gibt es mindestens eine erlaubte und, falls zutreffend, eine verbotene Beispielkombination. Die Anwendung bewertet diese Beispiele wie in der Regel festgelegt.
+- **Offen:** Ob Einschränkungen bestehen und welche Kombinationen betroffen sind.
+
+### F-02.2 – Ungültige Auswahl erklären
+
+- **Beschreibung:** Wenn eine Kombination nicht zulässig ist, zeigt der Konfigurator an, welche Auswahl geändert werden muss.
+- **Priorität:** Soll (Vorschlag)
+- **Status:** Vorgeschlagen; abhängig von F-02.1
+- **Akzeptanzkriterien:** Bei jeder definierten ungültigen Beispielkombination wird eine verständliche Rückmeldung angezeigt; der Kunde kann die betroffene Auswahl ändern.
+- **Offen:** Wortlaut und gewünschtes Verhalten, falls mehrere Optionen angepasst werden können.
+
+### F-02.3 – Ungültige Anfrage verhindern
+
+- **Beschreibung:** Eine Konfiguration, die bestätigten Kombinationsregeln widerspricht, kann nicht als Anfrage abgesendet werden.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Vorgeschlagen; abhängig von F-02.1
+- **Akzeptanzkriterien:** Der Absendevorgang wird für jede verbotene Beispielkombination abgelehnt; die Auswahl bleibt sichtbar und kann korrigiert werden.
+
+## F-03 – Visuelle Vorschau anzeigen
+
+### F-03.1 – Vorschau für die aktuelle Auswahl darstellen
+
+- **Beschreibung:** Die Vorschau zeigt die Ofenausführung entsprechend der aktuellen Auswahl.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigt durch das Product Goal
+- **Akzeptanzkriterien:** Für eine vereinbarte Beispielkonfiguration stimmt die angezeigte Vorschau mit den gewählten Komponenten überein.
+- **Offen:** Welche Komponenten visuell darstellbar sind und welche Bilder oder Modelle bereitgestellt werden.
+
+### F-03.2 – Vorschau nach Änderungen aktualisieren
+
+- **Beschreibung:** Eine Änderung an einer Auswahl aktualisiert die betroffenen Teile der Vorschau.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigt durch das Product Goal
+- **Akzeptanzkriterien:** Nach jeder Änderung der Beispielauswahl zeigt die Vorschau den neuen Stand und keine zuvor abgewählten Komponenten.
 
 ## F-04 – Preis berechnen und anzeigen
 
-- **Beschreibung:** Der Konfigurator berechnet den angezeigten Gesamtpreis anhand der hinterlegten Preise der ausgewählten Bestandteile.
+### F-04.1 – Preise der gewählten Bestandteile verwenden
+
+- **Beschreibung:** Für die Berechnung werden die aktuell gültigen, im System hinterlegten Preise der gewählten Bestandteile verwendet.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Grundfunktion bestätigt; Preisregeln teilweise offen
+- **Akzeptanzkriterien:** Für jede Testoption wird der im System hinterlegte Preis in der Berechnung berücksichtigt.
+
+### F-04.2 – Gesamtpreis berechnen
+
+- **Beschreibung:** Der Konfigurator berechnet den Gesamtpreis aus den gewählten Bestandteilen nach den bestätigten Preisregeln.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Berechnung bestätigt; Preisregeln teilweise offen
-- **Akzeptanzkriterien:** Für jede freigegebene Beispielkonfiguration entspricht der angezeigte Betrag der Summe nach den bestätigten Preisregeln. Eine Änderung der Auswahl aktualisiert den Preis.
-- **Offen:** Länder- und kundenspezifische Preise und Steuern, Währung, Rundung, Lieferkosten und allfällige weitere Zuschläge. Bis zur Klärung darf kein Preis als verbindliches Angebot bezeichnet werden.
+- **Akzeptanzkriterien:** Für freigegebene Beispielkonfigurationen stimmt das Ergebnis mit einer unabhängig vorbereiteten Sollberechnung nach denselben Regeln überein.
+- **Offen:** Länder- und kundenspezifische Preise und Steuern, Währung, Rundung, Lieferkosten und allfällige weitere Zuschläge.
 
-## F-05 – Konfiguration zusammenfassen
+### F-04.3 – Preis nach Auswahländerung aktualisieren
 
-- **Beschreibung:** Vor dem Absenden zeigt die Webapp eine Zusammenfassung der ausgewählten Ausführung und des berechneten Preises.
+- **Beschreibung:** Eine Änderung der Auswahl löst eine neue Preisberechnung aus.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigt durch das Product Goal
+- **Akzeptanzkriterien:** Nach Hinzufügen, Wechseln oder Entfernen einer preiswirksamen Option entspricht die Anzeige der neu berechneten Summe.
+
+### F-04.4 – Preis als unverbindlich kennzeichnen
+
+- **Beschreibung:** Der angezeigte Konfiguratorpreis wird nicht als offizielles Angebot dargestellt.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigt durch das Product Goal
+- **Akzeptanzkriterien:** In der Preisansicht und vor dem Absenden ist erkennbar, dass die Preisangabe kein offizielles Angebot ersetzt. Das offizielle Angebot wird in AMS-ERP erstellt.
+
+## F-05 – Konfiguration vor dem Absenden prüfen
+
+### F-05.1 – Zusammenfassung anzeigen
+
+- **Beschreibung:** Vor dem Absenden zeigt die Webapp eine Zusammenfassung aller ausgewählten Komponenten und des berechneten Preises.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigt durch das Product Goal
+- **Akzeptanzkriterien:** Die Zusammenfassung enthält jede ausgewählte Komponente und denselben Preis wie der Konfigurator.
+
+### F-05.2 – Auswahl aus der Zusammenfassung korrigieren
+
+- **Beschreibung:** Der Kunde kann von der Zusammenfassung zurück zur Konfiguration wechseln und Änderungen vornehmen.
 - **Priorität:** Soll (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Akzeptanzkriterien:** Die Zusammenfassung enthält alle ausgewählten Komponenten und den im Konfigurator angezeigten Gesamtpreis. Änderungen vor dem Absenden sind möglich.
+- **Akzeptanzkriterien:** Nach einer Korrektur werden Vorschau, Zusammenfassung und Preis auf denselben neuen Auswahlstand aktualisiert.
 
 ## F-06 – Anfrage erfassen und speichern
 
-- **Beschreibung:** Ein Kunde kann seine Konfiguration mit den vereinbarten Kontaktdaten als Anfrage übermitteln. Die Anfrage wird gespeichert und ist für die zuständige Admin-/Vertriebsrolle sichtbar.
+### F-06.1 – Kontaktdaten erfassen
+
+- **Beschreibung:** Das Anfrageformular erfasst die vom Unternehmen festgelegten Kontaktdaten.
 - **Priorität:** Muss (Vorschlag)
-- **Status:** Grundablauf bestätigt; Formulardetails offen
-- **Akzeptanzkriterien:** Eine gültige Anfrage wird einmal gespeichert, erhält eine eindeutige Kennung und erscheint mit Konfiguration und Kontaktdaten in der Admin-Ansicht. Bei fehlenden Pflichtangaben wird erklärt, was ergänzt werden muss.
-- **Offen:** Pflichtfelder, Gastanfragen, Bestätigung an den Kunden und konkretes Anfrage-Statusmodell.
+- **Status:** Grundablauf bestätigt; Felder offen
+- **Akzeptanzkriterien:** Die festgelegten Felder sind im Formular vorhanden und werden mit der Anfrage gespeichert.
+- **Offen:** Welche Felder Pflichtfelder sind und ob eine Anfrage ohne Kundenkonto abgesendet werden darf.
+
+### F-06.2 – Eingaben prüfen
+
+- **Beschreibung:** Vor dem Absenden prüft die Webapp Pflichtfelder und deren festgelegtes Format.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Vorgeschlagen; abhängig von F-06.1
+- **Akzeptanzkriterien:** Fehlende oder ungültig formatierte Pflichtangaben verhindern das Absenden. Die Rückmeldung nennt das betroffene Feld verständlich.
+
+### F-06.3 – Anfrage absenden und speichern
+
+- **Beschreibung:** Nach erfolgreicher Prüfung speichert die Webapp die Anfrage zusammen mit Konfiguration, Kontaktdaten und Preisstand.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigter Grundablauf
+- **Akzeptanzkriterien:** Eine gültig abgesendete Anfrage wird genau einmal gespeichert, erhält eine eindeutige Kennung und ist für Admin/Vertrieb auffindbar.
+
+### F-06.4 – Ergebnis des Absendevorgangs anzeigen
+
+- **Beschreibung:** Die Webapp informiert den Kunden, ob die Anfrage erfolgreich gespeichert wurde.
+- **Priorität:** Soll (Vorschlag)
+- **Status:** Vorgeschlagen; Bestätigungskanal offen
+- **Akzeptanzkriterien:** Bei Erfolg wird eine eindeutige Bestätigung angezeigt. Bei einem Fehler wird erklärt, dass die Anfrage nicht erfolgreich übermittelt wurde und welche nächsten Schritte möglich sind.
+- **Offen:** Ob zusätzlich eine Bestätigung per E-Mail erforderlich ist.
 
 ## F-07 – PDF-Konfigurationsübersicht erzeugen
 
-- **Beschreibung:** Für eine übermittelte Anfrage wird eine PDF-Konfigurationsübersicht erzeugt, die als Grundlage für Beratung und manuelle Übernahme nach AMS-ERP dient.
+### F-07.1 – PDF zur gespeicherten Anfrage erzeugen
+
+- **Beschreibung:** Für eine gespeicherte Anfrage erstellt die Webapp eine PDF-Konfigurationsübersicht.
 - **Priorität:** Muss (Vorschlag)
-- **Status:** Erzeugung und Zweck bestätigt; Inhalt offen
-- **Akzeptanzkriterien:** Für eine gespeicherte Anfrage kann eine PDF-Datei abgerufen werden; die darin enthaltenen Konfigurations- und Preisdaten stimmen mit der gespeicherten Anfrage zum Absendezeitpunkt überein.
-- **Offen:** Verbindliche Felder, Layout, Gültigkeit der Preisangabe und ob Kunden das PDF selbst herunterladen.
-- **Abgrenzung:** Das PDF ist kein offizielles Angebot. Die offizielle Angebotserstellung erfolgt in AMS-ERP.
+- **Status:** Erzeugung und Zweck bestätigt
+- **Akzeptanzkriterien:** Nach erfolgreichem Speichern ist der Anfrage eine PDF-Datei zugeordnet, die geöffnet werden kann.
+
+### F-07.2 – Vereinbarte Angaben in das PDF übernehmen
+
+- **Beschreibung:** Das PDF enthält die für Beratung und manuelle Übernahme nach AMS-ERP vereinbarten Angaben.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Zweck bestätigt; Feldliste offen
+- **Akzeptanzkriterien:** Jedes später festgelegte Pflichtfeld erscheint im PDF mit demselben Wert wie in der gespeicherten Anfrage.
+- **Offen:** Verbindliche Feldliste, Layout und ob Kunden das PDF selbst herunterladen.
+
+### F-07.3 – PDF als Konfigurationsübersicht kennzeichnen
+
+- **Beschreibung:** Das PDF wird als Konfigurationsübersicht und nicht als offizielles Angebot ausgegeben.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Bestätigt durch den AMS-ERP-Ablauf
+- **Akzeptanzkriterien:** Das PDF ist eindeutig als Konfigurationsübersicht erkennbar. Es behauptet nicht, ein verbindliches Angebot zu sein. Das offizielle Angebot wird anschließend in AMS-ERP erstellt.
 
 ## F-08 – Historische Anfragewerte erhalten
 
-- **Beschreibung:** Eine gespeicherte Anfrage behält die zum Absendezeitpunkt verwendete Konfiguration und Preisberechnung, auch wenn Admins Optionen oder Preise später ändern.
+### F-08.1 – Konfiguration zum Absendezeitpunkt speichern
+
+- **Beschreibung:** Eine gespeicherte Anfrage behält die zum Absendezeitpunkt ausgewählten Komponenten, auch wenn Optionen später geändert oder deaktiviert werden.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Vorgeschlagen im Backlog; fachliche Bestätigung erforderlich
-- **Akzeptanzkriterien:** Eine vor einer Preisänderung gespeicherte Beispielanfrage zeigt nach der Änderung weiterhin ihre ursprünglichen Werte; eine neue Anfrage verwendet die aktualisierten Werte.
-- **Offen:** Ob der gespeicherte Preis als unverbindliche Momentaufnahme oder mit weiterer fachlicher Bedeutung gilt.
+- **Akzeptanzkriterien:** Nach einer Änderung oder Deaktivierung einer Option zeigt eine ältere Anfrage weiterhin die ursprünglich gespeicherte Komponentenauswahl.
+
+### F-08.2 – Preisstand zum Absendezeitpunkt speichern
+
+- **Beschreibung:** Eine gespeicherte Anfrage behält die zum Absendezeitpunkt verwendeten Preiswerte und das berechnete Ergebnis.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Vorgeschlagen im Backlog; fachliche Bestätigung erforderlich
+- **Akzeptanzkriterien:** Nach einer Preisänderung zeigt eine ältere Anfrage weiterhin ihre ursprünglichen Preiswerte; eine neue Anfrage verwendet die aktualisierten Preise.
+- **Offen:** Ob der gespeicherte Preis eine unverbindliche Momentaufnahme oder Grundlage für weitere Geschäftsregeln ist.
 
 ## F-09 – Kundenkonto und eigene Anfragen
 
-- **Beschreibung:** Angemeldete Kunden können ihre eigenen Anfragen einsehen. Kunden dürfen nicht auf Anfragen anderer Kunden zugreifen.
+### F-09.1 – Eigene Anfragen auflisten
+
+- **Beschreibung:** Ein angemeldeter Kunde kann seine gespeicherten Anfragen in einer Übersicht sehen.
 - **Priorität:** Soll (Vorschlag)
-- **Status:** Kundenkonto und Zugriff auf eigene Anfragen im Product Goal genannt
-- **Akzeptanzkriterien:** Ein Kunde sieht seine gespeicherten Anfragen; ein Zugriff auf die Anfrage eines anderen Kunden wird verweigert.
-- **Offen:** Ob ein Konto zum Absenden zwingend erforderlich ist, Registrierung, Passwortzurücksetzung und Kontolöschung.
+- **Status:** Kundenkonto und eigene Anfragen im Product Goal genannt
+- **Akzeptanzkriterien:** Die Übersicht zeigt nur Anfragen an, die dem angemeldeten Kundenkonto zugeordnet sind.
+
+### F-09.2 – Eigene Anfrage öffnen
+
+- **Beschreibung:** Ein Kunde kann die Details einer eigenen Anfrage ansehen.
+- **Priorität:** Soll (Vorschlag)
+- **Status:** Zugriff auf eigene Anfragen im Product Goal genannt
+- **Akzeptanzkriterien:** Die Detailansicht zeigt die gespeicherte Konfiguration und den gespeicherten Preisstand dieser Anfrage.
+- **Offen:** Ob und wie das PDF im Kundenkonto abrufbar sein soll.
+
+### F-09.3 – Konto für Anfrage festlegen
+
+- **Beschreibung:** Der Anfrageablauf berücksichtigt die vom Team festgelegte Regel für angemeldete Kunden und Gäste.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Offen
+- **Akzeptanzkriterien:** Nach Festlegung der Regel kann eine Anfrage nur in den ausdrücklich erlaubten Konto-Szenarien abgesendet werden.
+- **Offen:** Ob ein Konto zum Absenden verpflichtend ist; Registrierung, Passwortzurücksetzung und Kontolöschung.
 
 ## F-10 – Optionen und Preise administrieren
 
-- **Beschreibung:** Berechtigte Admins können verfügbare Konfigurationsoptionen und deren Preise ohne Codeänderung pflegen.
+### F-10.1 – Optionen pflegen
+
+- **Beschreibung:** Berechtigte Admins können Konfigurationsoptionen ohne Codeänderung anlegen, bearbeiten, aktivieren und deaktivieren.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Pflege von Optionen im Product Goal bestätigt; genaue Felder offen
+- **Akzeptanzkriterien:** Eine gespeicherte Änderung ist in der Admin-Ansicht sichtbar. Deaktivierte Optionen stehen für neue Konfigurationen nicht mehr zur Auswahl.
+- **Offen:** Pflichtfelder und ob Optionen gelöscht oder nur deaktiviert werden dürfen.
+
+### F-10.2 – Preise pflegen
+
+- **Beschreibung:** Berechtigte Admins können den Preis einer Option ohne Codeänderung ändern.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Pflege von Preisen im Product Goal bestätigt
+- **Akzeptanzkriterien:** Nach dem Speichern wird der neue Preis bei einer neuen Konfiguration verwendet. Bereits gespeicherte Anfragen bleiben gemäß F-08 nachvollziehbar.
+- **Offen:** Währung, Steuerbehandlung und länder- oder kundenspezifische Preisfelder.
+
+### F-10.3 – Änderungen im Konfigurator verwenden
+
+- **Beschreibung:** Der Konfigurator verwendet die aktuell freigegebenen Optionen und Preise.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Akzeptanzkriterien:** Eine Änderung an einer aktiven Option oder ihrem Preis wird nach dem Speichern im Konfigurator verwendet. Historische Anfragen bleiben entsprechend F-08 nachvollziehbar.
-- **Offen:** Welche Felder, Freigaben, Änderungsprotokolle und Archivierungsregeln erforderlich sind.
+- **Akzeptanzkriterien:** Nach dem Speichern einer Admin-Änderung zeigt eine neu gestartete Konfiguration den aktualisierten Stand.
 
-## F-11 – Anfragen administrieren und bearbeiten
+## F-11 – Anfragen administrieren und manuell an AMS-ERP übergeben
 
-- **Beschreibung:** Admins/Vertrieb können alle eingegangenen Anfragen einsehen und im vereinbarten Umfang bearbeiten.
+### F-11.1 – Anfragenübersicht anzeigen
+
+- **Beschreibung:** Admin/Vertrieb kann alle eingegangenen Anfragen in einer Verwaltungsansicht sehen.
 - **Priorität:** Muss (Vorschlag)
-- **Status:** Grundfunktion bestätigt; Bearbeitungsumfang offen
-- **Akzeptanzkriterien:** Eine neue Anfrage erscheint in der Admin-Ansicht mit ihren gespeicherten Angaben. Nur berechtigte Admins können die Verwaltungsfunktionen nutzen.
-- **Offen:** Zulässige Bearbeitungen, Statuswerte, interne Notizen, Zuweisung und Kennzeichnung der manuellen ERP-Übernahme.
+- **Status:** Anfragenübersicht im Product Goal bestätigt
+- **Akzeptanzkriterien:** Eine gespeicherte Testanfrage erscheint mit Kennung und den gespeicherten Angaben in der Übersicht.
+
+### F-11.2 – Anfrage im Detail öffnen
+
+- **Beschreibung:** Admin/Vertrieb kann die vollständigen gespeicherten Angaben einer Anfrage öffnen.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Grundfunktion bestätigt
+- **Akzeptanzkriterien:** Die Detailansicht enthält Konfiguration, Kontaktdaten und den Preisstand, die mit der Anfrage gespeichert wurden.
+
+### F-11.3 – Anfrage im vereinbarten Umfang bearbeiten
+
+- **Beschreibung:** Admin/Vertrieb kann eine Anfrage im vom Unternehmen festgelegten Umfang bearbeiten.
+- **Priorität:** Soll (Vorschlag)
+- **Status:** Bearbeitung im Product Goal genannt; Umfang offen
+- **Akzeptanzkriterien:** Nach Festlegung der erlaubten Änderungen können diese gespeichert und anschließend in der Anfrageansicht wiedergefunden werden.
+- **Offen:** Bearbeitbare Felder, Statuswerte, interne Notizen und Zuweisung.
+
+### F-11.4 – Manuelle ERP-Übergabe unterstützen
+
+- **Beschreibung:** Die Anfrage und PDF-Konfigurationsübersicht stellen die vereinbarten Angaben für die manuelle Übernahme nach AMS-ERP bereit.
+- **Priorität:** Muss (Vorschlag)
+- **Status:** Manueller Ablauf im Product Goal bestätigt; Datenumfang offen
+- **Akzeptanzkriterien:** Admin/Vertrieb kann die vereinbarten Angaben aus der Anfrage bzw. PDF ablesen und manuell in AMS-ERP übertragen. Die Webapp erstellt kein offizielles Angebot und führt keine automatische ERP-Übertragung durch.
+- **Offen:** Ob die Webapp eine Markierung für „an AMS-ERP übergeben“ benötigt.
 
 ## F-12 – Rollen und Berechtigungen durchsetzen
 
-- **Beschreibung:** Die Webapp unterscheidet Kunden- und Admin-/Vertriebsberechtigungen.
+### F-12.1 – Verwaltungsfunktionen auf Admin/Vertrieb beschränken
+
+- **Beschreibung:** Nur Konten mit Admin-/Vertriebsrolle können Optionen, Preise und alle Anfragen verwalten.
 - **Priorität:** Muss (Vorschlag)
-- **Status:** Bestätigt durch das Product Goal
-- **Akzeptanzkriterien:** Kunden können ausschließlich eigene Anfragen einsehen; Verwaltungsfunktionen sind nur für berechtigte Admins verfügbar.
+- **Status:** Rollenmodell im Product Goal bestätigt
+- **Akzeptanzkriterien:** Ein Kundenkonto kann keine Verwaltungsfunktion ausführen. Ein Konto mit Admin-/Vertriebsrolle kann die vorgesehenen Verwaltungsfunktionen verwenden.
+- **Abgrenzung:** Die technische Prüfung der Sicherheit ist in [Q-04](Qualitaetsanforderungen.md#q-04--schutz-von-anmeldung-und-rollen) festgelegt.
 
 ## F-13 – In bestehende Homepage einbinden
 
-- **Beschreibung:** Der Konfigurator wird in die bestehende Firmenhomepage eingebunden.
+### F-13.1 – Konfigurator über die Homepage erreichbar machen
+
+- **Beschreibung:** Kunden können den Konfigurator über die vereinbarte Stelle der bestehenden Firmenhomepage öffnen.
 - **Priorität:** Soll (Vorschlag)
-- **Status:** Produktziel nennt die Einbindung; technische Ausführung offen
-- **Akzeptanzkriterien:** Nach Festlegung der Einbindungsart ist der Konfigurator über die vereinbarte Stelle der Homepage erreichbar und seine Kernabläufe funktionieren.
-- **Offen:** Hosting, Domain/Unterpfad, Navigation und technische Integrationsform.
+- **Status:** Einbindung im Product Goal genannt; technische Ausführung offen
+- **Akzeptanzkriterien:** Der vereinbarte Link oder Navigationseintrag öffnet den Konfigurator; dessen Kernabläufe sind über diesen Einstieg erreichbar.
+- **Offen:** Hosting, Domain oder Unterpfad, Navigation und technische Integrationsform.
