@@ -7,35 +7,50 @@ Dieses Dokument beschreibt den technischen Entwurf zur Umsetzung des Product Goa
 | Bereich | Technologie / Entscheidung | Begründung |
 | --- | --- | --- |
 | Frontend | Angular mit TypeScript | Komponenten für Konfigurator, Kundenkonto und Adminbereich; Angular Router übernimmt die Seitennavigation. |
-| Backend | ASP.NET Core Web API | Zentrale Verarbeitung von Preisberechnung, Anfragen, Berechtigungen und PDF-Erstellung. |
+| Backend | ASP.NET Core Web API auf .NET 10 LTS | Zentrale Verarbeitung von Preisberechnung, Anfragen, Berechtigungen und PDF-Erstellung. |
 | Sprache | C# im Backend, TypeScript im Frontend, HTML und CSS | Klare Zuständigkeiten und typisierte Datenmodelle auf beiden Seiten. |
 | UI | Responsive Angular-Komponenten und CSS | Bedienung auf Desktop, Tablet und Smartphone. Eine zusätzliche UI-Bibliothek ist noch offen. |
 | State Management | Angular Signals in einem Konfigurator-Service | Verwaltet die ausgewählten Bestandteile, Vorschau und angezeigten Preise. Eine zusätzliche State-Bibliothek ist zunächst nicht vorgesehen. |
 | Authentifizierung | Empfehlung: ASP.NET Core Identity mit HttpOnly-Cookies | Benutzerverwaltung und Rollen Kunde/Admin; Berechtigungen werden im Backend geprüft. |
-| Datenbank | Relationale SQL-Datenbank; PostgreSQL | Speichert Benutzer, Optionen, Preise und Anfragen. |
-| ORM | Entity Framework Core | Datenbankzugriff und versionierte Schemaänderungen durch Migrationen. Der Provider richtet sich nach der Datenbank. |
+| Datenbank | PostgreSQL | Speichert Benutzer, Optionen, Preise und Anfragen. Lokale und gehostete Datenbank verwenden dieselbe Hauptversion. |
+| ORM | Entity Framework Core 10 mit Npgsql.EntityFrameworkCore.PostgreSQL 10 | Datenbankzugriff und versionierte Schemaänderungen durch Migrationen. |
 | Ofenvorschau | Erste Umsetzung: 2D-Vorschau mit transparenten Bildschichten | Gewählte Bauteile werden in einer festen Perspektive kombiniert. Eine 3D-Vorschau wäre eine spätere Erweiterung. |
 | Navigation | Angular Router | Routen für Konfigurator, Anmeldung, eigene Anfragen und Adminbereich. |
 | Formulare | Angular Reactive Forms | Strukturierte Formulare mit Eingabeprüfung für Anmeldung, Anfragen und Verwaltung. |
 | API | HTTP mit JSON; Angular HttpClient; Beschreibung über OpenAPI | Angular-Services bündeln API-Aufrufe und Fehlerbehandlung; OpenAPI beschreibt den gemeinsamen Schnittstellenvertrag. |
 | API-Validierung | Serverseitige Eingabe- und Fachprüfung | Prüft Pflichtfelder, verfügbare Optionen und Preise; Kombinationsregeln nur, wenn entsprechende Einschränkungen fachlich bestätigt sind. |
-| PDF-Erstellung | PDF-Konfigurationsübersicht im Backend; Bibliothek noch offen, beispielsweise QuestPDF | Grundlage für die manuelle Datenübernahme in AMS-ERP. Das offizielle Angebot entsteht im ERP-System. Lizenz vor Auswahl prüfen. |
+| PDF-Erstellung | QuestPDF im Backend | Erzeugt die PDF-Konfigurationsübersicht für die manuelle Datenübernahme in AMS-ERP. Das offizielle Angebot entsteht im ERP-System. Vor einem produktiven Einsatz muss die Lizenzberechtigung der Firma geprüft und gegebenenfalls eine kostenpflichtige Lizenz eingeplant werden. |
 | Hintergrundjobs | Zunächst keine eigene Job-Infrastruktur vorgesehen | Bei späterem Hintergrundversand oder längeren PDF-Aufgaben erneut bewerten. |
-| CI/CD | GitHub Actions | Baut und prüft Frontend und Backend bei Pull Requests. Automatisches Deployment bleibt offen. |
-| Monitoring | Anwendungslogging und Erreichbarkeitsprüfung | Fehler bei Anfragen und Dokumenterstellung sollen nachvollziehbar sein. |
+| CI/CD | GitHub Actions für Build und Tests; Railway für Deployment der Testversion | Pull Requests werden geprüft. Nach erfolgreichem Merge auf `main` wird die gemeinsame Testversion aktualisiert. |
+| Monitoring | ASP.NET Core `ILogger` mit Konsolenausgabe und Erreichbarkeitsprüfung | Strukturierte Logs und Railway-Betriebsansicht machen Fehler bei Anfragen und Dokumenterstellung nachvollziehbar. |
 
 ## 1.1 Infrastruktur
 
 | Komponente | Entwurf | Begründung |
 | --- | --- | --- |
-| Hosting | Anbieter noch offen; möglichst gemeinsame Domain für Oberfläche und API | Oberfläche unter / und API unter /api vereinfachen Anmeldung und Betrieb. |
-| Frontend-Betrieb | Angular als clientseitige Single-Page Application (SPA); statische Build-Dateien | Bereitstellung über ASP.NET Core oder einen Webserver. Für Frontend-Routen ist ein Fallback auf index.html nötig; /api bleibt davon ausgenommen. Serverseitiges Rendering ist zunächst nicht vorgesehen. |
-| Datenbank | Dauerhaft betriebene SQL-Datenbank | Daten dürfen bei Neustarts oder Deployments nicht verloren gehen. |
+| Hosting | Railway für die gemeinsame Testumgebung; produktiver Anbieter mit der Firma abzustimmen | Die Testversion erhält eine eigene URL und Testdaten. Kosten und Betriebsverantwortung für echte Kunden werden vor der Veröffentlichung geklärt. |
+| Frontend-Betrieb | Angular als clientseitige Single-Page Application (SPA); statische Build-Dateien werden von ASP.NET Core ausgeliefert | Eine Webanwendung stellt Oberfläche unter `/` und API unter `/api` bereit. Für Frontend-Routen ist ein Fallback auf `index.html` nötig; `/api` bleibt davon ausgenommen. Serverseitiges Rendering ist zunächst nicht vorgesehen. |
+| Datenbank | Eigener PostgreSQL-Dienst auf Railway für die Testumgebung; lokal PostgreSQL über Docker Compose | Testdaten bleiben von späteren Produktivdaten getrennt. Daten überstehen Neustarts und Deployments. |
 | Transport | HTTPS | Schützt Anmeldung und übertragene Kundendaten. |
 | Secrets Management | Umgebungsvariablen bzw. Secret-Verwaltung des Hosters; lokal .NET User Secrets | Zugangsdaten werden außerhalb des Repositorys verwaltet. |
-| Logging | Strukturiertes Backend-Logging | Technische Fehler dokumentieren, ohne Passwörter oder vollständige Kundendaten zu protokollieren. |
+| Logging | ASP.NET Core `ILogger` und Konsolenausgabe | Technische Fehler dokumentieren, ohne Passwörter oder vollständige Kundendaten zu protokollieren. Zunächst keine zusätzliche Logging-Bibliothek. |
 | Backup | Automatisierte Datenbanksicherung und geprüfte Wiederherstellung | Erfüllt die Zuverlässigkeitsanforderung aus dem Product Goal. Intervall und Aufbewahrung sind noch festzulegen. |
-| Entwicklung | .NET SDK, Node.js, npm und Angular CLI | Kompatible Versionen, Startbefehle und lokale Konfiguration werden im README dokumentiert. Ein Entwicklungsproxy leitet /api an das lokale Backend weiter. |
+| Entwicklung | .NET SDK 10, Node.js 26 LTS, npm und projektlokale Angular CLI 22 | Versionen, Startbefehle und lokale Konfiguration werden im README dokumentiert. Ein Entwicklungsproxy leitet `/api` an das lokale Backend weiter. |
+
+## 1.2 Entwicklungs- und Testaufbau
+
+Die folgenden Festlegungen beschreiben den Aufbau, der mit der Hello-World-Anwendung umgesetzt wird. Sie sind noch keine Behauptung, dass die Infrastruktur bereits eingerichtet ist.
+
+| Bereich | Festlegung |
+| --- | --- |
+| Versionen | .NET SDK und ASP.NET Core 10 LTS; EF Core und Npgsql-Provider 10; Angular und Angular CLI 22; Node.js 26 LTS; TypeScript 6.0.x im von Angular 22 unterstützten Bereich. Die tatsächlich verwendeten Paketversionen werden beim Anlegen der Projekte in `global.json`, `.nvmrc` und Lockfiles festgehalten. |
+| Projektstruktur | `backend/Faschang.Api/` für die Web API, `backend/Faschang.Tests/` für Backend-Tests, `frontend/` für Angular, `compose.yaml` für die lokale Datenbank, `Dockerfile` für die Bereitstellung und `.github/workflows/ci.yml` für die automatische Prüfung. |
+| Lokal starten | Das README dokumentiert Installation, `docker compose up -d` für PostgreSQL, `dotnet run` für das Backend und `npm ci` sowie `npm start` für das Frontend. Die Angular-CLI wird aus dem Projekt verwendet; Zugangsdaten stehen nicht im Repository. |
+| Hello World | Die API liefert unter `/api/hello` eine einfache Antwort. Die Angular-Startseite ruft den Endpunkt über den lokalen `/api`-Proxy auf und zeigt die Antwort. Ein zweites Teammitglied prüft den Start anhand des README. Für diesen ersten Durchstich ist noch keine Datenbankabfrage nötig. |
+| CI | GitHub Actions läuft bei Pull Requests und nach Änderungen auf `main`. Der Workflow stellt .NET und Node.js bereit, führt `dotnet restore`, `dotnet build`, `dotnet test`, `npm ci` und `npm run build` aus. Frontend-Tests werden ergänzt, sobald prüfbare Komponenten oder Services vorhanden sind. |
+| Gemeinsamer Test | Auf Railway wird eine Testumgebung mit einer eigenen URL eingerichtet. Ein Docker-Build erstellt Angular und ASP.NET Core; ASP.NET Core liefert die Angular-Dateien und die API aus einem Webdienst aus. PostgreSQL läuft als eigener Dienst mit Testdaten. Railway übernimmt Änderungen von `main` erst nach erfolgreichen GitHub-Prüfungen. |
+
+Eine spätere Produktivumgebung erhält eigene Konfiguration und eine getrennte Datenbank. Vor einem Kundenbetrieb werden Domain, Zuständigkeit, laufende Kosten, Datensicherung und Wiederherstellung mit der Firma festgelegt.
 
 # 2. Architektur und Zuständigkeiten
 
@@ -143,13 +158,12 @@ Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länd
 
 | Entscheidung | Noch zu klären | Spätestens erforderlich |
 | --- | --- | --- |
-| Datenbank | PostgreSQL ist gewählt; passender EF-Core-Provider und Betriebskonfiguration sind festzulegen. | Vor den ersten verbindlichen Datenbankmigrationen. |
-| Technologieversionen | Kompatible Versionen von .NET, EF Core, Angular, TypeScript und Node.js. | Vor dem Anlegen der Anwendungsprojekte; anschließend im README festhalten. |
-| Hosting und Homepage | Anbieter, Budget, Betriebsverantwortung, URL-Pfad und Einbindung der Angular-SPA; möglichst gemeinsame Domain mit der API. | Vor der Hosting-Einrichtung und der endgültigen Cookie-Konfiguration. |
+| Testumgebung | Railway-Zugang, Kostenübernahme für die Testversion und genaue Datenbank-Hauptversion. | Vor der Einrichtung der Railway-Dienste und den ersten Migrationen. |
+| Produktivhosting und Homepage | Anbieter, Budget, Betriebsverantwortung, Domain und Einbindung in die bestehende Homepage. | Vor der Veröffentlichung für Kunden und der endgültigen Cookie-Konfiguration. |
 | Anmeldung | Freie Konfiguration und Anmeldung spätestens beim Absenden sind empfohlen; Gastanfragen sind noch nicht beschlossen. | Vor Umsetzung der Benutzerzuordnung und des Anfrageformulars. |
 | Kombinationsregeln | Ob sich Komponenten ausschließen und welche Einschränkungen tatsächlich gelten. | Vor Umsetzung einer Regelverwaltung oder entsprechender Auswahlprüfung. |
 | Preisberechnung | Verkaufsland, Netto-/Bruttopreise, Steuerregeln, Rundung und Berücksichtigung möglicher Lieferkosten; Besonderheiten der Schweiz. | Vor dem endgültigen Preismodell und der fachlichen Abnahme der Preisberechnung. |
-| PDF-Inhalt und Speicherung | Benötigte Angaben, Bibliothek und Lizenz, Speicherung der PDF-Dateien oder reproduzierbare Erzeugung sowie Versionierung und Aufbewahrung. | Vor Umsetzung der Dokumenterstellung und Dokumentablage. |
+| PDF-Inhalt, Lizenz und Speicherung | Benötigte Angaben, QuestPDF-Lizenzberechtigung der Firma, Speicherung der PDF-Dateien oder reproduzierbare Erzeugung sowie Versionierung und Aufbewahrung. | Vor Umsetzung der Dokumenterstellung; Lizenz vor produktiver Verwendung klären. |
 | E-Mail-Versand | Ob ein Versand benötigt wird und welcher Dienst ihn gegebenenfalls übernimmt. | Vor Umsetzung einer Versandfunktion; ein Versanddienst wäre eine zusätzliche externe Schnittstelle. |
 | Bearbeitungsstatus | Endgültige Statuswerte und erlaubte Übergänge. | Vor Umsetzung der Statusbearbeitung im Adminbereich. |
 | Datensicherung | Backupintervall, Aufbewahrungsdauer und Verantwortlichkeit für Wiederherstellung. | Vor dem produktiven Betrieb; Wiederherstellung vor Abnahme prüfen. |
