@@ -2,68 +2,68 @@
 
 **Zugehöriger Arbeitsauftrag:** [#3 – Qualitätsanforderungen ausarbeiten](../Anforderungsdokument.md#arbeitsauftrag-3--qualitätsanforderungen-ausarbeiten)
 
-Messwerte und Bedingungen werden nur dann als feste Ziele behandelt, wenn das Team sie bestätigt hat. Andernfalls sind sie als offen oder vorgeschlagen gekennzeichnet.
+Die Merkmale stammen aus dem Product Goal. Prioritäten sind Vorschläge. Messwerte und Testbedingungen bleiben offen, bis das Team sie bestätigt. Alle Prüfungen sind geplant und noch nicht durchgeführt.
 
 ## Q-01 – Bedienbarkeit auf verschiedenen Geräten
 
-- **Beschreibung:** Die Kernabläufe sind auf Desktop, Tablet und Smartphone bedienbar.
+- **Beschreibung:** Die Kernabläufe funktionieren auf Desktop, Tablet und Smartphone.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Prüfung:** Konfigurator, Vorschau, Zusammenfassung und Anfrageformular manuell auf vereinbarten Desktop-, Tablet- und Smartphone-Ansichtsgrößen durchgehen.
-- **Offen:** Konkrete Mindestansichtsgrößen und Testgeräte.
+- **Prüfung:** Kernabläufe auf vereinbarten Geräten und Ansichtsgrößen durchspielen; Probleme dokumentieren.
+- **Offen:** Mindestansichtsgrößen und Testgeräte.
 
 ## Q-02 – Verständliche Bedienung und Rückmeldungen
 
-- **Beschreibung:** Bezeichnungen und Rückmeldungen sind für Kunden ohne technische Vorkenntnisse verständlich.
+- **Beschreibung:** Kunden können den Konfigurator ohne technische Vorkenntnisse bedienen.
 - **Priorität:** Soll (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Prüfung:** Repräsentative Nutzer führen die Kernabläufe ohne Anleitung durch; Probleme und Rückmeldungen werden dokumentiert.
-- **Offen:** Anzahl der Testpersonen und vereinbartes Erfolgskriterium.
+- **Prüfung:** Nutzer führen die Kernabläufe ohne Anleitung durch. Abschlüsse und Verständnisprobleme dokumentieren.
+- **Offen:** Anzahl der Testpersonen und Erfolgskriterium.
 
 ## Q-03 – Browserkompatibilität
 
-- **Beschreibung:** Kernfunktionen sind in aktuellen Versionen von Chrome, Safari, Firefox und Edge nutzbar.
+- **Beschreibung:** Kernfunktionen laufen in aktuellen Versionen von Chrome, Safari, Firefox und Edge.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Prüfung:** Kernabläufe in den zum Testzeitpunkt aktuellen Versionen der vier Browser durchführen und Versionen/Ergebnisse protokollieren.
-- **Offen:** Umgang mit älteren Versionen und konkrete Browser-/Betriebssystemkombinationen.
+- **Prüfung:** Kernabläufe in allen vier Browsern testen; Versionen und Ergebnisse festhalten.
+- **Offen:** Ältere Versionen und Browser-/Betriebssystemkombinationen.
 
 ## Q-04 – Schutz von Anmeldung und Rollen
 
 - **Beschreibung:** Passwörter werden sicher gehasht; Anmeldung und Rollenprüfung schützen Kundenanfragen und Admin-Funktionen.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Prüfung:** Prüfen, dass Passwörter nicht im Klartext gespeichert werden, Kunden keine fremden Anfragen abrufen können und nicht angemeldete bzw. nicht berechtigte Nutzer keine Admin-Funktionen verwenden können.
-- **Offen:** Weitere Sicherheitsanforderungen, Richtlinien und formaler Prüfungsumfang.
+- **Prüfung:** Passwortspeicherung prüfen. Zugriffe auf fremde Anfragen und Admin-Funktionen mit Kundenkonten sowie nicht angemeldeten Nutzern testen.
+- **Offen:** Weitere Sicherheitsregeln und Prüfumfang.
 
 ## Q-05 – Reaktionszeit von Vorschau und Preis
 
-- **Beschreibung:** Änderungen an der Auswahl aktualisieren Vorschau und Preis zügig und ohne störende Wartezeit.
+- **Beschreibung:** Vorschau und Preis aktualisieren sich nach einer Auswahländerung ohne merkliche Verzögerung.
 - **Priorität:** Soll (Vorschlag)
 - **Status:** Ziel im Product Goal beschrieben; nicht quantifiziert
-- **Prüfung:** Reaktionszeit bei repräsentativen Auswahländerungen unter dokumentierten Testbedingungen messen und Ergebnisse protokollieren.
-- **Offen:** Maximal zulässige Reaktionszeit, Datenmenge, Gerät und Netzbedingungen.
+- **Prüfung:** Zeit bis zur Aktualisierung von Vorschau und Preis messen; Testbedingungen festhalten.
+- **Offen:** Maximale Reaktionszeit, Testdaten, Gerät und Netzwerk.
 
 ## Q-06 – Wartbarkeit
 
-- **Beschreibung:** Das im Product Goal vorgesehene .NET-Backend ist modular aufgebaut; Optionen und Preise sind über Admin-Masken pflegbar.
+- **Beschreibung:** Das .NET-Backend ist modular. Admins können Optionen und Preise ohne Codeänderung pflegen.
 - **Priorität:** Soll (Vorschlag)
-- **Status:** Product Goal nennt .NET; genaue Architektur offen
-- **Prüfung:** Architektur und Codeaufteilung anhand des Solution Design sowie die Pflege von Option und Preis ohne Codeänderung prüfen.
-- **Offen:** Konkrete Module, Bibliotheken und Architekturregeln. Das Solution Design ist noch nicht ausgefüllt.
+- **Status:** .NET und Pflege durch Admins sind im Product Goal genannt; Architektur offen
+- **Prüfung:** Modularen Aufbau prüfen. Optionen und Preise über die Admin-Oberfläche ändern.
+- **Offen:** Module und Architekturregeln; das Solution Design ist noch leer.
 
 ## Q-07 – Zuverlässige Speicherung und Wiederherstellung
 
-- **Beschreibung:** Gespeicherte Anfragen bleiben erhalten; automatisierte Backups und eine geprüfte Wiederherstellung sichern die Daten.
+- **Beschreibung:** Backups und Wiederherstellung sichern gespeicherte Anfragen.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Bestätigt durch das Product Goal
-- **Prüfung:** Backup- und Wiederherstellungsverfahren dokumentiert ausführen und prüfen, ob zuvor gespeicherte Testanfragen wieder verfügbar sind.
-- **Offen:** Backup-Intervall, Aufbewahrung, Wiederherstellungszeit und zulässiger Datenverlust.
+- **Prüfung:** Backup erstellen, wiederherstellen und gespeicherte Testanfragen prüfen.
+- **Offen:** Backup-Intervall, Aufbewahrung, Wiederherstellungszeit und maximaler Datenverlust.
 
 ## Q-08 – Datenschutz und Aufbewahrung
 
-- **Beschreibung:** Personenbezogene Kontakt- und Kontodaten werden nur für die vorgesehenen Projektzwecke verarbeitet und geschützt.
+- **Beschreibung:** Kontakt- und Kontodaten werden nur für Projektzwecke verarbeitet und geschützt.
 - **Priorität:** Muss (Vorschlag)
 - **Status:** Vorgeschlagen; konkrete Regeln offen
-- **Prüfung:** Vor Abnahme festgelegte Datenfelder, Zugriffe, Aufbewahrungs- und Löschregeln gegen die Umsetzung prüfen.
-- **Offen:** Verbindliche Aufbewahrungsdauer, Löschabläufe und erforderliche Hinweise für Nutzer.
+- **Prüfung:** Vereinbarte Datenfelder, Zugriffe und Löschregeln mit der Umsetzung abgleichen.
+- **Offen:** Aufbewahrungsdauer, Löschabläufe und Nutzerhinweise.
