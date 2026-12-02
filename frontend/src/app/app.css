@@ -1,0 +1,18 @@
+.page {
+  max-width: 46rem;
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.status {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #d5d5ce;
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.status p {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
