@@ -17,7 +17,7 @@ Technische Festlegungen stehen im [Solution Design](../Solution-Design.md), Anga
 
 - **Beschreibung:** Kunden können den Konfigurator ohne technische Vorkenntnisse bedienen.
 - **Priorität:** Soll (Vorschlag)
-- **Prüfung:** Nutzer führen die Kernabläufe ohne Anleitung durch. Abschlüsse und Verständnisprobleme dokumentieren.
+- **Prüfung:** Repräsentative Nutzer führen die Kernabläufe ohne Anleitung durch. Abschlüsse und Verständnisprobleme gemäß [UAT-12](Abnahmetests.md#uat-12--verständlichkeit-ohne-anleitung-prüfen) dokumentieren.
 - **Offen:** Anzahl der Testpersonen und Erfolgskriterium.
 
 ## Q-03 – Browserkompatibilität
@@ -50,9 +50,9 @@ Technische Festlegungen stehen im [Solution Design](../Solution-Design.md), Anga
 
 ## Q-07 – Zuverlässige Speicherung und Wiederherstellung
 
-- **Beschreibung:** Backups und Wiederherstellung sichern gespeicherte Anfragen.
+- **Beschreibung:** Gespeicherte Anfragen bleiben erhalten; automatisierte Backups und eine geprüfte Wiederherstellung sichern die Daten.
 - **Priorität:** Muss (Vorschlag)
-- **Prüfung:** Backup erstellen, wiederherstellen und gespeicherte Testanfragen prüfen.
+- **Prüfung:** Automatische Backup-Ausführung nachweisen, Backup wiederherstellen und gespeicherte Testanfragen prüfen. Intervall, Aufbewahrung, Wiederherstellungszeit und Datenverlust gegen die bestätigten Grenzen prüfen; die Schritte und Nachweise stehen in [TECH-04](Abnahmetests.md#tech-04--backup-und-wiederherstellung-nachweisen).
 - **Offen:** Backup-Intervall, Aufbewahrung, Wiederherstellungszeit und maximaler Datenverlust.
 
 ## Q-08 – Datenschutz und Aufbewahrung

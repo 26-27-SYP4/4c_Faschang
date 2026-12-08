@@ -5,13 +5,13 @@
 
 Die Vorschläge sind Arbeitsgrundlagen und keine bestätigten Geschäftsentscheidungen. Die Projektunterlagen nennen konkrete Optionen, Preise, Kontaktdaten und Fristen nur teilweise; solche Werte werden daher nicht erfunden.
 
-## Antwortvorschläge nach Dokument
+## Dokument: Anforderungsdokument.md
 
 | Frage / offener Punkt | Einstufung | Antwortvorschlag und Beleg |
 |---|---|---|
 | Welche grundsätzlichen Funktionen und Abgrenzungen gelten? | Vollständiger Antwortvorschlag | Der Konfigurator unterstützt Auswahl, Vorschau, Preisberechnung, Anfrage, PDF-Konfigurationsübersicht sowie Kunden- und Adminfunktionen. Onlinezahlung, automatische AMS-ERP-Anbindung, Herstellung, Lager, Lieferung und Rechnungslegung sind ausgeschlossen. Beleg: Ziel und Umfang sowie Ablauf im Anforderungsdokument und Product Goal, Abschnitte 3.1 und 3.3. |
 | Welche Nutzerrollen und Anfrageberechtigung gelten? | Vollständiger Antwortvorschlag | Besucher dürfen konfigurieren, aber nicht absenden. Kunden müssen angemeldet sein; Admin/Vertrieb verwalten Optionen, Preise und Anfragen. Kontoabläufe und genaue Bearbeitungsrechte bleiben getrennte offene Fragen. Beleg: F-06.1, F-09.3, F-09.4 und F-11.3. |
-| Welche offenen Punkte sind noch zentral? | Teilweiser Antwortvorschlag | Die offenen Themen lassen sich nach Optionskatalog, Kombinationsregeln, Preisen, Kontaktfeldern, Konten, PDF, Anfragebearbeitung, Hosting/Homepage, Qualitätsmessung und Abnahme gliedern. Konkrete Werte und Firmenentscheidungen fehlen noch. Beleg: offene Fragen in Funktionale-Anforderungen.md, Qualitätsanforderungen.md und Product-Goal.md. |
+| Welche offenen Punkte sind noch zentral? | Teilweiser Antwortvorschlag | Die offenen Themen lassen sich nach Optionskatalog, Kombinationsregeln, Preisen, Kontaktfeldern, Konten, PDF, Anfragebearbeitung, Hosting/Homepage, Qualitätsmessung und Abnahme gliedern. Konkrete Werte und Firmenentscheidungen fehlen noch. Beleg: die nach Quelldokument gegliederten Fragen in dieser Datei und die offenen Messvorgaben in Qualitaetsanforderungen.md. |
 
 ## Dokument: Funktionale-Anforderungen.md
 
@@ -42,33 +42,32 @@ Die Vorschläge sind Arbeitsgrundlagen und keine bestätigten Geschäftsentschei
 | Q-05: maximale Reaktionszeit und Messbedingungen? | Kein Antwortvorschlag | Gewünscht ist Aktualisierung ohne merkliche Verzögerung, doch Zielwert, Gerät, Netzwerk, Daten und Messmethode fehlen. Team muss Grenzwert und reproduzierbare Bedingungen definieren. Beleg: Q-05 und UAT-09. |
 | Q-06: Wartbarkeit/Optionenpflege? | Vollständiger Antwortvorschlag | Backend modular auf .NET, Admins pflegen Optionen/Preise ohne Codeänderung. Tech- und Modulaufteilung sind im Solution Design beschrieben. Priorität bleibt laut Dokument ein Vorschlag. Beleg: Q-06 und Solution Design 1/2. |
 | Q-07: Backupparameter? | Teilweise | Automatisierte Sicherung und Wiederherstellung sind gefordert; vor Produktivbetrieb soll eine Wiederherstellung geprüft werden. Intervall, Aufbewahrung, maximale Wiederherstellungszeit und zulässiger Datenverlust müssen festgelegt werden. Beleg: Q-07, Solution Design 1.1 und Abschnitt 7. |
-| Q-08: Aufbewahrung, Löschung und Nutzerhinweise? | Kein Antwortvorschlag | Es gibt nur das Ziel, Kontakt- und Kontodaten projektbezogen und geschützt zu verarbeiten. Konkrete Dauer, Löschabläufe, Hinweise und Backupbehandlung fehlen; Umfang muss fachlich festgelegt werden. Beleg: Q-08 und offene Entscheidung Datenschutz in Abnahmetests. |
+| Q-08: Aufbewahrung, Löschung und Nutzerhinweise? | Kein Antwortvorschlag | Es gibt nur das Ziel, Kontakt- und Kontodaten projektbezogen und geschützt zu verarbeiten. Konkrete Dauer, Löschabläufe, Hinweise und Backupbehandlung fehlen; Umfang muss fachlich festgelegt werden. Beleg: Q-08 und die ausgelagerte Datenschutzfrage zu TECH-03. |
 
 ## Dokument: Abnahmetests.md
+
+Die Test-IDs beziehen sich auf den ausführlichen Testplan aus PR #31. Der frühere Backup-Test UAT-08 wird dort als TECH-04 geführt.
 
 | Frage / Test | Einstufung | Antwortvorschlag und Beleg |
 |---|---|---|
 | UAT-01: Optionen, Pflichtwahlen, Kombinationen, Assets? | Teilweise | Teste die vier Kategorien, aktive Optionen und die 2D-Vorschau; ungültige Kombinationen nur, falls fachlich bestätigt. Konkrete Testkonfigurationen, Assets und Regeln müssen bereitgestellt werden. Beleg: UAT-01, F-01–F-03, Solution Design. |
 | UAT-02: Preisregeln und unabhängige Sollpreise? | Teilweise | Testfälle sollten mindestens bestätigte Konfigurationen für Privatkunden in AT/DE/CH abdecken und gegen unabhängig berechnete Sollwerte geprüft werden. Länderregeln und Sollpreise fehlen. Beleg: UAT-02, Product Goal 1.4 und F-04. |
 | UAT-03: Pflichtfelder, PDF-Felder, Mail, Fehlerfälle? | Teilweise | Erfolgreiche Anfrage und PDF sowie sichtbare Webbestätigung und Fehlerbehandlung testen. Pflichtfelder und PDF-Feldliste müssen bestätigt werden; E-Mail bleibt optional/offen. Fehler kann nach Umsetzung über kontrollierten API-/Speicherfehler geprüft werden, konkrete Testmethode ist festzulegen. Beleg: UAT-03, F-06/F-07, Solution Design 4.1. |
-| Kontoabläufe F-09.4: Welche Testfälle und Datenfolgen? | Teilweise | Registrierung, Passwortreset und Löschantrag sind die vorgesehenen Flows; Kontolöschung muss zusätzlich mit vorhandenen Anfragen/PDFs geprüft werden. Deren Behandlung ist noch zu entscheiden. Beleg: F-09.4, UAT-03 und Solution Design, Kontoabläufe. |
+| UAT-10 / F-09.4: Welche Testfälle und Datenfolgen? | Teilweise | Registrierung, Passwortreset und Löschantrag sind die vorgesehenen Flows; Kontolöschung muss zusätzlich mit vorhandenen Anfragen/PDFs geprüft werden. Deren Behandlung ist noch zu entscheiden. Beleg: F-09.4, UAT-10 und Solution Design, Kontoabläufe. |
 | UAT-05: Optionsfelder und Löschen historischer Optionen? | Teilweise | Prüfe Pflege der festgelegten Felder und dass alte Anfragen ihre gespeicherten Werte behalten. Option deaktivieren statt löschen ist die Designempfehlung; Regeln für Löschen/Archivieren und zusätzliche Felder bedürfen Bestätigung. Beleg: UAT-05, F-08/F-10, Solution Design Datenmodell. |
 | UAT-06: Bearbeitungsumfang, ERP-Daten, Testmöglichkeit und Status? | Teilweise | Admin öffnet Anfrage/PDF und überträgt vereinbarte Daten manuell in AMS-ERP; Webapp stellt kein offizielles Angebot und keine automatische Schnittstelle bereit. Welche Felder, Statusübergänge und ERP-Testmöglichkeit verwendet werden, ist offen. Beleg: UAT-06, F-11 und Solution Design 4.2/4.3. |
-| UAT-07: Geräte, Browsermatrix, Nutzerzahl/Erfolg? | Teilweise | Desktop/Tablet/Smartphone sowie aktuelle Chrome, Safari, Firefox und Edge testen; konkrete Geräte, Versionen, Ansichtsgrößen und Usability-Kennzahl sind offen. Beleg: UAT-07, Q-01–Q-03. |
-| UAT-08: Backupverfahren und Zielwerte? | Teilweise | Backup erstellen, in vorgesehener Testumgebung wiederherstellen und Beispieldaten vergleichen. Intervall, Aufbewahrung, RTO/RPO und genauer Ablauf müssen vor dem Test vereinbart werden. Beleg: UAT-08, Q-07, Solution Design 1.1/7. |
+| UAT-07 / UAT-12: Geräte, Browsermatrix, Nutzerzahl/Erfolg? | Teilweise | Desktop/Tablet/Smartphone sowie aktuelle Chrome, Safari, Firefox und Edge testen; konkrete Geräte, Versionen, Ansichtsgrößen und Usability-Kennzahl sind offen. Beleg: UAT-07, Q-01–Q-03. |
+| TECH-04: Backupverfahren und Zielwerte? | Teilweise | Backup erstellen, in vorgesehener Testumgebung wiederherstellen und Beispieldaten vergleichen. Intervall, Aufbewahrung, RTO/RPO und genauer Ablauf müssen vor dem Test vereinbart werden. Beleg: TECH-04, Q-07, Solution Design 1.1/7. |
 | UAT-09: Preisreaktion messen? | Kein Antwortvorschlag | Messung ist vorgesehen, aber Grenzwert, Testgerät, Netzwerk, repräsentative Daten, Laufanzahl und Auswertung sind nicht festgelegt. Diese Bedingungen müssen gemeinsam bestimmt werden. Beleg: UAT-09/Q-05. |
-| Datenschutz/Q-08: Aufbewahrung/Löschung bestätigen? | Kein Antwortvorschlag | Projektdokumente enthalten keine bestätigte Frist oder Löschregel. Es braucht eine fachliche Entscheidung einschließlich Backups und Nutzerhinweisen. Beleg: Q-08 und Solution Design Abschnitt 7. |
-| Homepage-Einstieg/F-13.1: Link/URL? | Teilweise | Der Konfigurator soll über einen vereinbarten Homepage-Link erreichbar sein; konkrete Domain, URL und Menüposition fehlen. Railway-URL ist nur für die Testumgebung vorgesehen und derzeit nicht eingerichtet. Beleg: F-13.1, README, Solution Design 7. |
-| Product Goal Abschnitt 4: Vergleichsmessung und Abnahmetermin? | Kein Antwortvorschlag | Die Ziele benennen die zu messenden Ergebnisse, aber weder Ausgangswerte, Stichprobe, Verbesserungsziel noch Termin. Team/Firma müssen diese Werte vereinbaren. Beleg: Product Goal Abschnitte 4/5. |
+| TECH-03 / Q-08: Aufbewahrung/Löschung bestätigen? | Kein Antwortvorschlag | Projektdokumente enthalten keine bestätigte Frist oder Löschregel. Es braucht eine fachliche Entscheidung einschließlich Backups und Nutzerhinweisen. Beleg: Q-08 und Solution Design Abschnitt 7. |
+| UAT-13 / F-13.1: Link/URL? | Teilweise | Der Konfigurator soll über einen vereinbarten Homepage-Link erreichbar sein; konkrete Domain, URL und Menüposition fehlen. Railway-URL ist nur für die Testumgebung vorgesehen und derzeit nicht eingerichtet. Beleg: F-13.1, README, Solution Design 7. |
+| UAT-14 / Product Goal Abschnitt 4: Vergleichsmessung und Abnahmetermin? | Kein Antwortvorschlag | Die Ziele benennen die zu messenden Ergebnisse, aber weder Ausgangswerte, Stichprobe, Verbesserungsziel noch Termin. Team/Firma müssen diese Werte vereinbaren. Beleg: Product Goal Abschnitte 4/5. |
 
 ## Ergebnis und Grenzen
 
 Die stärksten vollständigen Vorschläge betreffen den Projektumfang, die Anmeldungspflicht, die technische Sicherheitsbasis und den modularen Stack. Die meisten offenen Punkte betreffen fachliche Bestätigungen oder messbare Zielwerte, die in den Projektdateien nicht stehen. Die Antworten oben sind daher Vorschläge zur Klärung und dürfen erst nach Bestätigung als verbindliche Anforderungen gelten.
 
 Geprüfte Dokumente: `Dokumente/Anforderungsdokument.md`, `Dokumente/Product-Goal.md`, `Dokumente/Solution-Design.md`, `Dokumente/Anforderungen/Funktionale-Anforderungen.md`, `Dokumente/Anforderungen/Qualitaetsanforderungen.md`, `Dokumente/Anforderungen/Abnahmetests.md` sowie `README.md` als Kontext für Testumgebung und Browser/Build-Aussagen.
-
-
-
 
 ## Ausgelagerte Fragen aus den Anforderungsdokumenten
 
@@ -97,7 +96,7 @@ Geprüfte Dokumente: `Dokumente/Anforderungsdokument.md`, `Dokumente/Product-Goa
 - **F-11.5:** Soll die manuelle Übernahme nach AMS-ERP in der Webapp als erledigt markiert werden können?
 - **F-13.1:** Welches Produktivhosting, welche Domain bzw. welcher Unterpfad und welcher Navigationseintrag werden für die Einbindung in die bestehende Homepage verwendet?
 
-### Abnahmetests.md – offene Festlegungen und Fragen zur Abnahme
+### Abnahmetests.md – ursprünglicher Kurzplan
 
 - **UAT-01 / F-01 bis F-03:** Welche konkreten Optionen und Pflichtauswahlen, erlaubten und verbotenen Beispielkombinationen sowie transparenten Bauteilbilder und Referenzansichten werden für die 2D-Vorschau verwendet?
 - **UAT-02 / F-04:** Welche Preisregeln und unabhängig berechneten Sollpreise gelten für die konkreten Testkonfigurationen von Privatkunden in Österreich, Deutschland und der Schweiz?
@@ -115,3 +114,23 @@ Geprüfte Dokumente: `Dokumente/Anforderungsdokument.md`, `Dokumente/Product-Goa
 ### Qualitätsanforderungen.md
 
 Es gibt keine separaten Fragenlisten. Noch offene Messwerte stehen direkt bei den zugehörigen Q-Anforderungen und bleiben dort als offene Messvorgaben gekennzeichnet.
+
+
+### Abnahmetests.md – ausführlicher Testplan aus PR #31
+
+Diese Fragen gehören zum aktuellen Testplan. Der vorherige Abschnitt zum Kurzplan bewahrt die ursprünglich ausgelagerten Formulierungen; bei der Durchführung gelten die Test-IDs des ausführlichen Plans.
+
+Für die folgenden Punkte liegen noch keine vollständig bestätigten Testdaten, Abläufe oder Abnahmewerte vor. Es werden keine eigenen Werte eingesetzt. Betroffene Testteile bleiben bis zur jeweiligen Festlegung „Nicht prüfbar“; unabhängig davon ausführbare Teile werden getrennt protokolliert. Die Auflistung hebt bereits festgelegte Anforderungen nicht auf.
+
+- **UAT-01 / F-01 bis F-03:** Welche konkreten Optionen und Pflichtauswahlen gelten, welche transparenten Bauteilbilder und Referenzansichten stehen für die 2D-Vorschau bereit, und welche erlaubten und verbotenen Beispiele werden je bestätigter Kombinationsregel geprüft?
+- **UAT-02 / F-04:** Welche Währung, Länder-, Steuer-, Rundungs- und Lieferkostenregeln gelten für Privatkunden in Deutschland, Österreich und der Schweiz? Welche unabhängig berechneten Sollpreise gelten für die konkreten Testkonfigurationen?
+- **UAT-03 / F-06, F-07:** Welche Kontaktfelder sind verpflichtend, welche Angaben müssen ins PDF, und reicht die Erfolgsbestätigung auf der Webseite oder ist zusätzlich eine E-Mail vorgesehen? Wie wird ein Speicher-/Übermittlungsfehler für den Test von F-06.4 reproduzierbar ausgelöst?
+- **UAT-10 / F-09.4:** Welche Abläufe einschließlich erforderlicher Bestätigungen gelten für Registrierung, Passwortzurücksetzung und Kontolöschung? Was geschieht nach einer Kontolöschung mit bestehenden Anfragen und PDFs?
+- **UAT-05 / F-08, F-10:** Welche zusätzlichen Detailfelder über den vorhandenen Datenmodellentwurf hinaus werden benötigt? Wie wird das Löschen einer bereits in einer Anfrage verwendeten Option behandelt, damit die historische Auswahl und der Preisstand erhalten bleiben?
+- **UAT-06 / F-11:** Welche Felder dürfen Admin/Vertrieb ändern, wie wirken sich Änderungen auf die ursprüngliche Anfrage und ihr PDF aus, und welche Angaben werden manuell nach AMS-ERP übernommen? Soll die ERP-Übernahme in der Webapp markiert werden können? Welches Prüfverfahren bzw. welche ERP-Testumgebung steht bereit?
+- **UAT-07, UAT-12 / Q-01 bis Q-03:** Welche Geräte, Ansichtsgrößen und Browser-/Betriebssystemkombinationen werden getestet? Wie viele repräsentative Nutzer führen die Kernabläufe ohne Anleitung durch, und welches Erfolgskriterium gilt für die Verständlichkeit?
+- **TECH-04 / Q-07:** Welches automatische Backup-Intervall, welche Aufbewahrung, welche maximale Wiederherstellungszeit und welcher zulässige Datenverlust gelten? Welches konkrete Backup- und Wiederherstellungsverfahren wird in der Testumgebung eingesetzt?
+- **UAT-09 / Q-05:** Welcher Zeitgrenzwert gilt für Vorschau und Preis, unter welchen Geräte-, Netzwerk- und Datenbedingungen wird gemessen, und welche Anzahl von Messläufen und Auswertungsmethode werden vereinbart?
+- **TECH-03 / Q-08:** Welche der vorgeschlagenen Datenschutz-, Aufbewahrungs- und Löschregeln einschließlich des Umgangs mit Backup-Daten werden bestätigt und anschließend geprüft?
+- **UAT-13 / F-13.1:** Über welchen konkreten Link oder Navigationseintrag wird der Konfigurator geöffnet? Welche konkrete URL dient zur Prüfung des Homepage-Einstiegs? Railway ist als gemeinsame Testplattform bereits festgelegt; die Test-URL ist noch nicht eingerichtet.
+- **UAT-14 / Product Goal, Abschnitt 4:** Welche vergleichbaren Beratungsfälle, Messgrenzen, Anzahl von Durchläufen, Ausgangsaufwände und Zielwerte werden für die Bewertung des Bearbeitungsaufwands verwendet? Welcher Abnahmetermin gilt?

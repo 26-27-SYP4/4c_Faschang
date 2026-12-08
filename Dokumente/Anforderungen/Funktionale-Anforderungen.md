@@ -2,7 +2,7 @@
 
 **Zugehöriger Arbeitsauftrag:** [#2 – Funktionale Anforderungen ausarbeiten](../Anforderungsdokument.md#arbeitsauftrag-2--funktionale-anforderungen-ausarbeiten)
 
-Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind unten nach Anforderungs-ID gesammelt.
+Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind in der [zentralen Fragensammlung mit Antwortvorschlägen](Antwortvorschlaege.md) nach Anforderungs-ID gesammelt.
 
 ## F-01 – Auswahlmöglichkeiten konfigurieren
 
@@ -82,7 +82,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Der angezeigte Konfiguratorpreis wird nicht als offizielles Angebot dargestellt.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** In der Preisansicht und vor dem Absenden ist erkennbar, dass die Preisangabe kein offizielles Angebot ersetzt. Das offizielle Angebot wird in AMS-ERP erstellt.
+- **Akzeptanzkriterien:** In der Preisansicht und vor dem Absenden ist für den Kunden klar erkennbar, dass die Preisangabe unverbindlich ist und kein offizielles Angebot ersetzt. Eine Nennung des intern verwendeten ERP-Systems ist dafür nicht erforderlich.
 
 ## F-05 – Konfiguration vor dem Absenden prüfen
 
@@ -142,7 +142,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Das PDF wird als Konfigurationsübersicht und nicht als offizielles Angebot ausgegeben.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Das PDF ist eindeutig als Konfigurationsübersicht erkennbar. Es behauptet nicht, ein verbindliches Angebot zu sein. Das offizielle Angebot wird anschließend in AMS-ERP erstellt.
+- **Akzeptanzkriterien:** Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar. Es behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des intern verwendeten ERP-Systems ist dafür nicht erforderlich.
 
 ## F-08 – Historische Anfragewerte erhalten
 

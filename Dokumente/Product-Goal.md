@@ -122,3 +122,5 @@ Die folgenden Ziele gelten für die Projektabnahme. Der Abnahmetermin und die no
 | Konfigurations- und Preisdaten korrekt ausgeben | Beispielkonfigurationen bestätigen die korrekte Übernahme der Auswahl sowie die Preisberechnung nach den vereinbarten Regeln. |
 | Anfragen zentral bearbeiten | Eine abgesendete Anfrage erscheint vollständig im Admin-Dashboard und ist dort bearbeitbar. |
 | Daten selbst pflegen | Ein Admin kann Preise und Optionen ohne Codeänderung anpassen; Änderungen erscheinen im Konfigurator. |
+
+Die offenen Fragen zu diesem Product Goal sind in der [zentralen Fragensammlung mit Antwortvorschlägen](Anforderungen/Antwortvorschlaege.md#product-goalmd--abschnitt-5) ausgelagert.

@@ -22,9 +22,10 @@ Der Kunde konfiguriert den Ofen und sendet eine Anfrage. Die Webapp speichert di
 - [Solution Design](Solution-Design.md): ausgefüllte technische Grundlagen sowie ausdrücklich gekennzeichnete Empfehlungen und offene Entscheidungen
 - [Funktionale Anforderungen](Anforderungen/Funktionale-Anforderungen.md): `F-xx`
 - [Qualitätsanforderungen](Anforderungen/Qualitaetsanforderungen.md): `Q-xx`
-- [Abnahmetests](Anforderungen/Abnahmetests.md): `UAT-xx`
+- [Abnahmetests](Anforderungen/Abnahmetests.md): Nutzerabnahmetests `UAT-xx` und technische Abnahmenachweise `TECH-xx`
+- [Fragensammlung und Antwortvorschläge](Anforderungen/Antwortvorschlaege.md): offene Fragen nach Quelldokument und Anforderungs-/Test-ID
 
-Die **Priorität** einer Anforderung ist Muss, Soll oder Kann. Offene Festlegungen werden im Text kenntlich gemacht; die zugehörigen Fragen stehen nach Anforderungs-ID in den jeweiligen Dokumenten. Separate Statusfelder werden nicht verwendet.
+Die **Priorität** einer Anforderung ist Muss, Soll oder Kann. Offene Festlegungen werden im Text kenntlich gemacht; die zugehörigen Fragen stehen nach Anforderungs-/Test-ID in der zentralen Fragensammlung. Separate Statusfelder werden nicht verwendet. Nutzerabnahmetests und technische Nachweise sind geplant; technische Nachweise werden von entsprechend berechtigten technischen Personen erbracht.
 
 ## Offene Punkte
 
