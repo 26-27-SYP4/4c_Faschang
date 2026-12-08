@@ -44,4 +44,15 @@ npm run build
 npm test -- --watch=false
 ```
 
-Die gemeinsame Railway-Testumgebung und die PostgreSQL-Datenbank folgen in späteren Infrastruktur-Issues.
+Die lokale PostgreSQL-Datenbank wird erst ergänzt, wenn die Anwendung Daten speichert.
+
+### Gemeinsame Testversion auf Railway
+
+Der `Dockerfile` im Repository-Hauptordner baut Angular und ASP.NET Core zu einem Webdienst. Die fertige App liefert die Oberfläche unter `/` und die API unter `/api` aus. Der Container hört auf dem von Railway vorgegebenen `PORT`. Eine Datenbank wird für Hello World noch nicht benötigt.
+
+Für die Einrichtung ein Railway-Projekt im vereinbarten Testkonto erstellen und das Repository `26-27-SYP4/4c_Faschang` als GitHub-Quelle verbinden. Den Webdienst mit Branch `main` und dem Dockerfile im Repository-Hauptordner betreiben. In den Service-Einstellungen **Wait for CI** einschalten, damit ein neuer Stand erst nach erfolgreichen GitHub-Actions-Prüfungen bereitgestellt wird. Als Healthcheck-Pfad `/api/hello` verwenden und eine Railway-Domain erzeugen.
+
+Nach dem ersten Deployment die Test-URL hier eintragen. An der URL `/`, `/api/hello` und das Neuladen einer Frontend-Route prüfen. Das Railway-Projekt bleibt eine Testumgebung ohne echte Kundendaten; eine spätere Produktionsumgebung erhält getrennte Daten und Einstellungen. Zugangsdaten gehören nur in Railway-Variablen, nie in Git.
+
+- **Test-URL:** Noch nicht eingerichtet.
+- **Verantwortlich:** FaschangJ23014 (Railway-Testkonto; nur kostenloser Plan).
