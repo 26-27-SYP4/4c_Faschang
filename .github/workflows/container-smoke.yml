@@ -1,0 +1,47 @@
+name: Container smoke test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - backend/**
+      - frontend/**
+      - .github/workflows/container-smoke.yml
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - backend/**
+      - frontend/**
+      - .github/workflows/container-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build container
+        run: docker build --tag faschang-smoke .
+      - name: Start container
+        run: docker run --detach --name faschang-smoke --publish 127.0.0.1:8080:8080 --env PORT=8080 faschang-smoke
+      - name: Check page and API
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8080/api/hello > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:8080/ | grep -q 'app-root'
+          curl --fail --silent http://127.0.0.1:8080/beispiel-route | grep -q 'app-root'
+          curl --fail --silent http://127.0.0.1:8080/api/hello | grep -q 'Hello World 1'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8080/api/unbekannt)" = '404'
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs faschang-smoke

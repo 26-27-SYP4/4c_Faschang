@@ -3,6 +3,9 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -11,6 +14,23 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/api/hello", () => new HelloResponse("Hello World 1"))
     .WithName("GetHello");
+
+app.MapFallback((HttpContext context) =>
+{
+    if (context.Request.Path.StartsWithSegments("/api") ||
+        Path.HasExtension(context.Request.Path.Value))
+    {
+        return Results.NotFound();
+    }
+
+    var webRoot = app.Environment.WebRootPath ??
+        Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+    var indexPath = Path.Combine(webRoot, "index.html");
+
+    return File.Exists(indexPath)
+        ? Results.File(indexPath, "text/html")
+        : Results.NotFound();
+});
 
 app.Run();
 
