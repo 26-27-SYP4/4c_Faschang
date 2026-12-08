@@ -8,8 +8,8 @@ Onlinezahlung, automatische AMS-ERP-Anbindung, Herstellung, Lagerverwaltung, Lie
 
 ## Nutzerrollen
 
-- **Besucher:** Kann den Konfigurator aufrufen. Gastanfragen sind noch zu klären.
-- **Kunde:** Konfiguriert einen Ofen, prüft Vorschau und Preis, sendet eine Anfrage und sieht eigene Anfragen ein. Die Kontopflicht ist noch offen.
+- **Besucher:** Kann den Konfigurator aufrufen und einen Ofen zusammenstellen. Ohne Anmeldung kann er keine Anfrage absenden.
+- **Kunde:** Konfiguriert einen Ofen, prüft Vorschau und Preis, sendet nach Anmeldung eine Anfrage und sieht eigene Anfragen ein. Die Anmeldepflicht ist in F-06.1 und F-09.3 festgelegt; die Kontoabläufe nach F-09.4 sind noch offen.
 - **Admin/Vertrieb:** Pflegt Optionen und Preise und bearbeitet Anfragen. Der genaue Bearbeitungsablauf ist noch offen.
 
 ## Ablauf
@@ -19,13 +19,13 @@ Der Kunde konfiguriert den Ofen und sendet eine Anfrage. Die Webapp speichert di
 ## Dokumente und Kennzeichnung
 
 - [Product Goal](Product-Goal.md): fachliche Grundlage
-- [Solution Design](Solution-Design.md): technische Grundlagen; die Tabellen sind noch nicht ausgefüllt
+- [Solution Design](Solution-Design.md): ausgefüllte technische Grundlagen sowie ausdrücklich gekennzeichnete Empfehlungen und offene Entscheidungen
 - [Funktionale Anforderungen](Anforderungen/Funktionale-Anforderungen.md): `F-xx`
 - [Qualitätsanforderungen](Anforderungen/Qualitaetsanforderungen.md): `Q-xx`
 - [Abnahmetests](Anforderungen/Abnahmetests.md): `UAT-xx`
 
-Die **Priorität** einer Anforderung ist Muss, Soll oder Kann. Ihr **Status** ist Fix oder Nicht fix; bei Nicht fix werden Begründung und offene Frage angegeben. Zuständigkeiten und Dateiverantwortung sind im Team abzustimmen.
+Die **Priorität** einer Anforderung ist Muss, Soll oder Kann. Offene Festlegungen werden im Text kenntlich gemacht; die zugehörigen Fragen stehen nach Anforderungs-ID in den jeweiligen Dokumenten. Separate Statusfelder werden nicht verwendet.
 
 ## Offene Punkte
 
-Zu klären sind insbesondere Optionen und Kombinationen, Preis-, Steuer- und Lieferkostenregeln, Pflichtfelder und Gastanfragen, PDF-Inhalt, Anfrageablauf, Einbindung in die Homepage sowie messbare Qualitätsziele und Abnahmetermin.
+Zu klären sind insbesondere der konkrete Optionskatalog und Pflichtauswahlen, Kombinationsregeln, Preis-, Steuer- und Lieferkostenregeln, Kontaktpflichtfelder, Kontoabläufe, PDF-Inhalt und -Speicherung, Anfragebearbeitung, Produktivhosting und Homepage-Einbindung sowie messbare Qualitätsziele und Abnahmetermin. Das Absenden setzt bereits eine Anmeldung voraus; Gastanfragen sind nicht vorgesehen. Vorhandene Architektur- und Sicherheitsfestlegungen sowie die Railway-Testplattform werden nicht erneut als offene Entscheidungen geführt.

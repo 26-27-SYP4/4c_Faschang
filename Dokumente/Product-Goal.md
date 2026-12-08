@@ -126,7 +126,7 @@ Die folgenden Ziele gelten für die Projektabnahme. Der Abnahmetermin und die no
 ## 5. Offene Fragen
 
 - Gibt es Komponenten, die nicht miteinander kombiniert werden dürfen?
-- Welche Preis- und Steuerregeln muss der Konfigurator für die jeweiligen Länder und Kundentypen berücksichtigen?
+- Welche Preis- und Steuerregeln muss der Konfigurator für Privatkunden in Österreich, Deutschland und der Schweiz berücksichtigen?
 - Welche Angaben muss die PDF-Konfigurationsübersicht enthalten?
 - Müssen Lieferkosten mit eingerechnet werden?
 - Wie wird der Konfigurator technisch in die bestehende Homepage eingebunden?
