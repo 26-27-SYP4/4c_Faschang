@@ -122,12 +122,3 @@ Die folgenden Ziele gelten für die Projektabnahme. Der Abnahmetermin und die no
 | Konfigurations- und Preisdaten korrekt ausgeben | Beispielkonfigurationen bestätigen die korrekte Übernahme der Auswahl sowie die Preisberechnung nach den vereinbarten Regeln. |
 | Anfragen zentral bearbeiten | Eine abgesendete Anfrage erscheint vollständig im Admin-Dashboard und ist dort bearbeitbar. |
 | Daten selbst pflegen | Ein Admin kann Preise und Optionen ohne Codeänderung anpassen; Änderungen erscheinen im Konfigurator. |
-
-## 5. Offene Fragen
-
-- Gibt es Komponenten, die nicht miteinander kombiniert werden dürfen?
-- Welche Preis- und Steuerregeln muss der Konfigurator für Privatkunden in Österreich, Deutschland und der Schweiz berücksichtigen?
-- Welche Angaben muss die PDF-Konfigurationsübersicht enthalten?
-- Müssen Lieferkosten mit eingerechnet werden?
-- Wie wird der Konfigurator technisch in die bestehende Homepage eingebunden?
-- Welcher Abnahmetermin und welche messbaren Zielwerte werden vereinbart?
