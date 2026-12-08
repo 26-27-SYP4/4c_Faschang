@@ -44,4 +44,12 @@ npm run build
 npm test -- --watch=false
 ```
 
+### Automatische Prüfung auf GitHub
+
+Bei jedem Pull Request gegen `main` und nach jedem Push auf `main` startet GitHub Actions den Workflow `Build and test`. Er baut Backend und Frontend auf frischen GitHub-Rechnern und führt die vorhandenen Tests aus. Der Workflow ist in `.github/workflows/ci.yml` beschrieben.
+
+Das Ergebnis steht im Pull Request unter **Checks** und im Repository unter **Actions**. Ein grüner Haken bedeutet, dass alle Schritte erfolgreich waren. Bei einem roten Kreuz den fehlgeschlagenen Job (**Backend** oder **Frontend**) öffnen und den ersten roten Schritt aufklappen. Dort steht die Fehlermeldung. Nach einer Korrektur und einem neuen Push läuft der Workflow erneut.
+
+Für das Backend gibt es noch kein Testprojekt; der Backend-Testschritt wird relevant, sobald eines zur Solution hinzugefügt wird. Der vorhandene Angular-Test prüft, ob die Antwort der API auf der Startseite angezeigt wird.
+
 Die gemeinsame Railway-Testumgebung und die PostgreSQL-Datenbank folgen in späteren Infrastruktur-Issues.
