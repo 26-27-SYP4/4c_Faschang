@@ -158,13 +158,13 @@ Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länd
 
 | Entscheidung | Noch zu klären | Spätestens erforderlich |
 | --- | --- | --- |
-| Testumgebung | Railway-Zugang, Kostenübernahme für die Testversion und genaue Datenbank-Hauptversion. | Vor der Einrichtung der Railway-Dienste und den ersten Migrationen. |
-| Produktivhosting und Homepage | Anbieter, Budget, Betriebsverantwortung, Domain und Einbindung in die bestehende Homepage. | Vor der Veröffentlichung für Kunden und der endgültigen Cookie-Konfiguration. |
-| Anmeldung | Freie Konfiguration und Anmeldung spätestens beim Absenden sind empfohlen; Gastanfragen sind noch nicht beschlossen. | Vor Umsetzung der Benutzerzuordnung und des Anfrageformulars. |
+| Testumgebung | Konkrete Railway-Test-URL und genaue PostgreSQL-Hauptversion. Railway als Testplattform und der kostenlose Testbetrieb sind im README festgelegt. | URL vor gemeinsamen Tests; Datenbankversion vor den ersten Migrationen. |
+| Produktivhosting und Homepage | Anbieter, Budget, Domain und Einbindung in die bestehende Homepage. | Vor der Veröffentlichung für Kunden und der endgültigen Cookie-Konfiguration. |
+| Kontoabläufe | Registrierung, Passwortzurücksetzung und Kontolöschung einschließlich der Behandlung bestehender Anfragen und PDFs. Freie Konfiguration und Anmeldung zum Absenden sind in F-06.1 und F-09.3 festgelegt; Gastanfragen sind nicht vorgesehen. | Vor Umsetzung der Kontoaktionen nach F-09.4. |
 | Kombinationsregeln | Ob sich Komponenten ausschließen und welche Einschränkungen tatsächlich gelten. | Vor Umsetzung einer Regelverwaltung oder entsprechender Auswahlprüfung. |
 | Preisberechnung | Verkaufsland, Netto-/Bruttopreise, Steuerregeln, Rundung und Berücksichtigung möglicher Lieferkosten; Besonderheiten der Schweiz. | Vor dem endgültigen Preismodell und der fachlichen Abnahme der Preisberechnung. |
 | PDF-Inhalt, Lizenz und Speicherung | Benötigte Angaben, QuestPDF-Lizenzberechtigung der Firma, Speicherung der PDF-Dateien oder reproduzierbare Erzeugung sowie Versionierung und Aufbewahrung. | Vor Umsetzung der Dokumenterstellung; Lizenz vor produktiver Verwendung klären. |
 | E-Mail-Versand | Ob ein Versand benötigt wird und welcher Dienst ihn gegebenenfalls übernimmt. | Vor Umsetzung einer Versandfunktion; ein Versanddienst wäre eine zusätzliche externe Schnittstelle. |
 | Bearbeitungsstatus | Endgültige Statuswerte und erlaubte Übergänge. | Vor Umsetzung der Statusbearbeitung im Adminbereich. |
-| Datensicherung | Backupintervall, Aufbewahrungsdauer und Verantwortlichkeit für Wiederherstellung. | Vor dem produktiven Betrieb; Wiederherstellung vor Abnahme prüfen. |
+| Datensicherung | Backupintervall, Aufbewahrungsdauer, Wiederherstellungsverfahren, maximale Wiederherstellungszeit und zulässiger Datenverlust. | Vor dem produktiven Betrieb; Wiederherstellung vor Abnahme prüfen. |
 | Abnahme | Termin und messbare Zielwerte aus dem Product Goal. | Vor der verbindlichen Abnahmeplanung. |

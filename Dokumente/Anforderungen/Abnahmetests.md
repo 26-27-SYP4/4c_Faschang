@@ -26,7 +26,7 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getre
 ## Richtlinien
 
 1. Im konkreten Arbeitsauftrag die betroffenen Anforderungs-/Test-IDs und die Tätigkeit angeben: Testplanung bearbeiten, Funktion implementieren oder Tests durchführen. Dieser Testplan allein beauftragt keine Testdurchführung.
-2. Die verlinkten Anforderungen und den zugehörigen Test vollständig lesen. Fehlende Geschäftsregeln, Sollwerte oder Architekturentscheidungen nicht selbst festlegen. Widersprüche und fehlende Voraussetzungen mit Anforderungs-/Test-ID melden und unten als offen festhalten; unabhängig davon bearbeitbare Teile fortsetzen.
+2. Die verlinkten Anforderungen und den zugehörigen Test vollständig lesen. Fehlende Geschäftsregeln, Sollwerte oder Architekturentscheidungen nicht selbst festlegen. Widersprüche und fehlende Voraussetzungen mit Anforderungs-/Test-ID melden und in der zentralen Fragensammlung als offen festhalten; unabhängig davon bearbeitbare Teile fortsetzen.
 3. Vor einer Durchführung den Softwarestand (Commit oder Build), die Testumgebung und konkrete Testdaten einschließlich der unabhängig vorberechneten Sollwerte dokumentieren. Eine Sollberechnung darf nicht lediglich das Ergebnis der zu prüfenden Anwendung übernehmen.
 4. Bei einer Durchführung je Test und Teilschritt Soll, tatsächlich beobachtetes Ergebnis, Bewertung und Nachweis protokollieren. Ohne Ausführung oder ausreichenden Nachweis kein „Bestanden“ eintragen. Im Arbeitsbericht unterscheiden, welche Teile geplant, umgesetzt, ausgeführt oder nicht prüfbar sind.
 5. Für UAT-12 die Beobachtungen repräsentativer Testpersonen verwenden. Eine KI kann Aufgaben und Protokolle vorbereiten und Ergebnisse auswerten, ersetzt aber nicht die vorgesehenen Testpersonen. Technische Nachweise müssen durch die tatsächliche Umgebung, Konfiguration oder Implementierung belegt sein.
@@ -295,22 +295,9 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getre
   7. Tatsächliches Backup-Intervall und vorhandene Aufbewahrung anhand der Konfiguration und Ausführungsnachweise prüfen. Wiederherstellungsdauer mit dem bestätigten Zeitlimit vergleichen; anhand gesicherter Zeitstände und dokumentierter Testanfragen den möglichen Datenverlust gegenüber dem bestätigten Grenzwert bewerten.
 - **Erwartetes Ergebnis:** Das Backup wird automatisch im bestätigten Intervall erstellt und entsprechend der festgelegten Aufbewahrung vorgehalten. Alle geprüften Anfragen aus dem gesicherten Stand sind nach der Wiederherstellung auffindbar; Kontaktdaten, Konfiguration, Preisstand und PDF-Verfügbarkeit entsprechen dem protokollierten Ausgangsstand. Ergebnis, Wiederherstellungsdauer und möglicher Datenverlust sind dokumentiert und liegen innerhalb der bestätigten Grenzen. Fehlende Zielwerte oder Nachweise werden für die betroffenen Teilprüfungen als „Nicht prüfbar“ ausgewiesen.
 
-## Offene Festlegungen und Fragen zur Abnahme
+## Offene Festlegungen
 
-Für die folgenden Punkte liegen noch keine vollständig bestätigten Testdaten, Abläufe oder Abnahmewerte vor. Es werden keine eigenen Werte eingesetzt. Betroffene Testteile bleiben bis zur jeweiligen Festlegung „Nicht prüfbar“; unabhängig davon ausführbare Teile werden getrennt protokolliert. Die Auflistung hebt bereits festgelegte Anforderungen nicht auf.
-
-- **UAT-01 / F-01 bis F-03:** Welche konkreten Optionen und Pflichtauswahlen gelten, welche transparenten Bauteilbilder und Referenzansichten stehen für die 2D-Vorschau bereit, und welche erlaubten und verbotenen Beispiele werden je bestätigter Kombinationsregel geprüft?
-- **UAT-02 / F-04:** Welche Währung, Länder-, Steuer-, Rundungs- und Lieferkostenregeln gelten für Privatkunden in Deutschland, Österreich und der Schweiz? Welche unabhängig berechneten Sollpreise gelten für die konkreten Testkonfigurationen?
-- **UAT-03 / F-06, F-07:** Welche Kontaktfelder sind verpflichtend, welche Angaben müssen ins PDF, und reicht die Erfolgsbestätigung auf der Webseite oder ist zusätzlich eine E-Mail vorgesehen? Wie wird ein Speicher-/Übermittlungsfehler für den Test von F-06.4 reproduzierbar ausgelöst?
-- **UAT-10 / F-09.4:** Welche Abläufe einschließlich erforderlicher Bestätigungen gelten für Registrierung, Passwortzurücksetzung und Kontolöschung? Was geschieht nach einer Kontolöschung mit bestehenden Anfragen und PDFs?
-- **UAT-05 / F-08, F-10:** Welche zusätzlichen Detailfelder über den vorhandenen Datenmodellentwurf hinaus werden benötigt? Wie wird das Löschen einer bereits in einer Anfrage verwendeten Option behandelt, damit die historische Auswahl und der Preisstand erhalten bleiben?
-- **UAT-06 / F-11:** Welche Felder dürfen Admin/Vertrieb ändern, wie wirken sich Änderungen auf die ursprüngliche Anfrage und ihr PDF aus, und welche Angaben werden manuell nach AMS-ERP übernommen? Soll die ERP-Übernahme in der Webapp markiert werden können? Welches Prüfverfahren bzw. welche ERP-Testumgebung steht bereit?
-- **UAT-07, UAT-12 / Q-01 bis Q-03:** Welche Geräte, Ansichtsgrößen und Browser-/Betriebssystemkombinationen werden getestet? Wie viele repräsentative Nutzer führen die Kernabläufe ohne Anleitung durch, und welches Erfolgskriterium gilt für die Verständlichkeit?
-- **TECH-04 / Q-07:** Welches automatische Backup-Intervall, welche Aufbewahrung, welche maximale Wiederherstellungszeit und welcher zulässige Datenverlust gelten? Welches konkrete Backup- und Wiederherstellungsverfahren wird in der Testumgebung eingesetzt?
-- **UAT-09 / Q-05:** Welcher Zeitgrenzwert gilt für Vorschau und Preis, unter welchen Geräte-, Netzwerk- und Datenbedingungen wird gemessen, und welche Anzahl von Messläufen und Auswertungsmethode werden vereinbart?
-- **TECH-03 / Q-08:** Welche der vorgeschlagenen Datenschutz-, Aufbewahrungs- und Löschregeln einschließlich des Umgangs mit Backup-Daten werden bestätigt und anschließend geprüft?
-- **UAT-13 / F-13.1:** Über welchen konkreten Link oder Navigationseintrag wird der Konfigurator geöffnet? Welche konkrete URL dient zur Prüfung des Homepage-Einstiegs? Railway ist als gemeinsame Testplattform bereits festgelegt; die Test-URL ist noch nicht eingerichtet.
-- **UAT-14 / Product Goal, Abschnitt 4:** Welche vergleichbaren Beratungsfälle, Messgrenzen, Anzahl von Durchläufen, Ausgangsaufwände und Zielwerte werden für die Bewertung des Bearbeitungsaufwands verwendet? Welcher Abnahmetermin gilt?
+Die Fragen zur Abnahme stehen nach Test-ID in der [zentralen Fragensammlung](Antwortvorschlaege.md#abnahmetestsmd--ausführlicher-testplan-aus-pr-31). Fehlende fachliche Regeln, Testdaten und Messwerte bleiben bis zur Bestätigung offen; betroffene Testteile werden als Nicht prüfbar dokumentiert.
 
 ### Noch abzugleichende Grundlagen
 
