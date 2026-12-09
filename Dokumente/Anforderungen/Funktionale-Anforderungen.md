@@ -1,6 +1,6 @@
 # Funktionale Anforderungen
 
-**Zugehöriger Arbeitsauftrag:** [#2 – Funktionale Anforderungen ausarbeiten](../Anforderungsdokument.md#arbeitsauftrag-2--funktionale-anforderungen-ausarbeiten)
+[Dokumentübersicht und Kennzeichnung der Anforderungen](../Anforderungsdokument.md#dokumente-und-kennzeichnung)
 
 Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind in der [zentralen Fragensammlung mit Antwortvorschlägen](Antwortvorschlaege.md) nach Anforderungs-ID gesammelt.
 
@@ -36,7 +36,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Wenn eine Kombination nicht zulässig ist, zeigt der Konfigurator an, welche Auswahl geändert werden muss.
 - **Priorität:** Soll
-- **Akzeptanzkriterien:** Bei einer ungültigen Kombination zeigt die Oberfläche die Rückmeldung „Komponente inkompatibel“; der Kunde kann die betroffene Auswahl ändern.
+- **Akzeptanzkriterien:** Bei einer ungültigen Kombination erscheint die Meldung „Komponente inkompatibel“. Die Oberfläche markiert jede betroffene Komponente direkt in der Auswahl. Nach einer Änderung passen die Markierungen zu den noch bestehenden Konflikten. Sobald die Kombination gültig ist, verschwinden Meldung und Markierungen.
 
 ### F-02.3 – Ungültige Anfrage verhindern
 
@@ -114,7 +114,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ### F-06.3 – Anfrage absenden und speichern
 
-- **Beschreibung:** Nach erfolgreicher Prüfung speichert die Webapp die Anfrage zusammen mit Konfiguration, Kontaktdaten und Preisstand.
+- **Beschreibung:** Nach erfolgreicher Prüfung und Erstellung der PDF-Konfigurationsübersicht speichert die Webapp die Anfrage zusammen mit Konfiguration, Kontaktdaten und Preisstand.
 - **Priorität:** Muss
 - **Akzeptanzkriterien:** Eine gültig abgesendete Anfrage wird genau einmal gespeichert, erhält eine eindeutige Kennung und ist für Admin/Vertrieb auffindbar.
 
@@ -122,15 +122,15 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Die Webapp informiert den Kunden, ob die Anfrage erfolgreich gespeichert wurde.
 - **Priorität:** Soll
-- **Akzeptanzkriterien:** Bei Erfolg wird eine eindeutige Bestätigung angezeigt. Bei einem Fehler wird erklärt, dass die Anfrage nicht erfolgreich übermittelt wurde und welche nächsten Schritte möglich sind.
+- **Akzeptanzkriterien:** Bei Erfolg wird eine eindeutige Bestätigung angezeigt. Bei einem Fehler erklärt die Website, dass die Übermittlung fehlgeschlagen ist und wie der Kunde fortfahren kann. Bei einem PDF-Fehler nennt sie ausdrücklich die fehlgeschlagene PDF-Erstellung und deren Ursache in verständlicher Sprache. Die gewählten Komponenten und Formulareingaben bleiben sichtbar erhalten und können für einen erneuten Absendeversuch verwendet werden.
 
 ## F-07 – PDF-Konfigurationsübersicht erzeugen
 
-### F-07.1 – PDF zur gespeicherten Anfrage erzeugen
+### F-07.1 – PDF vor der Übermittlung erzeugen
 
-- **Beschreibung:** Für eine gespeicherte Anfrage erstellt die Webapp eine PDF-Konfigurationsübersicht.
+- **Beschreibung:** Beim Absenden erstellt die Webapp zuerst die PDF-Konfigurationsübersicht für die geprüfte Konfiguration.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Nach erfolgreichem Speichern ist der Anfrage eine PDF-Datei zugeordnet, die geöffnet werden kann.
+- **Akzeptanzkriterien:** Jede erfolgreich übermittelte Anfrage hat ein zugehöriges PDF, das geöffnet werden kann. Scheitert die PDF-Erstellung, wird keine Anfrage gespeichert oder an den Vertrieb übermittelt. Die Website zeigt den Fehler gemäß F-06.4 an.
 
 ### F-07.2 – Vereinbarte Angaben in das PDF übernehmen
 

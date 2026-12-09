@@ -59,7 +59,7 @@ Die schriftlich aufgenommenen Kundenwünsche müssen für die Angebotserstellung
 - **Kunde:** Grundkorpus, Seitenwände, Dach und Zubehör auswählen, Vorschau und aktuellen Preis sehen sowie eine Anfrage senden. Ein Kundenkonto ermöglicht den Zugriff auf eigene Anfragen.
 - **Admin / Verkäufer:** Konfigurationsoptionen und Preise pflegen sowie eingegangene Anfragen einsehen und bearbeiten.
 
-**Ablauf:** Ofen konfigurieren → Vorschau und Preis prüfen → Anfrage senden → PDF-Konfigurationsübersicht erzeugen → Anfrage im Admin-Dashboard bearbeiten → Daten manuell in AMS-ERP übernehmen → offizielles Angebot dort erstellen.
+**Ablauf:** Ofen konfigurieren → Vorschau und Preis prüfen → Absenden auslösen → PDF-Konfigurationsübersicht erzeugen → Anfrage mit PDF übermitteln → Anfrage im Admin-Dashboard bearbeiten → Daten manuell in AMS-ERP übernehmen → offizielles Angebot dort erstellen.
 
 Der angezeigte Gesamtpreis wird anhand der hinterlegten Preise der gewählten Bestandteile berechnet. Welche länder- und kundenspezifischen Regeln dabei anzuwenden sind und ob Lieferkosten enthalten sein müssen, ist noch offen. Die Preisangabe im Konfigurator ersetzt kein offizielles Angebot.
 
@@ -76,7 +76,7 @@ Das bestehende Diagramm ist auf Übereinstimmung mit dem aktualisierten Soll-Abl
 | Bereich | Inhalt |
 | --- | --- |
 | Eingaben | Login-Daten, Auswahl von Grundkorpus, Seitenwänden, Dach und Zubehör; Kontaktdaten; Preis- und Optionsänderungen durch Admins |
-| Verarbeitung | Auswahl erfassen, Preis anhand hinterlegter Preise und noch festzulegender Regeln berechnen, Anfrage speichern und PDF-Konfigurationsübersicht erzeugen; Anmeldung und Zugriffsrechte prüfen |
+| Verarbeitung | Auswahl erfassen, Preis anhand hinterlegter Preise und noch festzulegender Regeln berechnen, Anmeldung und Zugriffsrechte prüfen, PDF-Konfigurationsübersicht erzeugen und anschließend die Anfrage speichern |
 | Speicherung | Ofenbestandteile, verfügbare Optionen, Preise, Benutzer und Anfragen in einer relationalen SQL-Datenbank |
 | Ausgaben | Visuelle Vorschau, aktueller Preis, PDF-Konfigurationsübersicht und Anfragenübersicht |
 
