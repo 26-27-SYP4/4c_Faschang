@@ -60,5 +60,5 @@ Für die Einrichtung ein Railway-Projekt im vereinbarten Testkonto erstellen und
 
 Nach dem ersten Deployment die Test-URL hier eintragen. An der URL `/`, `/api/hello` und das Neuladen einer Frontend-Route prüfen. Das Railway-Projekt bleibt eine Testumgebung ohne echte Kundendaten; eine spätere Produktionsumgebung erhält getrennte Daten und Einstellungen. Zugangsdaten gehören nur in Railway-Variablen, nie in Git. Die lokale PostgreSQL-Datenbank wird erst ergänzt, wenn die Anwendung Daten speichert.
 
-- **Test-URL:** Noch nicht eingerichtet.
+- **Test-URL:** https://4cfaschang-test.up.railway.app/
 - **Verantwortlich:** FaschangJ23014 (Railway-Testkonto; nur kostenloser Plan).
