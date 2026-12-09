@@ -1,6 +1,6 @@
 # Funktionale Anforderungen
 
-**Zugehöriger Arbeitsauftrag:** [#2 – Funktionale Anforderungen ausarbeiten](../Anforderungsdokument.md#arbeitsauftrag-2--funktionale-anforderungen-ausarbeiten)
+[Dokumentübersicht und Kennzeichnung der Anforderungen](../Anforderungsdokument.md#dokumente-und-kennzeichnung)
 
 Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind in der [zentralen Fragensammlung mit Antwortvorschlägen](Antwortvorschlaege.md) nach Anforderungs-ID gesammelt.
 
@@ -36,7 +36,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Wenn eine Kombination nicht zulässig ist, zeigt der Konfigurator an, welche Auswahl geändert werden muss.
 - **Priorität:** Soll
-- **Akzeptanzkriterien:** Bei einer ungültigen Kombination zeigt die Oberfläche die Rückmeldung „Komponente inkompatibel“; der Kunde kann die betroffene Auswahl ändern.
+- **Akzeptanzkriterien:** Bei einer ungültigen Kombination erscheint die Meldung „Komponente inkompatibel“. Die Oberfläche markiert jede betroffene Komponente direkt in der Auswahl. Nach einer Änderung passen die Markierungen zu den noch bestehenden Konflikten. Sobald die Kombination gültig ist, verschwinden Meldung und Markierungen.
 
 ### F-02.3 – Ungültige Anfrage verhindern
 
@@ -102,7 +102,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ### F-06.1 – Kontaktdaten erfassen
 
-- **Beschreibung:** Das Anfrageformular erfasst die vom Unternehmen festgelegten Kontaktdaten. Zum Absenden muss der Kunde angemeldet sein; Gäste ohne Konto können keine Anfrage senden.
+- **Beschreibung:** Das Anfrageformular erfasst die vom Unternehmen festgelegten Kontaktdaten. Für das Absenden gilt [F-09.3](#f-093--konto-für-anfrage-voraussetzen).
 - **Priorität:** Muss
 - **Akzeptanzkriterien:** Die festgelegten Felder sind im Formular vorhanden und werden mit der Anfrage gespeichert.
 
@@ -114,7 +114,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ### F-06.3 – Anfrage absenden und speichern
 
-- **Beschreibung:** Nach erfolgreicher Prüfung speichert die Webapp die Anfrage zusammen mit Konfiguration, Kontaktdaten und Preisstand.
+- **Beschreibung:** Nach erfolgreicher Prüfung und Erstellung der PDF-Konfigurationsübersicht speichert die Webapp die Anfrage zusammen mit Konfiguration, Kontaktdaten und Preisstand.
 - **Priorität:** Muss
 - **Akzeptanzkriterien:** Eine gültig abgesendete Anfrage wird genau einmal gespeichert, erhält eine eindeutige Kennung und ist für Admin/Vertrieb auffindbar.
 
@@ -122,15 +122,15 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 - **Beschreibung:** Die Webapp informiert den Kunden, ob die Anfrage erfolgreich gespeichert wurde.
 - **Priorität:** Soll
-- **Akzeptanzkriterien:** Bei Erfolg wird eine eindeutige Bestätigung angezeigt. Bei einem Fehler wird erklärt, dass die Anfrage nicht erfolgreich übermittelt wurde und welche nächsten Schritte möglich sind.
+- **Akzeptanzkriterien:** Bei Erfolg wird eine eindeutige Bestätigung angezeigt. Bei einem Fehler erklärt die Website, dass die Übermittlung fehlgeschlagen ist und wie der Kunde fortfahren kann. Bei einem PDF-Fehler nennt sie ausdrücklich die fehlgeschlagene PDF-Erstellung und deren Ursache in verständlicher Sprache. Die gewählten Komponenten und Formulareingaben bleiben sichtbar erhalten und können für einen erneuten Absendeversuch verwendet werden.
 
 ## F-07 – PDF-Konfigurationsübersicht erzeugen
 
-### F-07.1 – PDF zur gespeicherten Anfrage erzeugen
+### F-07.1 – PDF vor der Übermittlung erzeugen
 
-- **Beschreibung:** Für eine gespeicherte Anfrage erstellt die Webapp eine PDF-Konfigurationsübersicht.
+- **Beschreibung:** Beim Absenden erstellt die Webapp zuerst die PDF-Konfigurationsübersicht für die geprüfte Konfiguration.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Nach erfolgreichem Speichern ist der Anfrage eine PDF-Datei zugeordnet, die geöffnet werden kann.
+- **Akzeptanzkriterien:** Jede erfolgreich übermittelte Anfrage hat ein zugehöriges PDF, das geöffnet werden kann. Scheitert die PDF-Erstellung, wird keine Anfrage gespeichert oder an den Vertrieb übermittelt. Die Website zeigt den Fehler gemäß F-06.4 an.
 
 ### F-07.2 – Vereinbarte Angaben in das PDF übernehmen
 
@@ -178,19 +178,31 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Priorität:** Muss
 - **Akzeptanzkriterien:** Ein angemeldeter Kunde kann eine Anfrage absenden. Ein Gast ohne Anmeldung kann keine Anfrage absenden.
 
-### F-09.4 – Kundenkonto verwalten
+### F-09.4 – Kundenkonto registrieren
 
-- **Beschreibung:** Kunden können ein Konto registrieren, ihr Passwort zurücksetzen und die Löschung ihres Kontos veranlassen.
+- **Beschreibung:** Kunden können ein eigenes Konto registrieren.
 - **Priorität:** Soll
-- **Akzeptanzkriterien:** Nach Festlegung der Abläufe kann ein Kunde die bestätigten Kontoaktionen durchführen.
+- **Akzeptanzkriterien:** Ein neuer Testkunde durchläuft die Registrierung einschließlich der vereinbarten Bestätigungsschritte. Anschließend kann er sich mit den gewählten Zugangsdaten anmelden und seinen eigenen Kundenbereich öffnen.
+
+### F-09.5 – Passwort zurücksetzen
+
+- **Beschreibung:** Ein Kunde kann für sein bestehendes Konto ein vergessenes Passwort zurücksetzen.
+- **Priorität:** Soll
+- **Akzeptanzkriterien:** Nach Abschluss des vereinbarten Rücksetzablaufs kann sich der Testkunde in einer neuen Sitzung mit dem neuen Passwort am selben Konto anmelden. Ein Anmeldeversuch mit dem bisherigen Passwort wird abgelehnt.
+
+### F-09.6 – Kontolöschung veranlassen
+
+- **Beschreibung:** Ein Kunde kann die Löschung seines eigenen Kontos veranlassen.
+- **Priorität:** Soll
+- **Akzeptanzkriterien:** Nach Abschluss des vereinbarten Löschablaufs wird eine neue Anmeldung mit dem gelöschten Konto abgelehnt. An einer vorab gespeicherten Testanfrage und ihrem PDF lässt sich der vereinbarte Zustand nach der Löschung überprüfen.
 
 ## F-10 – Optionen und Preise administrieren
 
-### F-10.1 – Optionen pflegen
+### F-10.1 – Optionen anlegen und bearbeiten
 
-- **Beschreibung:** Berechtigte Admins können Konfigurationsoptionen ohne Codeänderung anlegen, Details und Beschreibungen bearbeiten, Optionen deaktivieren und löschen. Preise werden in F-10.2 gepflegt.
+- **Beschreibung:** Berechtigte Admins können Optionen in der Verwaltung anlegen und deren Beschreibung und Details bearbeiten.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Admins können eine Option anlegen, Details/Beschreibung bearbeiten, deaktivieren und löschen. Deaktivierte Optionen stehen für neue Konfigurationen nicht mehr zur Auswahl.
+- **Akzeptanzkriterien:** Eine neu angelegte aktive Testoption ist in der vorgesehenen Kategorie auswählbar. Ändert der Admin ihre Beschreibung oder ein freigegebenes Detailfeld, zeigt eine neue Konfiguration den gespeicherten Wert an. Beide Änderungen erfolgen über die Admin-Oberfläche.
 
 ### F-10.2 – Preise pflegen
 
@@ -200,7 +212,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ### F-10.3 – Änderungen im Konfigurator verwenden
 
-- **Beschreibung:** Der Konfigurator verwendet die aktuell freigegebenen Optionen und Preise.
+- **Beschreibung:** Gemeinsames Integrationskriterium für F-10.1, F-10.2 und F-10.5. Der Konfigurator verwendet die aktuell freigegebenen Optionen und Preise.
 - **Priorität:** Muss
 - **Akzeptanzkriterien:** Nach dem Speichern einer Admin-Änderung zeigt eine neu gestartete Konfiguration den aktualisierten Stand.
 
@@ -209,6 +221,12 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Beschreibung:** Die genauen Detailangaben, die Admins bei einer Option pflegen können, werden festgelegt.
 - **Priorität:** Soll
 - **Akzeptanzkriterien:** Nach Festlegung der Feldliste können Admins diese Angaben an einer Option pflegen und im Konfigurator anzeigen.
+
+### F-10.5 – Optionen deaktivieren und löschen
+
+- **Beschreibung:** Berechtigte Admins können Optionen über die Verwaltung aus dem aktiven Katalog nehmen.
+- **Priorität:** Muss
+- **Akzeptanzkriterien:** Eine deaktivierte Option bleibt in der Verwaltung auffindbar und ist in neuen Konfigurationen nicht mehr auswählbar. Eine bisher ungenutzte Option lässt sich löschen. Für bereits verwendete Optionen gilt die bestätigte Löschregel. In jedem Fall behalten frühere Anfragen und ihre PDFs die ursprüngliche Auswahl und den damaligen Preisstand gemäß F-08.
 
 ## F-11 – Anfragen administrieren und manuell an AMS-ERP übergeben
 

@@ -1,6 +1,6 @@
 # Geplante Nutzerabnahmetests und technische Abnahmenachweise
 
-**Zugehöriger Arbeitsauftrag:** [#4 – Abnahmetests planen](../Anforderungsdokument.md#arbeitsauftrag-4--abnahmetests-planen)
+[Dokumentübersicht und Kennzeichnung der Anforderungen](../Anforderungsdokument.md#dokumente-und-kennzeichnung)
 
 Alle folgenden Tests sind **geplant und noch nicht ausgeführt**. Sie beschreiben, wie die Abnahme durchgeführt und woran das Ergebnis erkannt wird. Vor dem Test müssen die jeweils genannten fachlichen Regeln und Testdaten bereitgestellt sein. Wo Entscheidungen noch offen sind, ist der betreffende Test bis zu ihrer Klärung nur teilweise oder nicht ausführbar. Ausschließlich künstliche Beispieldaten verwenden.
 
@@ -14,7 +14,7 @@ Alle folgenden Tests sind **geplant und noch nicht ausgeführt**. Sie beschreibe
 
 Die Priorität und der Bestätigungsstand einer Anforderung werden aus dem jeweiligen Anforderungsdokument übernommen. Eine geplante Prüfung macht einen Vorschlag nicht verbindlich. Kunden sind gemäß Product Goal Privatpersonen; länderspezifische Preisfälle für Deutschland, Österreich und die Schweiz werden erst nach Bestätigung der jeweiligen Regeln mit Sollwerten belegt. Herstellung, Lagerverwaltung, Lieferung, Rechnungslegung, Onlinezahlung und eine automatische ERP-Anbindung werden nicht als neue Webapp-Funktionen getestet. Falls Lieferkosten in die Preisberechnung einfließen sollen, werden ausschließlich die bestätigten Berechnungsregeln geprüft.
 
-UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getrennten technischen Abnahmenachweise und werden von entsprechend berechtigten technischen Personen durchgeführt. Backup und Wiederherstellung wurden von UAT-08 nach TECH-04 verschoben; die übrigen Test-IDs bleiben unverändert. Die technischen Prüfungen weisen bestehende Anforderungen nach und führen keine zusätzlichen Produktanforderungen ein. Offene Festlegungen und Widersprüche zwischen den Grundlagen stehen gesammelt am Dokumentende.
+UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-05 enthalten die technischen Abnahmenachweise und werden von entsprechend berechtigten technischen Personen durchgeführt. Backup und Wiederherstellung werden unter TECH-04 geführt (früher UAT-08). Am Dokumentende ist die zentrale Fragensammlung verlinkt.
 
 ## Allgemeine Durchführung und Protokollierung
 
@@ -48,8 +48,9 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getre
   6. Eine ausgewählte Option durch die angegebene Alternative ersetzen und erneut Vorschau sowie Auswahlmarkierung prüfen.
   7. Eine abwählbare Option entfernen und prüfen, dass Auswahlmarkierung und Vorschau den neuen Stand zeigen. Dies für jede zulässige Art der Abwahl wiederholen.
   8. Eine Testkategorie ohne aktive Optionen vorbereiten und prüfen, dass sie erkennbar, aber nicht auswählbar ist. Aktive Optionen anhand des Katalogs auf Vollständigkeit und richtige Kategorie prüfen; deaktivierte bzw. archivierte Optionen dürfen nicht neu auswählbar sein.
-  9. Für jede bestätigte Kombinationsregel mindestens ein erlaubtes und, falls zutreffend, ein verbotenes Beispiel prüfen. Bei verbotenen Beispielen als angemeldeter Testkunde das Absenden versuchen, damit die Regelprüfung nicht durch die Anmeldesperre verdeckt wird. Rückmeldung und Möglichkeit zur Korrektur prüfen; F-02.2 verlangt die Rückmeldung „Komponente inkompatibel“. Ist bereits die Auswahl gesperrt, die Ablehnung der verbotenen Konfiguration zusätzlich über die Test-API prüfen und als technischen Nachweis beilegen.
-- **Erwartetes Ergebnis:** Alle vorgesehenen Kategorien und aktiven Optionen werden in der richtigen Kategorie angezeigt. Eine Kategorie ohne aktive Optionen ist erkennbar, aber nicht auswählbar; archivierte oder deaktivierte Optionen können nicht neu gewählt werden. Die Auswahl ist eindeutig erkennbar. Die Vorschau zeigt nach Auswahl, Wechsel und zulässiger Abwahl den neuen Stand und keine abgewählte Komponente. Erlaubte und verbotene Beispiele werden gemäß der jeweiligen bestätigten Regel bewertet. Bei einer bestätigten verbotenen Kombination wird die Auswahl gemäß Regel verhindert oder klar als ungültig erklärt; eine ungültige Anfrage kann nicht abgesendet werden. Die Rückmeldung „Komponente inkompatibel“ benennt die betroffene Komponente verständlich, und die Auswahl kann korrigiert werden.
+  9. Für jede bestätigte Kombinationsregel ein erlaubtes und, soweit vorhanden, ein verbotenes Beispiel prüfen. Beim verbotenen Beispiel die Meldung und die markierten Komponenten mit der verletzten Regel vergleichen. Als angemeldeter Testkunde die Ablehnung beim Absenden prüfen. Ist die ungültige Auswahl bereits gesperrt, die Ablehnung zusätzlich über die Test-API prüfen und als technischen Nachweis beilegen.
+  10. Die Auswahl korrigieren. Bei einer gültigen Kombination prüfen, dass die Meldung und alle Konfliktmarkierungen verschwinden.
+- **Erwartetes Ergebnis:** Alle vorgesehenen Kategorien und aktiven Optionen werden in der richtigen Kategorie angezeigt. Eine Kategorie ohne aktive Optionen ist erkennbar, aber nicht auswählbar; archivierte oder deaktivierte Optionen können nicht neu gewählt werden. Die Auswahl ist eindeutig erkennbar. Die Vorschau zeigt nach Auswahl, Wechsel und zulässiger Abwahl den neuen Stand und keine abgewählte Komponente. Bei einer verbotenen Kombination erscheint „Komponente inkompatibel“. Genau die am Konflikt beteiligten Komponenten sind in der Auswahl markiert. Die ungültige Anfrage kann nicht abgesendet werden. Nach der Korrektur entsprechen Meldung und Markierungen dem neuen Auswahlstand.
 
 ### UAT-02 – Preisberechnung und Konfigurationszusammenfassung prüfen
 
@@ -89,7 +90,9 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getre
   11. Die Pflichtfeldprüfung für jedes weitere Pflichtfeld mit ansonsten vollständigen Angaben wiederholen; jeweils sicherstellen, dass keine Anfrage gespeichert wurde.
   12. Mit einem separaten vollständigen Formularsatz das Absenden rasch zweimal auslösen. Nach Abschluss die gespeicherten Anfragen prüfen; für diesen Absendevorgang darf nur eine Anfrage mit einer Kennung vorhanden sein.
   13. Für einen weiteren Testfall einen Speicher-/Übermittlungsfehler vor erfolgreicher Speicherung gemäß vorbereitetem Fehlerverfahren auslösen. Fehlermeldung, angebotene nächste Schritte und Speicherbestand protokollieren. Nach Behebung den vorgesehenen Wiederholungsweg nutzen und Anfrage sowie PDF prüfen.
-- **Erwartetes Ergebnis:** Ein nicht angemeldeter Besucher kann keine Anfrage absenden; es wird keine Anfrage für diesen Absendeversuch gespeichert. Jedes fehlende Pflichtfeld verhindert ebenfalls die Speicherung und wird verständlich benannt. Bei vollständigen Angaben wird genau eine Anfrage mit eindeutiger Kennung gespeichert und der Erfolg angezeigt; Doppelabsenden erzeugt keine doppelte Anfrage. Im vorbereiteten Fehlerfall wird kein Erfolg behauptet und keine Anfrage gespeichert; die Rückmeldung erklärt den Fehler und mögliche nächste Schritte. Nach erfolgreicher Wiederholung existiert genau eine gespeicherte Anfrage dieses Vorgangs mit zugehörigem PDF. Anfrage und PDF enthalten die vereinbarten Werte ohne Abweichung. Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar und behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des internen Systems AMS-ERP im PDF wird nicht vorausgesetzt. F-06.2 verlangt keine zusätzlichen projektspezifischen Formatregeln; solche Regeln werden durch diesen Test nicht eingeführt. Eine zusätzliche Bestätigungs-E-Mail ist bis zur Entscheidung zu F-06.4 kein Bestehenskriterium.
+  14. Mit einer neuen gültigen Testkonfiguration die Auswahl und Formulareingaben festhalten. In der Testumgebung beim Absenden gezielt einen reproduzierbaren PDF-Erstellungsfehler mit bekannter Ursache auslösen. Prüfen, dass die Website die fehlgeschlagene Übermittlung und den vorbereiteten PDF-Fehlergrund verständlich meldet. Auswahl und Eingaben mit dem Ausgangsstand vergleichen. Im Speicherbestand, im Kundenkonto und in der Vertriebsansicht darf für diesen Versuch keine Anfrage vorhanden sein.
+  15. Die Fehlerursache beheben und im selben Formular erneut absenden. Ohne erneute Eingabe muss genau eine Anfrage mit derselben Auswahl und einem abrufbaren PDF entstehen. Erst jetzt erscheint die Erfolgsbestätigung.
+- **Erwartetes Ergebnis:** Ein nicht angemeldeter Besucher kann keine Anfrage absenden; es wird keine Anfrage für diesen Absendeversuch gespeichert. Jedes fehlende Pflichtfeld verhindert ebenfalls die Speicherung und wird verständlich benannt. Nach erfolgreicher PDF-Erstellung und Speicherung wird genau eine Anfrage mit eindeutiger Kennung bestätigt, auch bei Doppelabsenden. In beiden vorbereiteten Fehlerfällen bleibt der Speicherbestand unverändert. Beim PDF-Fehler bleiben Auswahl und Eingaben sichtbar, und die Meldung erklärt, warum das PDF nicht erstellt werden konnte. Nach erfolgreicher Wiederholung existiert genau eine gespeicherte Anfrage dieses Vorgangs mit zugehörigem PDF. Anfrage und PDF enthalten die vereinbarten Werte ohne Abweichung. Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar und behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des internen Systems AMS-ERP im PDF wird nicht vorausgesetzt. F-06.2 verlangt keine zusätzlichen projektspezifischen Formatregeln; solche Regeln werden durch diesen Test nicht eingeführt. Eine zusätzliche Bestätigungs-E-Mail ist bis zur Entscheidung zu F-06.4 kein Bestehenskriterium.
 
 ### UAT-04 – Zugriff auf eigene und fremde Anfragen prüfen
 
@@ -109,10 +112,10 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getre
 
 ### UAT-05 – Adminänderungen an Optionen und Preisen prüfen
 
-- **Anforderungen:** F-08, F-10, Q-06
+- **Anforderungen:** F-10.1 und F-10.4 (Anlegen und Bearbeiten, Schritte 6–7), F-10.2 (Preisänderung, Schritte 1–5), F-10.5 (Deaktivieren und Löschen, Schritte 8–10). Für alle Teilprüfungen gelten F-10.3, F-08 und Q-06.
 - **Ziel:** Prüfen, ob Adminänderungen für neue Konfigurationen gelten und historische Anfragewerte erhalten bleiben.
-- **Voraussetzungen:** Admin-Konto mit Berechtigung zum Anlegen, Bearbeiten, Deaktivieren und Löschen von Optionen sowie zur Preispflege; Testkundenkonto zum Absenden neuer Anfragen; festgelegte Detailfelder und Kategorien; vorhandene gespeicherte Anfragen mit den Testoptionen; bestätigtes Löschverhalten für bereits verwendete Optionen. Alle Verwaltungsänderungen über die Admin-Maske ausführen.
-- **Testdaten:** Option X mit dokumentiertem Ausgangspreis P1; gespeicherte Anfrage H mit Option X und Preisstand P1; neuer Testpreis P2 gemäß Testvorgabe; Kategorie und Angaben einer neu anzulegenden Testoption; Option Y mit Anfrage J; historische Ausgangswerte und PDF-Inhalte für H und J.
+- **Voraussetzungen:** Admin-Konto für die Options- und Preispflege, Testkundenkonto, festgelegte Detailfelder und Kategorien sowie gespeicherte Testanfragen. Das bestätigte Löschverhalten für bereits verwendete Optionen wird für Schritt 10 benötigt. Alle Verwaltungsänderungen über die Admin-Maske ausführen.
+- **Testdaten:** Option X mit dokumentiertem Ausgangspreis P1; gespeicherte Anfrage H mit Option X und Preisstand P1; neuer Testpreis P2 gemäß Testvorgabe; Kategorie und Angaben einer neu anzulegenden Testoption; Option Y mit Anfrage J; historische Ausgangswerte und PDF-Inhalte für H und J. Bei separater Abnahme von F-10.5 für Schritt 9 eine ungenutzte Option vorbereiten.
 - **Schritte:**
   1. Als Admin anmelden und Option X in der Optionsverwaltung öffnen.
   2. Den aktuellen Preis P1 und Verfügbarkeitsstatus notieren.
@@ -174,17 +177,15 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getre
 
 ### UAT-10 – Kontoabläufe nach bestätigter Festlegung prüfen
 
-- **Anforderungen:** F-09.4
+- **Anforderungen:** F-09.4 (Registrierung), F-09.5 (Passwort zurücksetzen), F-09.6 (Kontolöschung). Jeden Teilfall einzeln bewerten.
 - **Ziel:** Registrierung, Passwortzurücksetzung und Kontolöschung anhand der freigegebenen Abläufe prüfen.
 - **Voraussetzungen:** Bestätigte Abläufe einschließlich etwaiger Bestätigungsnachrichten sowie festgelegte Auswirkungen der Kontolöschung auf bestehende Anfragen. Ohne diese Festlegungen ist der betreffende Teil nicht prüfbar.
-- **Testdaten:** Neues künstliches Kundenkonto, bestehendes Testkonto mit Anfrage; Zugriff auf gegebenenfalls benötigte Testnachrichten; bestätigte Sollzustände je Kontoaktion.
+- **Testdaten:** Ungenutzte Registrierungsdaten für F-09.4, bestehendes Testkonto für F-09.5 sowie separates Testkonto mit Anfrage und PDF für F-09.6. Je Teilfall die vereinbarten Bestätigungen und Sollzustände bereithalten.
 - **Schritte:**
-  1. Ein neues Konto gemäß dem festgelegten Registrierungsablauf erstellen, gegebenenfalls bestätigen und anschließend anmelden.
-  2. Abmelden, die Passwortzurücksetzung starten und den bestätigten Ablauf vollständig durchführen.
-  3. Prüfen, dass das neue Passwort die Anmeldung ermöglicht und das bisherige Passwort nicht mehr akzeptiert wird.
-  4. Die Kontolöschung veranlassen und gegebenenfalls die vorgesehenen Bestätigungs-/Bearbeitungsschritte abschließen.
-  5. Nach abgeschlossenem Löschablauf Anmeldung, Kontozugriff und Behandlung bestehender Anfragen mit den bestätigten Sollzuständen vergleichen.
-- **Erwartetes Ergebnis:** Alle drei bestätigten Kontoaktionen sind durchführbar. Konto- und Anfragedaten werden beim Löschen entsprechend der festgelegten Regeln behandelt; es werden keine ungeklärten Löschfolgen vorausgesetzt.
+  1. **F-09.4:** Mit ungenutzten Registrierungsdaten ein Konto erstellen, die vereinbarten Bestätigungen durchführen und den eigenen Kundenbereich über die Anmeldung öffnen.
+  2. **F-09.5:** Für das bestehende Testkonto das Passwort nach dem vereinbarten Ablauf zurücksetzen. In getrennten Anmeldeversuchen das alte und das neue Passwort prüfen.
+  3. **F-09.6:** Beim separaten Testkonto die Kennungen von Anfrage und PDF protokollieren und den vereinbarten Löschablauf abschließen. Anschließend eine neue Anmeldung versuchen und den Zustand der zuvor erfassten Datensätze prüfen.
+- **Erwartetes Ergebnis je Teilfall:** Bei F-09.4 ist der eigene Kundenbereich erreichbar. Bei F-09.5 öffnet nur das neue Passwort dasselbe Konto. Bei F-09.6 wird die Anmeldung abgelehnt und Anfrage sowie PDF entsprechen den bestätigten Löschfolgen.
 
 ### UAT-11 – Verwaltungsfunktionen gegen unberechtigten Zugriff prüfen
 
@@ -294,6 +295,20 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-04 enthalten die getre
   6. Dauer, Fehlermeldungen und Abweichungen dokumentieren.
   7. Tatsächliches Backup-Intervall und vorhandene Aufbewahrung anhand der Konfiguration und Ausführungsnachweise prüfen. Wiederherstellungsdauer mit dem bestätigten Zeitlimit vergleichen; anhand gesicherter Zeitstände und dokumentierter Testanfragen den möglichen Datenverlust gegenüber dem bestätigten Grenzwert bewerten.
 - **Erwartetes Ergebnis:** Das Backup wird automatisch im bestätigten Intervall erstellt und entsprechend der festgelegten Aufbewahrung vorgehalten. Alle geprüften Anfragen aus dem gesicherten Stand sind nach der Wiederherstellung auffindbar; Kontaktdaten, Konfiguration, Preisstand und PDF-Verfügbarkeit entsprechen dem protokollierten Ausgangsstand. Ergebnis, Wiederherstellungsdauer und möglicher Datenverlust sind dokumentiert und liegen innerhalb der bestätigten Grenzen. Fehlende Zielwerte oder Nachweise werden für die betroffenen Teilprüfungen als „Nicht prüfbar“ ausgewiesen.
+
+### TECH-05 – Technische Sicherheitsfestlegungen nachweisen
+
+- **Anforderungen:** Q-04; technische Festlegungen aus Solution Design, Abschnitte 1.1 und 5.
+- **Ziel:** Die bereits beschriebenen Maßnahmen für Transport, Secrets und Logging sowie bei Cookie-Anmeldung HttpOnly und CSRF-Schutz anhand der Konfiguration und vorgesehener Nachweise prüfen.
+- **Voraussetzungen:** Berechtigter lesender Zugriff auf die Konfiguration der vereinbarten Testumgebung und relevante Implementierung; dokumentierter Solution-Design- und Softwarestand. Keine Secret-Werte in das Abnahmeprotokoll übernehmen.
+- **Testdaten:** Künstliches Testkonto und Testanfrage; bereinigte Konfigurationsnachweise, Verbindungsinformationen und Logauszüge aus den vorgesehenen Testabläufen.
+- **Schritte:**
+  1. HTTPS-Konfiguration und die bei regulärer Anmeldung und API-Nutzung tatsächlich verwendeten Verbindungen anhand der Browser-Verbindungsinformationen prüfen.
+  2. Nachweisen, dass Datenbankzugang und andere Secrets im Backend über die vorgesehene Secret-Verwaltung bzw. lokale User Secrets bereitgestellt werden. Konfiguration und Repository-Inhalte prüfen, ohne Secret-Werte auszugeben.
+  3. Logging-Konfiguration und Logauszüge der vorgesehenen Anfrage- und Dokumentabläufe einschließlich vorbereiteter Fehlerfälle auswerten: technische Fehler sind nachvollziehbar, Passwörter und vollständige Kundendaten werden nicht protokolliert.
+  4. Bei Cookie-Anmeldung das HttpOnly-Attribut des Anmeldecookies anhand der Konfiguration und Browserinformationen nachweisen. Die abgestimmten CSRF-Token-Cookie-/Headernamen und die serverseitige Tokenprüfung anhand von Konfiguration und Implementierung abgleichen; den vorgesehenen Token-/Headerfluss einer regulären schreibenden Testanfrage nachvollziehen. Ohne Cookie-Anmeldung diesen bedingten Teil als nicht zutreffend begründen.
+  5. Für jede Maßnahme Fundstelle, verwendeten Nachweis und Bewertung dokumentieren; sensible Inhalte in beigefügten Auszügen entfernen. Fehlender Zugriff oder fehlende Nachweise ergeben für den betroffenen Teil „Nicht prüfbar“.
+- **Erwartetes Ergebnis:** Die Nachweise entsprechen den genannten Sicherheitsfestlegungen des dokumentierten Solution-Design-Stands. HTTPS, externe Secret-Verwaltung und datensparsames technisches Logging sind belegt; bei Cookie-Anmeldung zusätzlich HttpOnly und der vorgesehene CSRF-Schutz. Dieser Nachweis ergänzt die Passwort- und Berechtigungsprüfungen, ohne sie zu ersetzen; eine Durchführung oder bestandene Prüfung wird durch die Planung nicht behauptet.
 
 ## Offene Festlegungen
 

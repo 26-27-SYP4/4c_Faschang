@@ -74,7 +74,7 @@ Angular mit TypeScript
 | Produktkatalog | Bauteile, Preise, Bilder und Verfügbarkeit verwalten; Kombinationsregeln nur bei bestätigtem Bedarf. |
 | Preisberechnung | Auswahl prüfen und maßgeblichen Gesamtpreis berechnen. |
 | Anfragen | Konfiguration und Kontaktdaten speichern sowie Bearbeitungsstatus verwalten. |
-| PDF | Konfigurationsübersicht aus den gespeicherten Daten einer Anfrage erzeugen. |
+| PDF | Konfigurationsübersicht aus demselben geprüften Datenstand erzeugen, der beim erfolgreichen Absenden gespeichert wird. |
 | Benutzerverwaltung | Anmeldung, Rollen und Zugriff auf eigene bzw. alle Anfragen prüfen. |
 
 Angular-Komponenten bilden die Oberfläche ab; Angular Router steuert die Navigation. Services bündeln API-Zugriffe über HttpClient und den gemeinsam benötigten Konfigurationszustand. Reactive Forms unterstützen die Formularverarbeitung. Fachliche Logik und verbindliche Validierung werden zentral im .NET-Backend umgesetzt. Die Backend-Module können gemeinsam in einer Anwendung betrieben werden.
@@ -83,7 +83,7 @@ Angular-Komponenten bilden die Oberfläche ab; Angular Router steuert die Naviga
 
 | Datensatz | Wesentliche Inhalte |
 | --- | --- |
-| Benutzer | Benutzer-ID, Name, E-Mail und Rolle; Anmeldung über Identity. |
+| Benutzer | Benutzer-ID, Name, E-Mail und Rolle. Für die Anmeldung gilt die Empfehlung aus dem [Tech Stack](#1-tech-stack). |
 | Konfigurationsoption | Options-ID, Kategorie (Grundkorpus, Seitenwände, Dach, Zubehör), Bezeichnung, Preis, Vorschaubild und Aktivstatus. |
 | Kompatibilitätsregel (optional) | Nur bei bestätigten Einschränkungen: betroffene Optionen und Art der Einschränkung. Noch kein verbindlicher Bestandteil des Datenmodells. |
 | Anfrage | Anfrage-ID, Benutzer-ID, Kontaktdaten zum Anfragezeitpunkt, Erstellungszeitpunkt, Status und Gesamtpreis. |
@@ -119,11 +119,11 @@ Welche Preise als Netto- oder Bruttopreise geführt werden und wie Verkaufsland,
 4. Eine Zusammenfassung zeigt die Auswahl und den aktuellen Preis.
 5. Beim Absenden prüft das Backend Auswahl, Kontaktdaten und Berechtigung erneut. Ein vom Browser übermittelter Gesamtpreis wird nicht als maßgeblich übernommen.
 6. Falls sich der Preis seit der Zusammenfassung geändert hat, wird er vor der endgültigen Bestätigung erneut angezeigt.
-7. Anfrage und Positionen werden gemeinsam gespeichert.
-8. Das Backend erzeugt die PDF-Konfigurationsübersicht aus diesen gespeicherten Daten.
-9. Die Anfrage erscheint im Kundenkonto und im Admin-Dashboard. Die PDF-Konfigurationsübersicht ist für berechtigte Benutzer abrufbar.
+7. Das Backend erzeugt die PDF-Konfigurationsübersicht aus der geprüften Auswahl, den Kontaktdaten und dem bestätigten Preisstand.
+8. Nach erfolgreicher PDF-Erstellung speichert das Backend die Anfrage mit ihren Positionen und der Zuordnung zum abrufbaren PDF als einen Vorgang.
+9. Erst nach erfolgreichem Abschluss erhält der Kunde die Bestätigung. Anfrage und PDF sind dann im Kundenkonto und im Admin-Dashboard verfügbar.
 
-Ein Fehler bei der PDF-Erstellung darf eine gespeicherte Anfrage nicht verlieren lassen. Der Fehler wird kenntlich gemacht; eine erneute Dokumenterstellung muss möglich sein.
+Scheitert die PDF-Erstellung, bricht das Backend das Absenden vor dem Speichern der Anfrage ab. Die Website behält Auswahl und Formulareingaben bei und zeigt den Grund des PDF-Fehlers in verständlicher Sprache an. Der Kunde kann das Absenden mit denselben Eingaben erneut auslösen.
 
 ## 4.2 Manuelle Weiterbearbeitung in AMS-ERP
 
@@ -160,7 +160,7 @@ Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länd
 | --- | --- | --- |
 | Testumgebung | Konkrete Railway-Test-URL und genaue PostgreSQL-Hauptversion. Railway als Testplattform und der kostenlose Testbetrieb sind im README festgelegt. | URL vor gemeinsamen Tests; Datenbankversion vor den ersten Migrationen. |
 | Produktivhosting und Homepage | Anbieter, Budget, Domain und Einbindung in die bestehende Homepage. | Vor der Veröffentlichung für Kunden und der endgültigen Cookie-Konfiguration. |
-| Kontoabläufe | Registrierung, Passwortzurücksetzung und Kontolöschung einschließlich der Behandlung bestehender Anfragen und PDFs. Freie Konfiguration und Anmeldung zum Absenden sind in F-06.1 und F-09.3 festgelegt; Gastanfragen sind nicht vorgesehen. | Vor Umsetzung der Kontoaktionen nach F-09.4. |
+| Kontoabläufe | Registrierung (F-09.4), Passwortzurücksetzung (F-09.5) und Kontolöschung einschließlich der Behandlung bestehender Anfragen und PDFs (F-09.6). Für das Absenden gilt F-09.3. | Jeweils vor Umsetzung der betroffenen Kontoaktion. |
 | Kombinationsregeln | Ob sich Komponenten ausschließen und welche Einschränkungen tatsächlich gelten. | Vor Umsetzung einer Regelverwaltung oder entsprechender Auswahlprüfung. |
 | Preisberechnung | Verkaufsland, Netto-/Bruttopreise, Steuerregeln, Rundung und Berücksichtigung möglicher Lieferkosten; Besonderheiten der Schweiz. | Vor dem endgültigen Preismodell und der fachlichen Abnahme der Preisberechnung. |
 | PDF-Inhalt, Lizenz und Speicherung | Benötigte Angaben, QuestPDF-Lizenzberechtigung der Firma, Speicherung der PDF-Dateien oder reproduzierbare Erzeugung sowie Versionierung und Aufbewahrung. | Vor Umsetzung der Dokumenterstellung; Lizenz vor produktiver Verwendung klären. |

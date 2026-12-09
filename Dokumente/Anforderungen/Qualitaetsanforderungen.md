@@ -1,6 +1,6 @@
 # Qualitätsanforderungen
 
-**Zugehöriger Arbeitsauftrag:** [#3 – Qualitätsanforderungen ausarbeiten](../Anforderungsdokument.md#arbeitsauftrag-3--qualitätsanforderungen-ausarbeiten)
+[Dokumentübersicht und Kennzeichnung der Anforderungen](../Anforderungsdokument.md#dokumente-und-kennzeichnung)
 
 Die Merkmale stammen aus dem Product Goal. Prioritäten sind Vorschläge. Messwerte und Testbedingungen bleiben offen, bis das Team sie bestätigt. Alle Prüfungen sind geplant und noch nicht durchgeführt.
 
@@ -10,7 +10,7 @@ Technische Festlegungen stehen im [Solution Design](../Solution-Design.md), Anga
 
 - **Beschreibung:** Die Kernabläufe funktionieren auf Desktop, Tablet und Smartphone.
 - **Priorität:** Muss (Vorschlag)
-- **Prüfung:** Kernabläufe auf vereinbarten Geräten und Ansichtsgrößen durchspielen; Probleme dokumentieren.
+- **Prüfung:** Kernabläufe auf vereinbarten Geräten und Ansichtsgrößen gemäß [UAT-07](Abnahmetests.md#uat-07--kernabläufe-auf-geräten-und-browsern-prüfen) durchspielen; Probleme dokumentieren.
 - **Offen:** Mindestansichtsgrößen und Testgeräte.
 
 ## Q-02 – Verständliche Bedienung und Rückmeldungen
@@ -24,28 +24,28 @@ Technische Festlegungen stehen im [Solution Design](../Solution-Design.md), Anga
 
 - **Beschreibung:** Kernfunktionen laufen in aktuellen Versionen von Chrome, Safari, Firefox und Edge.
 - **Priorität:** Muss (Vorschlag)
-- **Prüfung:** Kernabläufe in allen vier Browsern testen; Versionen und Ergebnisse festhalten.
+- **Prüfung:** Kernabläufe in allen vier Browsern gemäß [UAT-07](Abnahmetests.md#uat-07--kernabläufe-auf-geräten-und-browsern-prüfen) testen; Versionen und Ergebnisse festhalten.
 - **Offen:** Ältere Versionen und Browser-/Betriebssystemkombinationen.
 
 ## Q-04 – Schutz von Anmeldung und Rollen
 
 - **Beschreibung:** Passwörter werden sicher gehasht; Anmeldung und Rollenprüfung schützen Kundenanfragen und Admin-Funktionen.
 - **Priorität:** Muss (Vorschlag)
-- **Prüfung:** Passwortspeicherung prüfen. Zugriffe auf fremde Anfragen und Admin-Funktionen mit Kundenkonten sowie nicht angemeldeten Nutzern testen.
+- **Prüfung:** Sichere Passwortspeicherung gemäß [TECH-01](Abnahmetests.md#tech-01--passwortspeicherung-nachweisen) nachweisen. Eigene und fremde Anfragen einschließlich PDF gemäß [UAT-04](Abnahmetests.md#uat-04--zugriff-auf-eigene-und-fremde-anfragen-prüfen) sowie Adminrechte gemäß [UAT-11](Abnahmetests.md#uat-11--verwaltungsfunktionen-gegen-unberechtigten-zugriff-prüfen) prüfen. Die ergänzenden technischen Sicherheitsfestlegungen werden in [TECH-05](Abnahmetests.md#tech-05--technische-sicherheitsfestlegungen-nachweisen) nachgewiesen.
 - **Grundlage:** Das Solution Design beschreibt HTTPS, serverseitige Berechtigungsprüfung, Secret-Verwaltung und Logging sowie bei Cookie-Anmeldung HttpOnly-Cookies und CSRF-Schutz. ASP.NET Core Identity ist dort als Empfehlung gekennzeichnet.
 
 ## Q-05 – Reaktionszeit von Vorschau und Preis
 
 - **Beschreibung:** Vorschau und Preis aktualisieren sich nach einer Auswahländerung ohne merkliche Verzögerung.
 - **Priorität:** Soll (Vorschlag)
-- **Prüfung:** Zeit bis zur Aktualisierung von Vorschau und Preis messen; Testbedingungen festhalten.
+- **Prüfung:** Zeit bis zur Aktualisierung von Vorschau und Preis gemäß [UAT-09](Abnahmetests.md#uat-09--reaktionszeit-von-vorschau-und-preis-messen) messen; Testbedingungen festhalten.
 - **Offen:** Maximale Reaktionszeit, Testdaten, Gerät und Netzwerk.
 
 ## Q-06 – Wartbarkeit
 
 - **Beschreibung:** Das .NET-Backend ist modular. Admins können Optionen und Preise ohne Codeänderung pflegen.
 - **Priorität:** Soll (Vorschlag)
-- **Prüfung:** Modularen Aufbau prüfen. Optionen und Preise über die Admin-Oberfläche ändern.
+- **Prüfung:** Modularen Aufbau gemäß [TECH-02](Abnahmetests.md#tech-02--modularität-und-architektur-prüfen) nachweisen. Optionen und Preise gemäß [UAT-05](Abnahmetests.md#uat-05--adminänderungen-an-optionen-und-preisen-prüfen) über die Admin-Oberfläche ändern.
 - **Grundlage:** Das Solution Design beschreibt Angular/TypeScript, ASP.NET Core, Entity Framework Core und PostgreSQL sowie die Module Konfigurator, Produktkatalog, Preisberechnung, Anfragen, PDF und Benutzerverwaltung mit ihren Zuständigkeiten.
 
 ## Q-07 – Zuverlässige Speicherung und Wiederherstellung
@@ -59,5 +59,5 @@ Technische Festlegungen stehen im [Solution Design](../Solution-Design.md), Anga
 
 - **Beschreibung:** Kontakt- und Kontodaten werden nur für Projektzwecke verarbeitet und geschützt.
 - **Priorität:** Muss (Vorschlag)
-- **Prüfung:** Vereinbarte Datenfelder, Zugriffe und Löschregeln mit der Umsetzung abgleichen.
+- **Prüfung:** Nach Bestätigung des Umfangs die vereinbarten Datenfelder, Zugriffe, Aufbewahrungs- und Löschregeln gemäß [TECH-03](Abnahmetests.md#tech-03--bestätigte-datenschutz--und-aufbewahrungsregeln-prüfen) mit der Umsetzung abgleichen.
 - **Offen:** Aufbewahrungsdauer, Löschabläufe und Nutzerhinweise.
