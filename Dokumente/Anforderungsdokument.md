@@ -9,7 +9,7 @@ Onlinezahlung, automatische AMS-ERP-Anbindung, Herstellung, Lagerverwaltung, Lie
 ## Nutzerrollen
 
 - **Besucher:** Kann den Konfigurator aufrufen und einen Ofen zusammenstellen. Ohne Anmeldung kann er keine Anfrage absenden.
-- **Kunde:** Konfiguriert einen Ofen, prüft Vorschau und Preis, sendet nach Anmeldung eine Anfrage und sieht eigene Anfragen ein. Die Anmeldepflicht ist in F-06.1 und F-09.3 festgelegt; die Kontoabläufe nach F-09.4 sind noch offen.
+- **Kunde:** Konfiguriert einen Ofen, prüft Vorschau und Preis, sendet nach Anmeldung eine Anfrage und sieht eigene Anfragen ein. Die Anmeldepflicht steht in F-09.3. Registrierung, Passwortzurücksetzung und Kontolöschung sind in F-09.4 bis F-09.6 beschrieben.
 - **Admin/Vertrieb:** Pflegt Optionen und Preise und bearbeitet Anfragen. Der genaue Bearbeitungsablauf ist noch offen.
 
 ## Ablauf

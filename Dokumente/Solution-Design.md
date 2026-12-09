@@ -160,7 +160,7 @@ Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länd
 | --- | --- | --- |
 | Testumgebung | Konkrete Railway-Test-URL und genaue PostgreSQL-Hauptversion. Railway als Testplattform und der kostenlose Testbetrieb sind im README festgelegt. | URL vor gemeinsamen Tests; Datenbankversion vor den ersten Migrationen. |
 | Produktivhosting und Homepage | Anbieter, Budget, Domain und Einbindung in die bestehende Homepage. | Vor der Veröffentlichung für Kunden und der endgültigen Cookie-Konfiguration. |
-| Kontoabläufe | Registrierung, Passwortzurücksetzung und Kontolöschung einschließlich der Behandlung bestehender Anfragen und PDFs. Freie Konfiguration und Anmeldung zum Absenden sind in F-06.1 und F-09.3 festgelegt; Gastanfragen sind nicht vorgesehen. | Vor Umsetzung der Kontoaktionen nach F-09.4. |
+| Kontoabläufe | Registrierung (F-09.4), Passwortzurücksetzung (F-09.5) und Kontolöschung einschließlich der Behandlung bestehender Anfragen und PDFs (F-09.6). Für das Absenden gilt F-09.3. | Jeweils vor Umsetzung der betroffenen Kontoaktion. |
 | Kombinationsregeln | Ob sich Komponenten ausschließen und welche Einschränkungen tatsächlich gelten. | Vor Umsetzung einer Regelverwaltung oder entsprechender Auswahlprüfung. |
 | Preisberechnung | Verkaufsland, Netto-/Bruttopreise, Steuerregeln, Rundung und Berücksichtigung möglicher Lieferkosten; Besonderheiten der Schweiz. | Vor dem endgültigen Preismodell und der fachlichen Abnahme der Preisberechnung. |
 | PDF-Inhalt, Lizenz und Speicherung | Benötigte Angaben, QuestPDF-Lizenzberechtigung der Firma, Speicherung der PDF-Dateien oder reproduzierbare Erzeugung sowie Versionierung und Aufbewahrung. | Vor Umsetzung der Dokumenterstellung; Lizenz vor produktiver Verwendung klären. |
