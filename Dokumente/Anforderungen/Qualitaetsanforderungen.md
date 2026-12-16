@@ -25,22 +25,22 @@ Fehlende Voraussetzungen je Teilprüfung im [Testprotokoll](Abnahmetests.md#allg
 
 - **Beschreibung:** Die Kernabläufe funktionieren auf Desktop, Tablet und Smartphone.
 - **Vorgeschlagene Priorität:** Muss
-- **Prüfung:** Kernabläufe auf vereinbarten Geräten und Ansichtsgrößen gemäß [UAT-07](Abnahmetests.md#uat-07--kernabläufe-auf-geräten-und-browsern-prüfen) durchspielen; Probleme dokumentieren.
-- **Offen:** Mindestansichtsgrößen und Testgeräte.
+- **Prüfung:** Kernabläufe auf verfügbaren Geräten oder entsprechenden Browseransichten für Desktop, Tablet und Smartphone gemäß [UAT-07](Abnahmetests.md#uat-07--kernabläufe-auf-geräten-und-browsern-prüfen) durchspielen; Probleme dokumentieren.
+- **Testumfang:** Keine festen Mindestbreiten oder vorgeschriebenen Gerätemodelle. Die tatsächlich verwendeten Geräte und Ansichtsgrößen werden beim Test protokolliert.
 
 ## Q-02 – Verständliche Bedienung und Rückmeldungen
 
 - **Beschreibung:** Kunden können den Konfigurator ohne technische Vorkenntnisse bedienen. Die Oberfläche verwendet verständliche Bezeichnungen und ein zum Betrieb passendes Design.
 - **Vorgeschlagene Priorität:** Soll
 - **Prüfung:** Repräsentative Nutzer führen die Kernabläufe ohne Anleitung durch. Abschlüsse und Verständnisprobleme gemäß [UAT-12](Abnahmetests.md#uat-12--verständlichkeit-ohne-anleitung-prüfen) dokumentieren.
-- **Offen:** Anzahl der Testpersonen und Erfolgskriterium.
+- **Testumfang:** Keine vorgegebene Personenzahl oder quantitative Erfolgsquote. Beobachtungen zu den Kernabläufen und erforderliche Hilfestellungen dokumentieren.
 
 ## Q-03 – Browserkompatibilität
 
 - **Beschreibung:** Kernfunktionen laufen in aktuellen Versionen von Chrome, Safari, Firefox und Edge.
 - **Vorgeschlagene Priorität:** Muss
 - **Prüfung:** Kernabläufe in allen vier Browsern gemäß [UAT-07](Abnahmetests.md#uat-07--kernabläufe-auf-geräten-und-browsern-prüfen) testen; Versionen und Ergebnisse festhalten.
-- **Offen:** Zuordnung der Browser zu Testgeräten und Betriebssystemen. Unterstützung älterer Versionen ist bislang nicht gefordert.
+- **Testumfang:** Keine feste Betriebssystemmatrix. Die verfügbaren Umgebungen und tatsächlich getesteten aktuellen Browserversionen werden dokumentiert. Unterstützung älterer Versionen ist nicht gefordert.
 
 ## Q-04 – Schutz von Anmeldung und Rollen
 
@@ -49,12 +49,15 @@ Fehlende Voraussetzungen je Teilprüfung im [Testprotokoll](Abnahmetests.md#allg
 - **Prüfung:** Sichere Passwortspeicherung gemäß [TECH-01](Abnahmetests.md#tech-01--passwortspeicherung-nachweisen) nachweisen. Eigene und fremde Anfragen einschließlich PDF gemäß [UAT-04](Abnahmetests.md#uat-04--zugriff-auf-eigene-und-fremde-anfragen-prüfen) sowie Adminrechte gemäß [UAT-11](Abnahmetests.md#uat-11--verwaltungsfunktionen-gegen-unberechtigten-zugriff-prüfen) prüfen. Die ergänzenden technischen Sicherheitsfestlegungen werden in [TECH-05](Abnahmetests.md#tech-05--technische-sicherheitsfestlegungen-nachweisen) nachgewiesen.
 - **Grundlage:** Das Solution Design beschreibt HTTPS, serverseitige Berechtigungsprüfung, Secret-Verwaltung und Logging sowie bei Cookie-Anmeldung HttpOnly-Cookies und CSRF-Schutz. ASP.NET Core Identity ist dort als Empfehlung gekennzeichnet.
 
+Für F-06.5 bis F-06.7 gelten dieselben Secret- und Zugriffsvorgaben. Der Brevo-Schlüssel bleibt im Backend. Versandfehler dürfen gespeicherte Anfragen nicht verändern. Für die spätere Abstimmung von Q-08 den externen Versanddienst und die tatsächlich übertragenen Daten berücksichtigen. Nachweise gemäß TECH-06, UAT-15 und UAT-16.
+
 ## Q-05 – Reaktionszeit von Vorschau und Preis
 
-- **Beschreibung:** Vorschau und Preis aktualisieren sich nach einer Auswahländerung ohne merkliche Verzögerung.
+- **Beschreibung:** Vorschau und Preis zeigen nach jeder Auswahländerung innerhalb von jeweils maximal 3 Sekunden den neuen Auswahlstand. Die Zeit beginnt mit dem Auslösen der Änderung und endet für Preis und Vorschau jeweils bei ihrer sichtbaren Aktualisierung. Eine Ladeanzeige erfüllt dieses Kriterium nicht.
 - **Vorgeschlagene Priorität:** Soll
 - **Prüfung:** Zeit bis zur Aktualisierung von Vorschau und Preis gemäß [UAT-09](Abnahmetests.md#uat-09--reaktionszeit-von-vorschau-und-preis-messen) messen; Testbedingungen festhalten.
-- **Offen:** Maximale Reaktionszeit, Testdaten, Gerät und Netzwerk.
+- **Festgelegt:** Maximal 3 Sekunden je Aktualisierung. Preis und Vorschau getrennt messen. Kein Einzelmesswert darf die Grenze überschreiten.
+- **Noch zu planen:** Testkonfigurationen, Messverfahren, Anzahl der Messläufe und die dokumentierten Geräte- und Netzbedingungen.
 
 ## Q-06 – Wartbarkeit
 
@@ -65,7 +68,7 @@ Fehlende Voraussetzungen je Teilprüfung im [Testprotokoll](Abnahmetests.md#allg
 
 ## Q-07 – Zuverlässige Speicherung und Wiederherstellung
 
-- **Beschreibung:** Gespeicherte Anfragen bleiben bei Neustarts und Deployments erhalten. Automatische Datenbanksicherungen und eine geprüfte Wiederherstellung sichern die Daten.
+- **Beschreibung:** Gespeicherte Anfragen bleiben bei Neustarts und Deployments erhalten. Automatische Datenbanksicherungen und eine geprüfte Wiederherstellung sichern die Daten einschließlich der gespeicherten PDF-Dateien, ihrer Anfragezuordnung und Versionen.
 - **Vorgeschlagene Priorität:** Muss
 - **Prüfung:** Automatische Backup-Ausführung nachweisen, Backup wiederherstellen und gespeicherte Testanfragen prüfen. Intervall, Aufbewahrung, Wiederherstellungszeit und Datenverlust gegen die bestätigten Grenzen prüfen; die Schritte und Nachweise stehen in [TECH-04](Abnahmetests.md#tech-04--backup-und-wiederherstellung-nachweisen).
 - **Offen:** Backup-Intervall, Aufbewahrung, Wiederherstellungszeit und maximaler Datenverlust.

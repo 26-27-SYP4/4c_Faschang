@@ -62,3 +62,38 @@ Nach dem ersten Deployment die Test-URL hier eintragen. An der URL `/`, `/api/he
 
 - **Test-URL:** https://4cfaschang-test.up.railway.app/
 - **Verantwortlich:** FaschangJ23014 (Railway-Testkonto; nur kostenloser Plan).
+
+### Geplanter E-Mail-Versand mit Brevo
+
+Die Einrichtung gehört zu F-06.6 und ist noch nicht umgesetzt. Nach erfolgreicher Anfrage wird gemäß F-06.5 über die Brevo-HTTP-API von faschang@backöfen.at eine Eingangsbestätigung versendet. Derselbe Dienst und Absender benachrichtigen gemäß F-06.7 alle Admins über jedes neu gespeicherte PDF.
+
+Für die Implementierung gelten folgende Konfigurationsnamen im Backend.
+
+| Konfiguration | Verwendung |
+|---|---|
+| Email:BrevoApiKey | API-Schlüssel, lokal in .NET User Secrets, auf Railway als Email__BrevoApiKey |
+| Email:SenderAddress | faschang@backöfen.at, auf Railway als Email__SenderAddress |
+| Email:SenderName | Noch abzustimmender Anzeigename, auf Railway als Email__SenderName |
+| App:PublicBaseUrl | Basisadresse der Webapp für geschützte Adminlinks, auf Railway als App__PublicBaseUrl |
+
+Das Backend darf den Schlüssel weder an Angular übertragen noch protokollieren. Konto, freigegebener Absender und verifizierte Domain werden im Rahmen von F-06.6 eingerichtet. Die Übergabedokumentation nennt den Kontoinhaber und das Verfahren zum Setzen oder Erneuern des Schlüssels, ohne Secrets zu enthalten. Automatisierte Tests verwenden eine nachgebildete Versandschnittstelle. Echte Versandtests erfolgen ausschließlich an ein kontrolliertes Testpostfach gemäß TECH-06. Eine fehlende Konfiguration darf keine fremde Absenderadresse oder einen ungeplanten Versand auslösen.
+
+Die PDF-Dateien werden gemäß F-07.4 zusammen mit ihren Versionen in PostgreSQL gespeichert. Für gehostete Daten ist ein persistenter Datenbankdienst erforderlich. Backups müssen die PDF-Datensätze einschließen. Die Adminansicht bietet den berechtigungsgeprüften Abruf. Diese Funktionen sind dokumentierte Anforderungen und noch nicht implementiert.
+
+### Einrichtung und spätere Übergabe des Mailversands
+
+1. Das Team richtet das Brevo-Konto für das Projekt ein und dokumentiert, wer den Zugang für Faschang übernimmt. Kontokennwort und Wiederherstellungscodes werden außerhalb des Repositorys übergeben.
+2. Der Domainverantwortliche bestätigt den Absender faschang@backöfen.at und richtet die von Brevo angezeigten DNS-Einträge ein. Das Team prüft anschließend den Verifizierungsstatus. Der Umlaut in der Domain muss in den eingesetzten Diensten korrekt verarbeitet werden.
+3. Ein Brevo-API-Schlüssel wird angelegt. Lokal wird Email:BrevoApiKey im User-Secrets-Speicher des Backendprojekts gesetzt. Auf Railway kommt der Schlüssel ausschließlich in Email__BrevoApiKey. Schlüssel niemals in appsettings.json, Angular-Konfiguration, Testdaten oder GitHub-Issue-Beschreibungen eintragen.
+4. Senderadresse, freigegebenen Anzeigenamen und App:PublicBaseUrl konfigurieren. Die Basisadresse muss auf die passende Umgebung zeigen. Die Railway-Testadresse darf nicht als Produktivadresse übernommen werden.
+5. Für einen echten Versandtest kontrollierte Postfächer für Kunde und mindestens zwei Admin-Konten verwenden. Automatisierte Tests verwenden eine nachgebildete Brevo-Schnittstelle. Keine Testläufe an alle echten Admins auslösen.
+6. TECH-06 für die Einrichtung sowie UAT-15 und UAT-16 für den tatsächlichen Empfang protokollieren. Die Annahme durch Brevo und der Eingang im Postfach sind getrennte Nachweise.
+7. Für die Übergabe Kontoinhaber, Stelle zum Erneuern des API-Schlüssels, betroffene Konfigurationsnamen und die Prüfung fehlgeschlagener Versandaufträge beschreiben. Einen Schlüsselwechsel mit einem kontrollierten Test prüfen. Dokumentierte Nachweise enthalten keine Secrets.
+
+### Betrieb von Dokumenten und Versandaufträgen
+
+Das geplante Backend speichert Anfrage, PDF und ausstehende Mailaufträge in einer gemeinsamen PostgreSQL-Transaktion. Ein BackgroundService verarbeitet die Mailaufträge. Dafür wird kein zusätzlicher Queue-Dienst benötigt. Die Umsetzung und die Zustände sind in Solution Design, Abschnitt 4.6 beschrieben.
+
+Bei einer Störung zuerst die gespeicherte Anfrage und das PDF prüfen. Ein Mailfehler ist kein Anlass, eine neue Anfrage anzulegen. Eindeutig fehlgeschlagene Aufträge können nach Behebung kontrolliert freigegeben werden. Bei Timeout oder Neustart während einer Übergabe zuerst die Brevo-Nachweise vergleichen. Bereits angenommene Aufträge werden nicht erneut versendet.
+
+Backups enthalten neben den Anfragen die tatsächlichen PDF-Binärdaten und Versandaufträge. Nach einer Wiederherstellung ist der Versand zunächst zu pausieren, bis bereits vor dem Backup oder danach erfolgte Versandübergaben abgeglichen sind. Sonst könnten alte Aufträge erneut verarbeitet werden. TECH-04 prüft die gespeicherten Dateien, ihre Zuordnungen und Versionen. Das konkrete Backupintervall und die Aufbewahrung bleiben gemäß Q-07 und Q-08 abzustimmen.

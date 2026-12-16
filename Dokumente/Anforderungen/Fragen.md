@@ -1,22 +1,21 @@
 # Fragen.md
 
+Festgelegt ist die E-Mail-Eingangsbestätigung über Brevo von faschang@backöfen.at. Die technische Einrichtung einschließlich Konto und Verifizierung gehört zu F-06.6. PDF-Dateien werden dauerhaft gespeichert und in der Adminansicht geöffnet. Jedes neue gespeicherte PDF löst eine E-Mail an alle Admins aus.
+
+Für Preis und Vorschau gilt jeweils eine maximale Aktualisierungszeit von 3 Sekunden nach einer Auswahländerung (Q-05).
+
 ## 1. Fragen für das Team
 
 ### Funktionale Anforderungen
 
 | Bezug | Offene Frage |
 |---|---|
-| F-06.4 | Falls ein E-Mail-Versand erforderlich ist, welcher Dienst und Absender werden verwendet? |
-| F-07, F-09.2 | Wie bleiben PDFs abrufbar und versioniert? Werden diese gespeichert oder aus dem historischen Datenstand erneut erzeugt? |
+| F-06.5, F-06.7 | Welcher Anzeigename und welche Antwortadresse werden für die festgelegte Absenderadresse verwendet? |
 
 ### Qualitätsanforderungen und technische Entscheidungen
 
 | Bezug | Offene Frage |
 |---|---|
-| Q-01, Q-03 | Welche Mindestansichtsgrößen und Testgeräte verwenden wir? |
-| Q-01, Q-03 | Welche Betriebssysteme kombinieren wir mit den vier vorgegebenen aktuellen Browsern? |
-| Q-02 | Wie viele repräsentative Nutzer testen ohne Anleitung und welches Erfolgskriterium gilt? |
-| Q-05 | Welche Zeitgrenzen gelten für Preis und Vorschau? |
 | Q-05 | Mit welchen Geräten, Netzbedingungen, Daten, Durchlaufzahlen und Auswertungsmethoden messen wir? |
 | Q-07 | Wie wird die Wiederherstellung in der Testumgebung durchgeführt? |
 | Solution Design | Welche PostgreSQL-Hauptversion wird vor der ersten Migration für lokale und gehostete Datenbanken festgelegt? |
@@ -46,7 +45,7 @@
 | F-04.2, F-10.2 | Welche Komponentenpreise, Währungen, Netto-/Bruttopreise, Steuer- und Rundungsregeln gelten für Privatkunden in Österreich, Deutschland und der Schweiz? |
 | F-04.2, F-10.2 | Welche Lieferkosten oder Zuschläge sind einzurechnen? |
 | F-06.1 | Welche Kontaktfelder sind verpflichtend? |
-| F-06.4 | Ist zusätzlich zur Webbestätigung eine E-Mail nötig? |
+| F-06.5, F-06.7 | Welchen Wortlaut und Betreff sollen Kundenbestätigung und Adminbenachrichtigung haben? Wird das PDF angehängt? |
 | F-07.2, F-11.4 | Welche Kontakt- und Preisangaben müssen einzeln im PDF stehen und welche weiteren Angaben benötigt der Vertrieb für AMS-ERP? |
 | F-07, F-09.2 | Ist die QuestPDF-Lizenzberechtigung vor Produktivbetrieb geklärt? |
 | F-08, F-10.5 | Welche Lösch- oder Archivierungsregel gilt für bereits verwendete Optionen? |
@@ -82,6 +81,6 @@
 
 | Zuständigkeit | Anzahl |
 |---|---:|
-| Team | 15 |
+| Team | 10 |
 | Kunde | 25 |
-| **Gesamt** | **40** |
+| **Gesamt** | **35** |
