@@ -6,7 +6,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-01 – Auswahlmöglichkeiten konfigurieren
 
-**Umsetzung und Prüfung (UAT-01, TECH-02).** Der Katalog liefert Kategorien, aktive Optionen und Auswahlvorgaben. Das Frontend verwaltet die Auswahl anhand stabiler Options-IDs. Abhängige Ansichten lesen denselben Stand. Für [S2-01 bis S2-04](../Sprint-2.md) gelten die dortigen Testdaten. Die endgültige Pflicht- und Mehrfachauswahl je Kategorie setzt eine Freigabe voraus.
+**Umsetzung und Prüfung (UAT-01, TECH-02).** Der Katalog liefert Kategorien, aktive Optionen und Auswahlvorgaben. Auch Besucher können ohne Anmeldung konfigurieren. Ein Angular-Service verwaltet die Auswahl über Signals anhand stabiler Options-IDs. Abhängige Ansichten lesen denselben Stand. Für [S2-01 bis S2-04](../Sprint-2.md) gelten die dortigen Testdaten. Die endgültige Pflicht- und Mehrfachauswahl je Kategorie setzt eine Freigabe voraus.
 
 ### F-01.1 – Kategorien anzeigen
 
@@ -28,7 +28,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-02 – Zulässige Kombinationen prüfen
 
-Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freigabe ausschließlich gekennzeichnete Testregeln. Prüfe jede Teilanforderung im zugehörigen Issue anhand von [UAT-01](Abnahmetests.md#uat-01--konfiguration-auswählen-und-vorschau-abgleichen). Die fachliche Abnahme erfordert bestätigte Regeln oder die Bestätigung, dass keine Einschränkungen gelten.
+Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende für die Demo ausschließlich die gekennzeichneten Testregeln gemäß [Sprint-2-API](../Solution-Design.md#sprint-2-api). Produktiv gelten nur fachlich bestätigte Einschränkungen. Bestehen keine, ist keine dauerhafte Regelverwaltung erforderlich. Prüfe jede Teilanforderung im zugehörigen Issue anhand von [UAT-01](Abnahmetests.md#uat-01--konfiguration-auswählen-und-vorschau-abgleichen). Die fachliche Abnahme erfordert bestätigte Regeln oder die Bestätigung, dass keine Einschränkungen gelten.
 
 ### F-02.1 – Kombinationsregeln abbilden
 
@@ -62,7 +62,7 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 ## F-03 – Visuelle Vorschau anzeigen
 
-**Umsetzung und Prüfung (UAT-01, UAT-09).** Die Vorschau liest die Auswahl aus F-01.3. Ordne jeder gewählten Variante über ihre ID die zugehörige 2D-Ebene zu. Prüfe Wechsel und Abwahl mit unterscheidbaren Testbildern. Für die optische Abnahme sind freigegebene Bilder und Referenzansichten nötig.
+**Umsetzung und Prüfung (UAT-01, UAT-09).** Die Vorschau liest die Auswahl aus F-01.3. Kombiniere die transparenten 2D-Bildschichten in fester Perspektive. Ordne jeder darzustellenden Variante über ihre ID die zugehörige Ebene zu. Prüfe Wechsel und Abwahl mit unterscheidbaren Testbildern. Für die optische Abnahme sind freigegebene Bilder und Referenzansichten nötig.
 
 ### F-03.1 – Vorschau für die aktuelle Auswahl darstellen
 
@@ -78,7 +78,7 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 ## F-04 – Preis berechnen und anzeigen
 
-**Umsetzung und Prüfung (UAT-02, UAT-09).** Das Backend ermittelt Preise anhand der Options-IDs aus F-01 und der Preisdaten aus F-10.2. Verwende bis zur Freigabe der Berechnungsregeln isolierte Testpreise mit unabhängig berechneten Sollwerten. Leite daraus keine produktiven Steuer-, Rundungs- oder Lieferkostenregeln ab. Die Preisverwaltung gehört zu F-10.
+**Umsetzung und Prüfung (UAT-02, UAT-09).** Das Backend ermittelt Preise anhand der Options-IDs aus F-01 und der Preisdaten aus F-10.2. Berücksichtige Privatkunden in Österreich, Deutschland und der Schweiz. Verwende bis zur Freigabe der länderspezifischen Berechnungsregeln isolierte Testpreise mit unabhängig berechneten Sollwerten. Leite daraus keine produktiven Steuer-, Rundungs- oder Lieferkostenregeln ab. Die Preisverwaltung gehört zu F-10.
 
 ### F-04.1 – Preise der gewählten Bestandteile verwenden
 
@@ -122,7 +122,7 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 ## F-06 – Anfrage erfassen und speichern
 
-**Umsetzung und Prüfung (UAT-03, für Kombinationen UAT-01).** Verwende bis zur Freigabe der Kontaktfelder ein Testformular mit einem Pflichtfeld und einem optionalen Feld. Prüfe serverseitig Anmeldung (F-09.3), Pflichtangaben, Verfügbarkeit, Kombinationen (F-02.5) und Preis (F-04). Übergib denselben geprüften Stand an F-07 und nach erfolgreicher PDF-Erstellung an F-08. Teste PDF-Fehler und erneutes Absenden gemeinsam. Die fachliche Behandlung zwischenzeitlicher Preisänderungen bleibt bis zur Klärung offen.
+**Umsetzung und Prüfung (UAT-03, für Kombinationen UAT-01).** Verwende bis zur Freigabe der Kontaktfelder ein Testformular mit einem Pflichtfeld und einem optionalen Feld. Prüfe serverseitig Anmeldung (F-09.3), Pflichtangaben, Verfügbarkeit, Kombinationen (F-02.5) und Preis (F-04). Übergib denselben geprüften Stand an F-07 und nach erfolgreicher PDF-Erstellung an F-08. Teste PDF-Fehler und erneutes Absenden gemeinsam. Beachte bei zwischenzeitlichen Preisänderungen [Solution Design, Abschnitt 4.1](../Solution-Design.md#41-ofen-konfigurieren-und-anfrage-senden).
 
 ### F-06.1 – Kontaktdaten erfassen
 
@@ -132,15 +132,15 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 ### F-06.2 – Eingaben prüfen
 
-- **Beschreibung:** Vor dem Absenden prüft die Webapp, ob alle festgelegten Pflichtfelder ausgefüllt sind. Zusätzliche Formatregeln sind nicht erforderlich.
+- **Beschreibung:** Beim Absenden prüft das Backend die Pflichtfelder und berechnet den aktuellen Preis unabhängig vom übermittelten Browserwert. Zusätzliche Formatregeln sind nicht erforderlich.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Fehlende Pflichtangaben verhindern das Absenden. Die Rückmeldung nennt das betroffene Feld verständlich. Es werden keine zusätzlichen, projektspezifischen Formatregeln geprüft.
+- **Akzeptanzkriterien:** Fehlende Pflichtangaben verhindern das Absenden. Die Rückmeldung nennt das betroffene Feld verständlich. Hat sich der Preis seit der Zusammenfassung geändert, zeigt die Webapp den neuen Gesamtpreis vor der endgültigen Bestätigung erneut an. Erst nach Bestätigung dieses Preisstands folgen PDF-Erstellung und Speicherung.
 
 ### F-06.3 – Anfrage absenden und speichern
 
 - **Beschreibung:** Nach erfolgreicher Prüfung und Erstellung der PDF-Konfigurationsübersicht speichert die Webapp die Anfrage zusammen mit Konfiguration, Kontaktdaten und Preisstand.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Eine gültig abgesendete Anfrage wird genau einmal gespeichert, erhält eine eindeutige Kennung und ist für Admin/Vertrieb auffindbar.
+- **Akzeptanzkriterien:** Die Webapp speichert die gültige Anfrage mit eindeutiger Kennung, Positionen und Zuordnung zum abrufbaren PDF genau einmal in einem gemeinsamen Vorgang. Danach finden der anfragende Kunde und Admin/Vertrieb die Anfrage samt PDF in ihren jeweiligen Ansichten.
 
 ### F-06.4 – Ergebnis des Absendevorgangs anzeigen
 
@@ -162,7 +162,7 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 - **Beschreibung:** Das PDF enthält die für Beratung und manuelle Übernahme nach AMS-ERP vereinbarten Angaben.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Jedes später festgelegte Pflichtfeld erscheint im PDF mit demselben Wert wie in der gespeicherten Anfrage.
+- **Akzeptanzkriterien:** Das PDF enthält die vollständige Auswahl und den bestätigten Preisstand der Anfrage. Kontaktdaten und weitere für die ERP-Übergabe vereinbarte Pflichtfelder stimmen mit den gespeicherten Werten überein. Die genaue Feldliste ist mit Faschang abzustimmen.
 
 ### F-07.3 – PDF als Konfigurationsübersicht kennzeichnen
 
@@ -178,13 +178,13 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 - **Beschreibung:** Eine gespeicherte Anfrage behält die zum Absendezeitpunkt ausgewählten Komponenten, auch wenn Optionen später geändert oder deaktiviert werden.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Nach einer Änderung oder Deaktivierung einer Option zeigt eine ältere Anfrage weiterhin die ursprünglich gespeicherte Komponentenauswahl.
+- **Akzeptanzkriterien:** Nach einer Änderung oder Deaktivierung einer Option zeigen eine ältere Anfrage und ihr PDF weiterhin die ursprüngliche Auswahl mit den damaligen Bezeichnungen.
 
 ### F-08.2 – Preisstand zum Absendezeitpunkt speichern
 
 - **Beschreibung:** Eine gespeicherte Anfrage behält die zum Absendezeitpunkt verwendeten Preiswerte und das berechnete Ergebnis.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Nach einer Preisänderung zeigt eine ältere Anfrage weiterhin ihre ursprünglichen Preiswerte; eine neue Anfrage verwendet die aktualisierten Preise.
+- **Akzeptanzkriterien:** Nach einer Preisänderung zeigen eine ältere Anfrage und ihr PDF weiterhin den ursprünglichen Preisstand. Eine neue Anfrage verwendet die aktualisierten Preise.
 
 ## F-09 – Kundenkonto und eigene Anfragen
 
@@ -250,9 +250,9 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 ### F-10.4 – Detailfelder für Optionen festlegen
 
-- **Beschreibung:** Die genauen Detailangaben, die Admins bei einer Option pflegen können, werden festgelegt.
+- **Beschreibung:** Das Datenmodell sieht je Options-ID Kategorie, Bezeichnung, Preis, Vorschaubild und Aktivstatus vor. Nur zusätzliche Detailfelder sind noch abzustimmen.
 - **Priorität:** Soll
-- **Akzeptanzkriterien:** Nach Festlegung der Feldliste können Admins diese Angaben an einer Option pflegen und im Konfigurator anzeigen.
+- **Akzeptanzkriterien:** Admins können die vorgesehenen Optionsangaben über die Verwaltung pflegen. Die entsprechenden Werte erscheinen gemäß F-10.3 in neuen Konfigurationen. Für zusätzliche Felder gilt dies nach Freigabe der Feldliste.
 
 ### F-10.5 – Optionen deaktivieren und löschen
 
@@ -262,7 +262,7 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 ## F-11 – Anfragen administrieren und manuell an AMS-ERP übergeben
 
-**Umsetzung und Prüfung (UAT-06, UAT-11).** Verwende eine gespeicherte Anfrage aus F-06 mit PDF aus F-07 und historischem Stand aus F-08. Beschränke den Zugriff gemäß F-12.1. Liste und Detailansicht können unabhängig von den offenen Bearbeitungsrechten umgesetzt werden. F-11.3 und F-11.5 erst nach Bestätigung der jeweiligen Änderungen umsetzen.
+**Umsetzung und Prüfung (UAT-06, UAT-11).** Verwende eine gespeicherte Anfrage aus F-06 mit PDF aus F-07 und historischem Stand aus F-08. Beschränke den Zugriff gemäß F-12.1. Liste und Detailansicht können unabhängig von den offenen Bearbeitungsrechten umgesetzt werden. Für F-11.3 sind die bearbeitbaren Felder, Statuswerte und Übergänge noch festzulegen. Die manuelle Markierung nach F-11.5 ist davon unabhängig.
 
 ### F-11.1 – Anfragenübersicht anzeigen
 
@@ -292,7 +292,7 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freig
 
 - **Beschreibung:** Die Webapp kann festhalten, ob eine Anfrage manuell nach AMS-ERP übernommen wurde.
 - **Priorität:** Soll
-- **Akzeptanzkriterien:** Falls diese Funktion bestätigt wird, kann Admin/Vertrieb eine Anfrage als nach AMS-ERP übernommen kennzeichnen und den gespeicherten Stand wiedersehen.
+- **Akzeptanzkriterien:** Admin/Vertrieb markiert eine Anfrage nach manueller Übernahme in AMS-ERP. Nach erneutem Öffnen ist die gespeicherte Markierung sichtbar. Es findet kein automatischer Statusabgleich mit AMS-ERP statt.
 
 ## F-12 – Rollen und Berechtigungen durchsetzen
 
