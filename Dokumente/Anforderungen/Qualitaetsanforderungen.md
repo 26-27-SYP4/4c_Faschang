@@ -6,6 +6,21 @@ Die Merkmale stammen aus dem Product Goal. Prioritäten sind Vorschläge. Messwe
 
 Technische Festlegungen stehen im [Solution Design](../Solution-Design.md), Angaben zur Entwicklungs- und Testumgebung im [README](../../README.md). Bereits beschriebene Festlegungen werden nicht erneut als offene Fragen geführt. Q-08 bleibt ein Vorschlag, dessen Umfang und Regeln noch zu bestätigen sind.
 
+## Welche Prüfungen gehören zum Auftrag?
+
+Für jede Änderung die passenden Zeilen kombinieren. Die rechte Spalte grenzt ein, was mit einem Entwicklungsstand bereits überprüfbar ist. Für eine vollständige Abnahme gelten die unten verlinkten Tests.
+
+| Änderung | Bezug | Prüfung während der Umsetzung |
+|---|---|---|
+| Bedienoberfläche | Q-01, Q-02, Q-03 | Geänderten Ablauf mit schmaler und breiter Ansicht bedienen. Prüfen, ob Auswahl, Fehler und Korrekturmöglichkeit erkennbar bleiben. Tatsächliche Browser und Größen angeben. |
+| API, Backend oder Datenmodell | Q-04, Q-06 | Fachlogik im Backend und Datenzugriff des Frontends über die API nachweisen. Erfolgsfall und fehlerhafte Eingabe testen. Bei geschützten Funktionen auch unberechtigten Zugriff prüfen. |
+| Vorschau oder Preis | Q-05 | Zeit vom Wechsel bis zum sichtbaren Ergebnis je Funktion erfassen. Ohne bestätigten Grenzwert nur die Messung berichten. |
+| Pflege von Optionen oder Preisen | Q-06 | Geänderten Wert in einer neuen Konfiguration überprüfen. Austauschbare Testdaten allein belegen keine Admin-Pflege. |
+| Speicherung, Sicherung oder Wiederherstellung | Q-07 | Gespeicherte Testanfrage erneut laden. Backup und Wiederherstellung gesondert in einer isolierten Testumgebung nachweisen. |
+| Personenbezogene Daten | Q-08, Q-04 | Betroffene Felder, Empfänger und Zugriffe benennen. Nur künstliche Daten verwenden. Keine Löschfrist aus einem Vorschlag übernehmen. |
+
+Fehlende Voraussetzungen je Teilprüfung im [Testprotokoll](Abnahmetests.md#allgemeine-durchführung-und-protokollierung) benennen. Eine lokale Sichtprüfung ersetzt weder die Geräte- und Browserabnahme noch den Test mit repräsentativen Nutzern.
+
 ## Q-01 – Bedienbarkeit auf verschiedenen Geräten
 
 - **Beschreibung:** Die Kernabläufe funktionieren auf Desktop, Tablet und Smartphone.

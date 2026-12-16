@@ -2,9 +2,11 @@
 
 [Dokumentübersicht und Kennzeichnung der Anforderungen](../Anforderungsdokument.md#dokumente-und-kennzeichnung)
 
-Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind in der [zentralen Fragensammlung mit Antwortvorschlägen](Antwortvorschlaege.md) nach Anforderungs-ID gesammelt.
+Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind in der [zentralen Fragensammlung mit Antwortvorschlägen](Fragen.md) nach Anforderungs-ID gesammelt.
 
 ## F-01 – Auswahlmöglichkeiten konfigurieren
+
+**Umsetzung und Prüfung (UAT-01, TECH-02).** Der Katalog liefert Kategorien, aktive Optionen und Auswahlvorgaben. Das Frontend verwaltet die Auswahl anhand stabiler Options-IDs. Abhängige Ansichten lesen denselben Stand. Für [S2-01 bis S2-04](../Sprint-2.md) gelten die dortigen Testdaten. Die endgültige Pflicht- und Mehrfachauswahl je Kategorie setzt eine Freigabe voraus.
 
 ### F-01.1 – Kategorien anzeigen
 
@@ -26,6 +28,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-02 – Zulässige Kombinationen prüfen
 
+**Umsetzung und Prüfung (UAT-01).** Nutze die Options-IDs aus F-01.3. Das Backend ermittelt Konflikte, das Frontend ordnet sie der aktuellen Auswahl zu. [S2-05 bis S2-08](../Sprint-2.md) prüfen den Ablauf mit synthetischen Regeln. Bei F-06 muss das Backend vor der PDF-Erstellung die übermittelte Auswahl erneut prüfen und bei Konflikten abbrechen. Ein früheres Prüfergebnis des Browsers genügt für F-02.3 nicht.
+
 ### F-02.1 – Kombinationsregeln anwenden
 
 - **Beschreibung:** Der Konfigurator prüft die Auswahl anhand der vom Unternehmen bestätigten Kombinationsregeln.
@@ -46,6 +50,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-03 – Visuelle Vorschau anzeigen
 
+**Umsetzung und Prüfung (UAT-01, UAT-09).** Die Vorschau liest die Auswahl aus F-01.3. Ordne jeder gewählten Variante über ihre ID die zugehörige 2D-Ebene zu. Prüfe Wechsel und Abwahl mit unterscheidbaren Testbildern. Für die optische Abnahme sind freigegebene Bilder und Referenzansichten nötig.
+
 ### F-03.1 – Vorschau für die aktuelle Auswahl darstellen
 
 - **Beschreibung:** Die Vorschau zeigt die Ofenausführung entsprechend der aktuellen Auswahl.
@@ -59,6 +65,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Akzeptanzkriterien:** Nach jeder Änderung der Beispielauswahl zeigt die Vorschau den neuen Stand und keine zuvor abgewählten Komponenten.
 
 ## F-04 – Preis berechnen und anzeigen
+
+**Umsetzung und Prüfung (UAT-02, UAT-09).** Das Backend ermittelt Preise anhand der Options-IDs aus F-01 und der Preisdaten aus F-10.2. Verwende bis zur Freigabe der Berechnungsregeln isolierte Testpreise mit unabhängig berechneten Sollwerten. Leite daraus keine produktiven Steuer-, Rundungs- oder Lieferkostenregeln ab. Die Preisverwaltung gehört zu F-10.
 
 ### F-04.1 – Preise der gewählten Bestandteile verwenden
 
@@ -86,6 +94,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-05 – Konfiguration vor dem Absenden prüfen
 
+**Umsetzung und Prüfung (UAT-02).** Lies für F-05.1 die Auswahl aus F-01.3 und das dazugehörige Ergebnis aus F-04. Berechne keinen zweiten Preis in der Zusammenfassung. Prüfe bei F-05.2 zusätzlich die Vorschau aus F-03. Der Wechsel zurück zur Auswahl löst keine Anfrage aus.
+
 ### F-05.1 – Zusammenfassung anzeigen
 
 - **Beschreibung:** Vor dem Absenden zeigt die Webapp eine Zusammenfassung aller ausgewählten Komponenten und des berechneten Preises.
@@ -99,6 +109,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Akzeptanzkriterien:** Nach einer Korrektur werden Vorschau, Zusammenfassung und Preis auf denselben neuen Auswahlstand aktualisiert.
 
 ## F-06 – Anfrage erfassen und speichern
+
+**Umsetzung und Prüfung (UAT-03, für Kombinationen UAT-01).** Verwende bis zur Freigabe der Kontaktfelder ein Testformular mit einem Pflichtfeld und einem optionalen Feld. Prüfe serverseitig Anmeldung (F-09.3), Pflichtangaben, Verfügbarkeit, Kombinationen (F-02.3) und Preis (F-04). Übergib denselben geprüften Stand an F-07 und nach erfolgreicher PDF-Erstellung an F-08. Teste PDF-Fehler und erneutes Absenden gemeinsam. Die fachliche Behandlung zwischenzeitlicher Preisänderungen bleibt bis zur Klärung offen.
 
 ### F-06.1 – Kontaktdaten erfassen
 
@@ -126,6 +138,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-07 – PDF-Konfigurationsübersicht erzeugen
 
+**Umsetzung und Prüfung (UAT-03, UAT-06).** Der PDF-Generator erhält die geprüften Anfragewerte aus F-06 und liefert ein lesbares PDF oder einen Fehler an den Absendeablauf zurück. Er versendet selbst keine Anfrage. Teste den Generator unabhängig mit Beispieldaten. Die vollständige Feldabnahme setzt die abgestimmte Feldliste für F-11.4 voraus.
+
 ### F-07.1 – PDF vor der Übermittlung erzeugen
 
 - **Beschreibung:** Beim Absenden erstellt die Webapp zuerst die PDF-Konfigurationsübersicht für die geprüfte Konfiguration.
@@ -146,6 +160,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-08 – Historische Anfragewerte erhalten
 
+**Umsetzung und Prüfung (UAT-05).** Übernimm bei F-06.3 die damaligen Bezeichnungen, ausgewählten Varianten, Preiswerte und das Ergebnis aus F-04. F-09 und F-11 lesen diesen Stand unabhängig vom aktuellen Katalog. Vergleiche Altanfrage und PDF vor und nach einer Änderung aus F-10. Aufbewahrungsfristen richten sich nach Q-08.
+
 ### F-08.1 – Konfiguration zum Absendezeitpunkt speichern
 
 - **Beschreibung:** Eine gespeicherte Anfrage behält die zum Absendezeitpunkt ausgewählten Komponenten, auch wenn Optionen später geändert oder deaktiviert werden.
@@ -159,6 +175,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Akzeptanzkriterien:** Nach einer Preisänderung zeigt eine ältere Anfrage weiterhin ihre ursprünglichen Preiswerte; eine neue Anfrage verwendet die aktualisierten Preise.
 
 ## F-09 – Kundenkonto und eigene Anfragen
+
+**Umsetzung und Prüfung.** Prüfe F-09.3 mit einem Testkonto und einem Gast (UAT-03). Verwende für F-09.1 und F-09.2 zwei Konten mit je einer Anfrage aus F-06 einschließlich PDF. Prüfe die Zuordnung auch beim direkten Abruf über die API (UAT-04). Teste F-09.4 bis F-09.6 getrennt nach UAT-10. Bis zur Freigabe der Kontoabläufe und der Regeln aus Q-08 keine automatische Löschung von Anfragen oder PDFs ableiten. Für die Anmeldung gelten Q-04, TECH-01 und TECH-05.
 
 ### F-09.1 – Eigene Anfragen auflisten
 
@@ -198,6 +216,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-10 – Optionen und Preise administrieren
 
+**Umsetzung und Prüfung (UAT-05, UAT-11).** Schütze jede Verwaltungsaktion gemäß F-12.1. Prüfe das Ergebnis in einer neuen Auswahl (F-01) bzw. Berechnung (F-04) und die unveränderten historischen Werte (F-08). Bearbeite F-10.3 zusammen mit der jeweiligen Änderung. Bis zur Klärung der Löschregel für bereits verwendete Optionen nur die Deaktivierung dieser Optionen umsetzen.
+
 ### F-10.1 – Optionen anlegen und bearbeiten
 
 - **Beschreibung:** Berechtigte Admins können Optionen in der Verwaltung anlegen und deren Beschreibung und Details bearbeiten.
@@ -229,6 +249,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Akzeptanzkriterien:** Eine deaktivierte Option bleibt in der Verwaltung auffindbar und ist in neuen Konfigurationen nicht mehr auswählbar. Eine bisher ungenutzte Option lässt sich löschen. Für bereits verwendete Optionen gilt die bestätigte Löschregel. In jedem Fall behalten frühere Anfragen und ihre PDFs die ursprüngliche Auswahl und den damaligen Preisstand gemäß F-08.
 
 ## F-11 – Anfragen administrieren und manuell an AMS-ERP übergeben
+
+**Umsetzung und Prüfung (UAT-06, UAT-11).** Verwende eine gespeicherte Anfrage aus F-06 mit PDF aus F-07 und historischem Stand aus F-08. Beschränke den Zugriff gemäß F-12.1. Liste und Detailansicht können unabhängig von den offenen Bearbeitungsrechten umgesetzt werden. F-11.3 und F-11.5 erst nach Bestätigung der jeweiligen Änderungen umsetzen.
 
 ### F-11.1 – Anfragenübersicht anzeigen
 
@@ -262,6 +284,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-12 – Rollen und Berechtigungen durchsetzen
 
+**Umsetzung und Prüfung (UAT-11, TECH-05).** Prüfe die Rolle des angemeldeten Kontos im Backend bei jedem Verwaltungszugriff aus F-10 und F-11. Teste dieselbe Aktion als Gast, Kunde und Admin/Vertrieb auch direkt über die API. Vergleiche nach abgewiesenen Schreibversuchen den Datenstand. Die Prüfung eigener Kundenanfragen gehört zu F-09.
+
 ### F-12.1 – Verwaltungsfunktionen auf Admin/Vertrieb beschränken
 
 - **Beschreibung:** Nur Konten mit Admin-/Vertriebsrolle können Optionen, Preise und alle Anfragen verwalten.
@@ -270,6 +294,8 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 - **Abgrenzung:** Die technische Prüfung der Sicherheit ist in [Q-04](Qualitaetsanforderungen.md#q-04--schutz-von-anmeldung-und-rollen) festgelegt.
 
 ## F-13 – In bestehende Homepage einbinden
+
+**Umsetzung und Prüfung (UAT-13).** Prüfe den Einstieg in F-01 ohne Anmeldung. Bis zur Freigabe von Position und Zieladresse kann eine Testseite auf die Testumgebung verweisen. Die Abnahme erfolgt über die tatsächliche Firmenhomepage. Die Einbindung umfasst keinen Umbau der Homepage.
 
 ### F-13.1 – Konfigurator über die Homepage erreichbar machen
 

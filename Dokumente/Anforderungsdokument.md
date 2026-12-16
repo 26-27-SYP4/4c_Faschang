@@ -1,5 +1,11 @@
 # Anforderungsdokument
 
+## Einstieg für die Umsetzung
+
+Für einen Auftrag zuerst die [Arbeitsweise](../AGENTS.md) lesen. Für [Sprint 2](Sprint-2.md) genügen die Aufgaben-IDs S2-01 bis S2-08. Jede grenzt die Lieferung ein. Die F-IDs bleiben sprintübergreifend stabil.
+
+Die funktionalen Anforderungen bestimmen das Verhalten, die Qualitätsanforderungen die übergreifenden Kriterien und das Solution Design die technischen Schnittstellen. Tests liefern Nachweise. Eine Sprintaufgabe kann nur einen Teil davon abdecken. Bestätigte Entscheidungen aus der Fragensammlung in die zuständige Anforderung und die zugehörigen Tests übernehmen.
+
 ## Ziel und Umfang
 
 Der Online-Konfigurator ermöglicht Kunden, einen Innviertler Holzbackofen zusammenzustellen und anzufragen. Dazu gehören Vorschau, Preisberechnung, PDF-Konfigurationsübersicht sowie Kunden- und Verwaltungsfunktionen.
@@ -23,7 +29,7 @@ Der Kunde prüft seine Konfiguration und löst das Absenden aus. Die Webapp erst
 - [Funktionale Anforderungen](Anforderungen/Funktionale-Anforderungen.md): `F-xx`
 - [Qualitätsanforderungen](Anforderungen/Qualitaetsanforderungen.md): `Q-xx`
 - [Abnahmetests](Anforderungen/Abnahmetests.md): Nutzerabnahmetests `UAT-xx` und technische Abnahmenachweise `TECH-xx`
-- [Fragensammlung und Antwortvorschläge](Anforderungen/Antwortvorschlaege.md): offene Fragen nach Quelldokument und Anforderungs-/Test-ID
+- [Fragensammlung und Antwortvorschläge](Anforderungen/Fragen.md): offene Fragen nach Quelldokument und Anforderungs-/Test-ID
 
 Die **Priorität** einer Anforderung ist Muss, Soll oder Kann. Offene Festlegungen werden im Text kenntlich gemacht; die zugehörigen Fragen stehen nach Anforderungs-/Test-ID in der zentralen Fragensammlung. Separate Statusfelder werden nicht verwendet. Nutzerabnahmetests und technische Nachweise sind geplant; technische Nachweise werden von entsprechend berechtigten technischen Personen erbracht.
 

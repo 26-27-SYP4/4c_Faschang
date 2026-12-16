@@ -10,7 +10,7 @@ Alle folgenden Tests sind **geplant und noch nicht ausgeführt**. Sie beschreibe
 - [Funktionale Anforderungen](Funktionale-Anforderungen.md): zu prüfendes Verhalten und Akzeptanzkriterien nach F-ID.
 - [Qualitätsanforderungen](Qualitaetsanforderungen.md): Prüfmethoden nach Q-ID sowie noch offene Messwerte und Bedingungen.
 - [Anforderungsdokument](../Anforderungsdokument.md): Arbeitsauftrag und Dokumentstruktur.
-- [Solution Design](../Solution-Design.md): technische Grundlage. Für diesen Testplan wurden die ausgefüllten Festlegungen auf [main](https://github.com/26-27-SYP4/4c_Faschang/blob/main/Dokumente/Solution-Design.md) herangezogen; den konkret verwendeten Stand bei der Durchführung protokollieren.
+- [Solution Design](../Solution-Design.md): technische Grundlage für den geprüften Softwarestand.
 
 Die Priorität und der Bestätigungsstand einer Anforderung werden aus dem jeweiligen Anforderungsdokument übernommen. Eine geplante Prüfung macht einen Vorschlag nicht verbindlich. Kunden sind gemäß Product Goal Privatpersonen; länderspezifische Preisfälle für Deutschland, Österreich und die Schweiz werden erst nach Bestätigung der jeweiligen Regeln mit Sollwerten belegt. Herstellung, Lagerverwaltung, Lieferung, Rechnungslegung, Onlinezahlung und eine automatische ERP-Anbindung werden nicht als neue Webapp-Funktionen getestet. Falls Lieferkosten in die Preisberechnung einfließen sollen, werden ausschließlich die bestätigten Berechnungsregeln geprüft.
 
@@ -18,18 +18,22 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-05 enthalten die techn
 
 ## Allgemeine Durchführung und Protokollierung
 
-1. Tests in einer vereinbarten Testumgebung mit den unten genannten Rollen und vorbereiteten Beispieldaten durchführen.
-2. Vor jedem Test Test-ID, Datum, Testperson, Umgebung (Browser und Version, Gerät/Ansichtsgröße) und verwendete Testdaten notieren.
-3. Jeden Schritt der Reihe nach ausführen und für jeden erwarteten Punkt **Bestanden**, **Nicht bestanden** oder **Nicht prüfbar** eintragen. Bei Abweichung den tatsächlich beobachteten Zustand, die Testdaten und einen Screenshot oder eine eindeutige Anfragekennung dokumentieren.
-4. Einen Test nur dann als bestanden werten, wenn alle erwarteten Ergebnisse dieses Tests erfüllt sind. „Nicht prüfbar“ ist kein bestandenes Ergebnis; Grund und benötigte Klärung festhalten.
+1. Für den Auftrag die betroffenen F- und Q-IDs mit den passenden Testschritten abgleichen. Dieser Plan allein beauftragt keine Abnahme. Berechtigte Personen führen technische Nachweise durch. Für UAT-12 müssen repräsentative Nutzer die Aufgaben selbst bearbeiten.
+2. Vor dem Test Datum, Testperson, Commit oder Build, Stand des Solution Designs, Testumgebung, Browser mit Version, Gerät, Ansichtsgröße, Rolle und Testdaten festhalten. Sollwerte unabhängig von der geprüften Anwendung ermitteln.
+3. Schritte in der angegebenen Reihenfolge prüfen. Fehlen bestätigte Regeln oder Voraussetzungen, die betroffenen Schritte mit Grund und Verweis auf [Fragen.md](Fragen.md) als **Nicht prüfbar** kennzeichnen. Unabhängige Schritte fortsetzen.
+4. Je ausgeführtem Schritt **Bestanden** oder **Nicht bestanden** mit Nachweis festhalten. Bei Abweichungen Screenshot oder eindeutige Testkennung ergänzen. Sensible Inhalte entfernen. Geplante und nicht ausgeführte Schritte getrennt ausweisen. Der Gesamttest ist erst bestanden, wenn alle erwarteten Ergebnisse belegt sind.
 
-## Richtlinien
+| Test-ID und Schritt | Soll | Beobachtung | Bewertung | Nachweis oder fehlende Voraussetzung |
+|---|---|---|---|---|
+| | | | | |
 
-1. Im konkreten Arbeitsauftrag die betroffenen Anforderungs-/Test-IDs und die Tätigkeit angeben: Testplanung bearbeiten, Funktion implementieren oder Tests durchführen. Dieser Testplan allein beauftragt keine Testdurchführung.
-2. Die verlinkten Anforderungen und den zugehörigen Test vollständig lesen. Fehlende Geschäftsregeln, Sollwerte oder Architekturentscheidungen nicht selbst festlegen. Widersprüche und fehlende Voraussetzungen mit Anforderungs-/Test-ID melden und in der zentralen Fragensammlung als offen festhalten; unabhängig davon bearbeitbare Teile fortsetzen.
-3. Vor einer Durchführung den Softwarestand (Commit oder Build), die Testumgebung und konkrete Testdaten einschließlich der unabhängig vorberechneten Sollwerte dokumentieren. Eine Sollberechnung darf nicht lediglich das Ergebnis der zu prüfenden Anwendung übernehmen.
-4. Bei einer Durchführung je Test und Teilschritt Soll, tatsächlich beobachtetes Ergebnis, Bewertung und Nachweis protokollieren. Ohne Ausführung oder ausreichenden Nachweis kein „Bestanden“ eintragen. Im Arbeitsbericht unterscheiden, welche Teile geplant, umgesetzt, ausgeführt oder nicht prüfbar sind.
-5. Für UAT-12 die Beobachtungen repräsentativer Testpersonen verwenden. Eine KI kann Aufgaben und Protokolle vorbereiten und Ergebnisse auswerten, ersetzt aber nicht die vorgesehenen Testpersonen. Technische Nachweise müssen durch die tatsächliche Umgebung, Konfiguration oder Implementierung belegt sein.
+## Teilprüfung für Sprint 2
+
+Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwenden. Die Ergebnisse pro Teilprüfung protokollieren.
+
+- **Auswahl** umfasst die Auswahlanteile aus UAT-01, Schritte 1–4 und 6–8. Den booleschen Pflichtwert zusätzlich gemäß TECH-02, Schritt 4 im Code nachweisen.
+- **Kombinationsprüfung** umfasst aus UAT-01, Schritte 9–10 nur die Regelbewertung, Rückmeldung und Korrektur. Das Ergebnis der API und die sichtbaren Markierungen für denselben Auswahlstand vergleichen.
+- **Grenze der Teilprüfung** ist die Korrektur der Auswahl. Die Vorschau aus F-03 und die tatsächliche Ablehnung einer Anfrage nach F-02.3 im Ablauf von F-06 bleiben separat nachzuweisen. Testregeln belegen keine Freigabe durch Faschang. UAT-01 bleibt bis zum vollständigen Nachweis offen.
 
 ## Nutzerabnahmetests
 
@@ -264,7 +268,7 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-05 enthalten die techn
   1. Tatsächlich eingesetzte Backend-Technologie und Projekt-/Modulstruktur mit dem Solution Design vergleichen.
   2. Für die repräsentativen Abläufe Zuständigkeiten und Abhängigkeiten anhand des Codes verfolgen und gegen die bestätigten Regeln prüfen.
   3. Abweichungen mit konkreten Codeverweisen protokollieren; den Nachweis der Options-/Preispflege ohne Codeänderung aus UAT-05 zuordnen.
-  4. Unabhängig vom noch offenen Architekturentwurf den internen booleschen Pflichtwert für verpflichtende Auswahlen gemäß F-01.3 im Datenmodell bzw. Code nachweisen und den Codeverweis dokumentieren.
+  4. Den internen booleschen Pflichtwert für verpflichtende Auswahlen gemäß F-01.3 im Datenmodell bzw. Code nachweisen und den Codeverweis dokumentieren.
 - **Erwartetes Ergebnis:** Technologie, Zuständigkeiten und Abhängigkeiten entsprechen den technischen Festlegungen des dokumentierten Solution-Design-Stands. Erfolgreiche Admin-Pflege allein weist keine Modularität nach. Das .NET-Backend und der boolesche Pflichtwert aus F-01.3 werden ebenfalls nachgewiesen; ausdrücklich als Empfehlung oder offen gekennzeichnete Entscheidungen werden nicht als verbindliche Architekturregel behandelt.
 
 ### TECH-03 – Bestätigte Datenschutz- und Aufbewahrungsregeln prüfen
@@ -312,7 +316,7 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-05 enthalten die techn
 
 ## Offene Festlegungen
 
-Die Fragen zur Abnahme stehen nach Test-ID in der [zentralen Fragensammlung](Antwortvorschlaege.md#abnahmetestsmd--ausführlicher-testplan-aus-pr-31). Fehlende fachliche Regeln, Testdaten und Messwerte bleiben bis zur Bestätigung offen; betroffene Testteile werden als Nicht prüfbar dokumentiert.
+Die Fragen zur Abnahme stehen nach Test-ID in der [zentralen Fragensammlung](Fragen.md#abnahmetestsmd--ausführlicher-testplan-aus-pr-31). Fehlende fachliche Regeln, Testdaten und Messwerte bleiben bis zur Bestätigung offen; betroffene Testteile werden als Nicht prüfbar dokumentiert.
 
 ### Noch abzugleichende Grundlagen
 
