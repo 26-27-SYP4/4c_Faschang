@@ -2,7 +2,7 @@
 
 [Dokumentübersicht und Kennzeichnung der Anforderungen](../Anforderungsdokument.md#dokumente-und-kennzeichnung)
 
-Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind in der [zentralen Fragensammlung mit Antwortvorschlägen](Fragen.md) nach Anforderungs-ID gesammelt.
+Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung beschreibt ein einzelnes Verhalten, das später geplant und geprüft werden kann. Die Priorität ist als Muss, Soll oder Kann angegeben. Unbeantwortete Geschäftsfragen sind in der [zentralen Fragensammlung](Fragen.md) nach Team und Kunde gesammelt.
 
 ## F-01 – Auswahlmöglichkeiten konfigurieren
 
