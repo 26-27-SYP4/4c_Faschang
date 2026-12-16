@@ -29,7 +29,7 @@ Der Kunde prüft seine Konfiguration und löst das Absenden aus. Die Webapp erst
 - [Funktionale Anforderungen](Anforderungen/Funktionale-Anforderungen.md): `F-xx`
 - [Qualitätsanforderungen](Anforderungen/Qualitaetsanforderungen.md): `Q-xx`
 - [Abnahmetests](Anforderungen/Abnahmetests.md): Nutzerabnahmetests `UAT-xx` und technische Abnahmenachweise `TECH-xx`
-- [Fragensammlung und Antwortvorschläge](Anforderungen/Fragen.md): offene Fragen nach Quelldokument und Anforderungs-/Test-ID
+- [Fragensammlung](Anforderungen/Fragen.md) für Team und Kunde mit Anforderungs- und Test-IDs
 
 Die **Priorität** einer Anforderung ist Muss, Soll oder Kann. Offene Festlegungen werden im Text kenntlich gemacht; die zugehörigen Fragen stehen nach Anforderungs-/Test-ID in der zentralen Fragensammlung. Separate Statusfelder werden nicht verwendet. Nutzerabnahmetests und technische Nachweise sind geplant; technische Nachweise werden von entsprechend berechtigten technischen Personen erbracht.
 

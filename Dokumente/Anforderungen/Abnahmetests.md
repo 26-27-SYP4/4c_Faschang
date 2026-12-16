@@ -12,7 +12,7 @@ Alle folgenden Tests sind **geplant und noch nicht ausgeführt**. Sie beschreibe
 - [Anforderungsdokument](../Anforderungsdokument.md): Arbeitsauftrag und Dokumentstruktur.
 - [Solution Design](../Solution-Design.md): technische Grundlage für den geprüften Softwarestand.
 
-Die Priorität und der Bestätigungsstand einer Anforderung werden aus dem jeweiligen Anforderungsdokument übernommen. Eine geplante Prüfung macht einen Vorschlag nicht verbindlich. Kunden sind gemäß Product Goal Privatpersonen; länderspezifische Preisfälle für Deutschland, Österreich und die Schweiz werden erst nach Bestätigung der jeweiligen Regeln mit Sollwerten belegt. Herstellung, Lagerverwaltung, Lieferung, Rechnungslegung, Onlinezahlung und eine automatische ERP-Anbindung werden nicht als neue Webapp-Funktionen getestet. Falls Lieferkosten in die Preisberechnung einfließen sollen, werden ausschließlich die bestätigten Berechnungsregeln geprüft.
+Das Product Goal legt die Qualitätsmerkmale Q-01 bis Q-07 fest. Die vorgeschlagenen Prioritäten und ausstehenden Messwerte betreffen nur die Gewichtung und die jeweils genannten Prüfkriterien. Eine geplante Prüfung macht einen Vorschlag nicht verbindlich. Kunden sind gemäß Product Goal Privatpersonen; länderspezifische Preisfälle für Deutschland, Österreich und die Schweiz werden erst nach Bestätigung der jeweiligen Regeln mit Sollwerten belegt. Herstellung, Lagerverwaltung, Lieferung, Rechnungslegung, Onlinezahlung und eine automatische ERP-Anbindung werden nicht als neue Webapp-Funktionen getestet. Falls Lieferkosten in die Preisberechnung einfließen sollen, werden ausschließlich die bestätigten Berechnungsregeln geprüft.
 
 UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-05 enthalten die technischen Abnahmenachweise und werden von entsprechend berechtigten technischen Personen durchgeführt. Backup und Wiederherstellung werden unter TECH-04 geführt (früher UAT-08). Am Dokumentende ist die zentrale Fragensammlung verlinkt.
 
@@ -29,7 +29,7 @@ UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-05 enthalten die techn
 
 ## Teilprüfung für Sprint 2
 
-Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwenden. Die Ergebnisse pro Teilprüfung protokollieren.
+Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwenden. Den Demokatalog gemäß [Sprint-2-API](../Solution-Design.md#sprint-2-api) explizit aktivieren. Vor der Aktivierung prüfen, dass keine Demodaten ausgeliefert werden. Die Ergebnisse pro Teilprüfung protokollieren.
 
 - **Auswahl** umfasst die Auswahlanteile aus UAT-01, Schritte 1–4 und 6–8. Den booleschen Pflichtwert zusätzlich gemäß TECH-02, Schritt 4 im Code nachweisen.
 - **Kombinationsprüfung** umfasst aus UAT-01, Schritte 9–10 nur die Regelbewertung, Rückmeldung und Korrektur. Das Ergebnis der API und die sichtbaren Markierungen für denselben Auswahlstand vergleichen.
@@ -52,7 +52,7 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
   6. Eine ausgewählte Option durch die angegebene Alternative ersetzen und erneut Vorschau sowie Auswahlmarkierung prüfen.
   7. Eine abwählbare Option entfernen und prüfen, dass Auswahlmarkierung und Vorschau den neuen Stand zeigen. Dies für jede zulässige Art der Abwahl wiederholen.
   8. Eine Testkategorie ohne aktive Optionen vorbereiten und prüfen, dass sie erkennbar, aber nicht auswählbar ist. Aktive Optionen anhand des Katalogs auf Vollständigkeit und richtige Kategorie prüfen; deaktivierte bzw. archivierte Optionen dürfen nicht neu auswählbar sein.
-  9. Für F-02.1 bis F-02.4 auch zwei gleichzeitige Konflikte, eine verspätete Antwort nach schnellem Wechsel und einen Verbindungsfehler mit erneutem Prüfversuch testen. Nur aktuelle Ergebnisse dürfen angezeigt werden. Für jede bestätigte Kombinationsregel ein erlaubtes und, soweit vorhanden, ein verbotenes Beispiel prüfen. Beim verbotenen Beispiel die Meldung und die markierten Komponenten mit der verletzten Regel vergleichen. Für F-02.5 mit F-06 als angemeldeter Testkunde die Ablehnung beim Absenden vor PDF-Erstellung, Speicherung und Übermittlung prüfen. Ist die ungültige Auswahl bereits gesperrt, die Ablehnung zusätzlich über die Test-API prüfen und als technischen Nachweis beilegen.
+  9. Für F-02.1 bis F-02.4 zwei gleichzeitige Konflikte mit den Testregeln aus Sprint 2 separat nachweisen. Eine verspätete Antwort nach schnellem Wechsel und einen Verbindungsfehler mit erneutem Prüfversuch testen. Nur aktuelle Ergebnisse dürfen angezeigt werden. Für jede bestätigte Kombinationsregel ein erlaubtes und, soweit vorhanden, ein verbotenes Beispiel prüfen. Beim verbotenen Beispiel die Meldung und die markierten Komponenten mit der verletzten Regel vergleichen. Für F-02.5 mit F-06 als angemeldeter Testkunde die Ablehnung beim Absenden vor PDF-Erstellung, Speicherung und Übermittlung prüfen. Die Ablehnung jeder verbotenen Kombination zusätzlich durch direkten Aufruf der Test-API prüfen und als technischen Nachweis beilegen.
   10. Die Auswahl korrigieren. Bei einer gültigen Kombination prüfen, dass die Meldung und alle Konfliktmarkierungen verschwinden.
 - **Erwartetes Ergebnis:** Alle vorgesehenen Kategorien und aktiven Optionen werden in der richtigen Kategorie angezeigt. Eine Kategorie ohne aktive Optionen ist erkennbar, aber nicht auswählbar; archivierte oder deaktivierte Optionen können nicht neu gewählt werden. Die Auswahl ist eindeutig erkennbar. Die Vorschau zeigt nach Auswahl, Wechsel und zulässiger Abwahl den neuen Stand und keine abgewählte Komponente. Bei einer verbotenen Kombination erscheint „Komponente inkompatibel“. Genau die am Konflikt beteiligten Komponenten sind in der Auswahl markiert. Die ungültige Anfrage kann nicht abgesendet werden. Nach der Korrektur entsprechen Meldung und Markierungen dem neuen Auswahlstand.
 
@@ -78,7 +78,7 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
 
 - **Anforderungen:** F-06, F-07, F-09.3
 - **Ziel:** Prüfen, ob nur vollständige Anfragen gespeichert werden und Anfrage sowie PDF dieselben Kundeneingaben und Konfigurationswerte enthalten.
-- **Voraussetzungen:** Testkundenkonto; festgelegte Pflichtfelder; gültige Testkonfiguration mit Sollpreis; vereinbarter PDF-Feldumfang; Zugriff auf die gespeicherte Anfrage und ihr PDF; abgestimmtes Fehlerverfahren ausschließlich in der Testumgebung, etwa gezieltes Ablehnen des Speichervorgangs vor dem Datenbank-Commit. Der Fehler darf nicht nur durch ein fehlendes Pflichtfeld entstehen.
+- **Voraussetzungen:** Testkundenkonto; festgelegte Pflichtfelder; gültige Testkonfiguration mit Sollpreis; vereinbarte zusätzliche PDF-Felder für die vollständige Feldprüfung; Zugriff auf die gespeicherte Anfrage und ihr PDF; abgestimmtes Fehlerverfahren ausschließlich in der Testumgebung, etwa gezieltes Ablehnen des Speichervorgangs vor dem Datenbank-Commit. Der Fehler darf nicht nur durch ein fehlendes Pflichtfeld entstehen.
 - **Testdaten:** Künstliche Kontaktdaten; gültige Konfiguration; je Pflichtfeld ein Formularsatz mit genau dieser fehlenden Angabe; erwartete Werte für Anfrage und PDF; getrennte vollständige Datensätze für Doppelabsenden und Fehlerfall.
 - **Schritte:**
   1. Als nicht angemeldeter Besucher die gültige Konfiguration herstellen, das Anfrageformular öffnen und einen Absendeversuch starten.
@@ -89,14 +89,15 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
   6. Das fehlende Pflichtfeld ergänzen und erneut absenden.
   7. Erfolgsbestätigung und Anfragekennung notieren. Die Anfrage in der vorgesehenen Ansicht öffnen.
   8. Gespeicherte Kontaktdaten, gewählte Komponenten und Preisstand mit den eingegebenen Sollwerten vergleichen.
-  9. Das zugehörige PDF öffnen und alle festgelegten Pflichtangaben einzeln mit der Anfrage vergleichen.
+  9. Das zugehörige PDF öffnen. Alle gewählten Komponenten und den Preisstand zum Anfragezeitpunkt mit der gespeicherten Anfrage vergleichen. Die zusätzlich vereinbarten Pflichtfelder einzeln abgleichen. Nur den Zusatzabgleich zurückstellen, wenn die Feldliste fehlt.
   10. Prüfen, dass das PDF für den Kunden deutlich als unverbindliche Konfigurationsübersicht erkennbar ist.
   11. Die Pflichtfeldprüfung für jedes weitere Pflichtfeld mit ansonsten vollständigen Angaben wiederholen; jeweils sicherstellen, dass keine Anfrage gespeichert wurde.
   12. Mit einem separaten vollständigen Formularsatz das Absenden rasch zweimal auslösen. Nach Abschluss die gespeicherten Anfragen prüfen; für diesen Absendevorgang darf nur eine Anfrage mit einer Kennung vorhanden sein.
   13. Für einen weiteren Testfall einen Speicher-/Übermittlungsfehler vor erfolgreicher Speicherung gemäß vorbereitetem Fehlerverfahren auslösen. Fehlermeldung, angebotene nächste Schritte und Speicherbestand protokollieren. Nach Behebung den vorgesehenen Wiederholungsweg nutzen und Anfrage sowie PDF prüfen.
   14. Mit einer neuen gültigen Testkonfiguration die Auswahl und Formulareingaben festhalten. In der Testumgebung beim Absenden gezielt einen reproduzierbaren PDF-Erstellungsfehler mit bekannter Ursache auslösen. Prüfen, dass die Website die fehlgeschlagene Übermittlung und den vorbereiteten PDF-Fehlergrund verständlich meldet. Auswahl und Eingaben mit dem Ausgangsstand vergleichen. Im Speicherbestand, im Kundenkonto und in der Vertriebsansicht darf für diesen Versuch keine Anfrage vorhanden sein.
   15. Die Fehlerursache beheben und im selben Formular erneut absenden. Ohne erneute Eingabe muss genau eine Anfrage mit derselben Auswahl und einem abrufbaren PDF entstehen. Erst jetzt erscheint die Erfolgsbestätigung.
-- **Erwartetes Ergebnis:** Ein nicht angemeldeter Besucher kann keine Anfrage absenden; es wird keine Anfrage für diesen Absendeversuch gespeichert. Jedes fehlende Pflichtfeld verhindert ebenfalls die Speicherung und wird verständlich benannt. Nach erfolgreicher PDF-Erstellung und Speicherung wird genau eine Anfrage mit eindeutiger Kennung bestätigt, auch bei Doppelabsenden. In beiden vorbereiteten Fehlerfällen bleibt der Speicherbestand unverändert. Beim PDF-Fehler bleiben Auswahl und Eingaben sichtbar, und die Meldung erklärt, warum das PDF nicht erstellt werden konnte. Nach erfolgreicher Wiederholung existiert genau eine gespeicherte Anfrage dieses Vorgangs mit zugehörigem PDF. Anfrage und PDF enthalten die vereinbarten Werte ohne Abweichung. Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar und behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des internen Systems AMS-ERP im PDF wird nicht vorausgesetzt. F-06.2 verlangt keine zusätzlichen projektspezifischen Formatregeln; solche Regeln werden durch diesen Test nicht eingeführt. Eine zusätzliche Bestätigungs-E-Mail ist bis zur Entscheidung zu F-06.4 kein Bestehenskriterium.
+  16. In einem separaten Durchlauf nach Anzeige der Zusammenfassung den Preis einer ausgewählten Option über die Verwaltung ändern. Das Absenden mit dem alten Preisstand auslösen. Vor der endgültigen Bestätigung muss der serverseitig neu ermittelte Preis sichtbar sein. Nach Bestätigung die gespeicherte Anfrage und das PDF mit diesem Preis abgleichen.
+- **Erwartetes Ergebnis:** Ein nicht angemeldeter Besucher kann keine Anfrage absenden; es wird keine Anfrage für diesen Absendeversuch gespeichert. Jedes fehlende Pflichtfeld verhindert ebenfalls die Speicherung und wird verständlich benannt. Nach erfolgreicher PDF-Erstellung und Speicherung wird genau eine Anfrage mit eindeutiger Kennung bestätigt, auch bei Doppelabsenden. In beiden vorbereiteten Fehlerfällen bleibt der Speicherbestand unverändert. Beim PDF-Fehler bleiben Auswahl und Eingaben sichtbar, und die Meldung erklärt, warum das PDF nicht erstellt werden konnte. Nach erfolgreicher Wiederholung existiert genau eine gespeicherte Anfrage dieses Vorgangs mit zugehörigem PDF. Anfrage und PDF zeigen dieselbe vollständige Auswahl und denselben historischen Preisstand. Zusätzliche bestätigte Angaben stimmen überein. Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar und behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des internen Systems AMS-ERP im PDF wird nicht vorausgesetzt. F-06.2 verlangt keine zusätzlichen projektspezifischen Formatregeln; solche Regeln werden durch diesen Test nicht eingeführt. Eine zusätzliche Bestätigungs-E-Mail ist bis zur Entscheidung zu F-06.4 kein Bestehenskriterium.
 
 ### UAT-04 – Zugriff auf eigene und fremde Anfragen prüfen
 
@@ -147,8 +148,9 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
   4. Das zugehörige PDF öffnen und die für die Übergabe festgelegten Angaben einzeln abhaken.
   5. Die Anfrage nur in dem zuvor vereinbarten Umfang bearbeiten und speichern; anschließend den gespeicherten Stand erneut öffnen.
   6. Die vereinbarten Angaben manuell in der AMS-ERP-Testumgebung erfassen oder die Übertragbarkeit anhand des abgestimmten Prüfverfahrens nachweisen.
-  7. Prüfen, dass die Webapp selbst kein offizielles Angebot erstellt und keine automatische ERP-Übertragung behauptet.
-- **Erwartetes Ergebnis:** Die Anfrage ist für Admin/Vertrieb auffindbar und enthält die gespeicherten Angaben. PDF und Detailansicht stellen die vereinbarten Übergabedaten vollständig und gleich dar. Vereinbarte Änderungen bleiben nach dem Speichern sichtbar. Die manuelle Übernahme ist möglich; das offizielle Angebot wird in AMS-ERP erstellt.
+  7. Die erfolgte Übernahme als Admin/Vertrieb in der Webapp manuell markieren. Die Anfrage erneut öffnen und die gespeicherte Markierung prüfen (F-11.5).
+  8. Prüfen, dass die Webapp kein offizielles Angebot erstellt und keine automatische ERP-Übertragung oder Statussynchronisation ausführt.
+- **Erwartetes Ergebnis:** Die Anfrage ist für Admin/Vertrieb auffindbar und enthält die gespeicherten Angaben. PDF und Detailansicht stellen die vereinbarten Übergabedaten vollständig und gleich dar. Vereinbarte Änderungen bleiben nach dem Speichern sichtbar. Die manuelle Übernahme ist möglich und ihr Vermerk bleibt nach erneutem Öffnen sichtbar; das offizielle Angebot wird in AMS-ERP erstellt.
 
 ### UAT-07 – Kernabläufe auf Geräten und Browsern prüfen
 
@@ -273,7 +275,7 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
 
 ### TECH-03 – Bestätigte Datenschutz- und Aufbewahrungsregeln prüfen
 
-- **Anforderungen:** Q-08 (vorgeschlagen; Prüfung nach Bestätigung der Regeln)
+- **Anforderungen:** Q-08 (ergänzende Regeln nach Bestätigung prüfen). Die bereits festgelegten Schutzmaßnahmen aus Q-04 werden unabhängig davon gemäß TECH-05, UAT-04 und UAT-11 geprüft.
 - **Ziel:** Die Umsetzung der fachlich freigegebenen Daten-, Aufbewahrungs- und Löschregeln nachweisen.
 - **Voraussetzungen:** Bestätigter Umfang von Q-08, Datenfeldliste, Rollen-/Zugriffsmatrix, Aufbewahrungsfristen, Löschabläufe und Nutzerhinweise. Keine Fristen oder rechtlichen Vorgaben aus diesem Test ableiten.
 - **Testdaten:** Künstliche Konto- und Anfragedaten; Datensätze innerhalb und außerhalb der festgelegten Aufbewahrungsfrist; erwartete Behandlung einschließlich etwaiger Backup-Regeln.
@@ -316,9 +318,9 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
 
 ## Offene Festlegungen
 
-Die Fragen zur Abnahme stehen nach Test-ID in der [zentralen Fragensammlung](Fragen.md#abnahmetestsmd--ausführlicher-testplan-aus-pr-31). Fehlende fachliche Regeln, Testdaten und Messwerte bleiben bis zur Bestätigung offen; betroffene Testteile werden als Nicht prüfbar dokumentiert.
+Die Fragen zur Abnahme stehen nach Test-ID in der [zentralen Fragensammlung](Fragen.md). Fehlende fachliche Regeln, Testdaten und Messwerte bleiben bis zur Bestätigung offen; betroffene Testteile werden als Nicht prüfbar dokumentiert.
 
 ### Noch abzugleichende Grundlagen
 
-- **ERP-Umfang:** UAT-06 bleibt inhaltlich unverändert. Erlaubte Anfrageänderungen nach F-11.3 und die mögliche ERP-Markierung nach F-11.5 sind weiterhin offen. Die Markierung ist in diesem Testplan nicht als bereits bestätigtes Bestehenskriterium enthalten.
+- **ERP-Umfang:** Die manuelle Markierung in UAT-06 folgt Abschnitt 4.3 des Solution Designs. Offen sind die erlaubten Änderungen nach F-11.3 sowie Statuswerte und Übergänge. Diese Punkte blockieren die Prüfung der Markierung nicht.
 - **Technische Grundlage:** Maßgeblich sind die ausgefüllten Architektur- und Infrastrukturfestlegungen des bei der Prüfung dokumentierten Solution-Design-Stands. Die eingebetteten Diagramme und der visuelle Entwurf sind keine eigenständige Bestätigung zusätzlicher Funktionen; maßgeblich bleiben die schriftlichen Anforderungen. Ein visueller Abgleich der eingebetteten Bilder ist durch diese Textprüfung nicht nachgewiesen.
