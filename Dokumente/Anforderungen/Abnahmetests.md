@@ -14,7 +14,7 @@ Alle folgenden Tests sind **geplant und noch nicht ausgeführt**. Sie beschreibe
 
 Das Product Goal legt die Qualitätsmerkmale Q-01 bis Q-07 fest. Die vorgeschlagenen Prioritäten und ausstehenden Messwerte betreffen nur die Gewichtung und die jeweils genannten Prüfkriterien. Eine geplante Prüfung macht einen Vorschlag nicht verbindlich. Kunden sind gemäß Product Goal Privatpersonen; länderspezifische Preisfälle für Deutschland, Österreich und die Schweiz werden erst nach Bestätigung der jeweiligen Regeln mit Sollwerten belegt. Herstellung, Lagerverwaltung, Lieferung, Rechnungslegung, Onlinezahlung und eine automatische ERP-Anbindung werden nicht als neue Webapp-Funktionen getestet. Falls Lieferkosten in die Preisberechnung einfließen sollen, werden ausschließlich die bestätigten Berechnungsregeln geprüft.
 
-UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-05 enthalten die technischen Abnahmenachweise und werden von entsprechend berechtigten technischen Personen durchgeführt. Backup und Wiederherstellung werden unter TECH-04 geführt (früher UAT-08). Am Dokumentende ist die zentrale Fragensammlung verlinkt.
+UAT-Tests beschreiben die Nutzerabnahme. TECH-01 bis TECH-06 enthalten die technischen Abnahmenachweise und werden von entsprechend berechtigten technischen Personen durchgeführt. Backup und Wiederherstellung werden unter TECH-04 geführt (früher UAT-08). Am Dokumentende ist die zentrale Fragensammlung verlinkt.
 
 ## Allgemeine Durchführung und Protokollierung
 
@@ -97,7 +97,7 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
   14. Mit einer neuen gültigen Testkonfiguration die Auswahl und Formulareingaben festhalten. In der Testumgebung beim Absenden gezielt einen reproduzierbaren PDF-Erstellungsfehler mit bekannter Ursache auslösen. Prüfen, dass die Website die fehlgeschlagene Übermittlung und den vorbereiteten PDF-Fehlergrund verständlich meldet. Auswahl und Eingaben mit dem Ausgangsstand vergleichen. Im Speicherbestand, im Kundenkonto und in der Vertriebsansicht darf für diesen Versuch keine Anfrage vorhanden sein.
   15. Die Fehlerursache beheben und im selben Formular erneut absenden. Ohne erneute Eingabe muss genau eine Anfrage mit derselben Auswahl und einem abrufbaren PDF entstehen. Erst jetzt erscheint die Erfolgsbestätigung.
   16. In einem separaten Durchlauf nach Anzeige der Zusammenfassung den Preis einer ausgewählten Option über die Verwaltung ändern. Das Absenden mit dem alten Preisstand auslösen. Vor der endgültigen Bestätigung muss der serverseitig neu ermittelte Preis sichtbar sein. Nach Bestätigung die gespeicherte Anfrage und das PDF mit diesem Preis abgleichen.
-- **Erwartetes Ergebnis:** Ein nicht angemeldeter Besucher kann keine Anfrage absenden; es wird keine Anfrage für diesen Absendeversuch gespeichert. Jedes fehlende Pflichtfeld verhindert ebenfalls die Speicherung und wird verständlich benannt. Nach erfolgreicher PDF-Erstellung und Speicherung wird genau eine Anfrage mit eindeutiger Kennung bestätigt, auch bei Doppelabsenden. In beiden vorbereiteten Fehlerfällen bleibt der Speicherbestand unverändert. Beim PDF-Fehler bleiben Auswahl und Eingaben sichtbar, und die Meldung erklärt, warum das PDF nicht erstellt werden konnte. Nach erfolgreicher Wiederholung existiert genau eine gespeicherte Anfrage dieses Vorgangs mit zugehörigem PDF. Anfrage und PDF zeigen dieselbe vollständige Auswahl und denselben historischen Preisstand. Zusätzliche bestätigte Angaben stimmen überein. Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar und behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des internen Systems AMS-ERP im PDF wird nicht vorausgesetzt. F-06.2 verlangt keine zusätzlichen projektspezifischen Formatregeln; solche Regeln werden durch diesen Test nicht eingeführt. Eine zusätzliche Bestätigungs-E-Mail ist bis zur Entscheidung zu F-06.4 kein Bestehenskriterium.
+- **Erwartetes Ergebnis:** Ein nicht angemeldeter Besucher kann keine Anfrage absenden; es wird keine Anfrage für diesen Absendeversuch gespeichert. Jedes fehlende Pflichtfeld verhindert ebenfalls die Speicherung und wird verständlich benannt. Nach erfolgreicher PDF-Erstellung und Speicherung wird genau eine Anfrage mit eindeutiger Kennung bestätigt, auch bei Doppelabsenden. In beiden vorbereiteten Fehlerfällen bleibt der Speicherbestand unverändert. Beim PDF-Fehler bleiben Auswahl und Eingaben sichtbar, und die Meldung erklärt, warum das PDF nicht erstellt werden konnte. Nach erfolgreicher Wiederholung existiert genau eine gespeicherte Anfrage dieses Vorgangs mit zugehörigem PDF. Anfrage und PDF zeigen dieselbe vollständige Auswahl und denselben historischen Preisstand. Zusätzliche bestätigte Angaben stimmen überein. Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar und behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des internen Systems AMS-ERP im PDF wird nicht vorausgesetzt. F-06.2 verlangt keine zusätzlichen projektspezifischen Formatregeln; solche Regeln werden durch diesen Test nicht eingeführt. Den verbindlichen Bestätigungsversand nach F-06.5 separat gemäß UAT-15 prüfen.
 
 ### UAT-04 – Zugriff auf eigene und fremde Anfragen prüfen
 
@@ -145,7 +145,7 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
   1. Als Admin/Vertrieb anmelden und die Anfrageübersicht öffnen.
   2. Die Testanfrage anhand ihrer Kennung finden und öffnen.
   3. Kontaktdaten, Konfiguration und Preisstand mit den Sollwerten vergleichen.
-  4. Das zugehörige PDF öffnen und die für die Übergabe festgelegten Angaben einzeln abhaken.
+  4. Das zugehörige dauerhaft gespeicherte PDF anhand seiner Dokument-ID in der Adminansicht öffnen und die für die Übergabe festgelegten Angaben einzeln abhaken. Nach Neustart oder erneutem Deployment dieselbe Dokument-ID öffnen und den unveränderten PDF-Inhalt nachweisen (F-07.4).
   5. Die Anfrage nur in dem zuvor vereinbarten Umfang bearbeiten und speichern; anschließend den gespeicherten Stand erneut öffnen.
   6. Die vereinbarten Angaben manuell in der AMS-ERP-Testumgebung erfassen oder die Übertragbarkeit anhand des abgestimmten Prüfverfahrens nachweisen.
   7. Die erfolgte Übernahme als Admin/Vertrieb in der Webapp manuell markieren. Die Anfrage erneut öffnen und die gespeicherte Markierung prüfen (F-11.5).
@@ -156,7 +156,7 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
 
 - **Anforderungen:** Q-01, Q-03; Verständlichkeit wird separat in UAT-12 geprüft.
 - **Ziel:** Prüfen, ob Konfiguration, Vorschau, Zusammenfassung und Anfrageformular in der vereinbarten Geräte- und Browsermatrix nutzbar sind.
-- **Voraussetzungen:** Vereinbarte Desktop-, Tablet- und Smartphone-Ansichtsgrößen und Testgeräte; zum Testzeitpunkt aktuelle Versionen von Chrome, Safari, Firefox und Edge; gültiges Testkonto und vorbereitete Beispielkonfiguration. Die konkrete Zuordnung zu Geräten und Betriebssystemen bleibt bis zur Vereinbarung offen.
+- **Voraussetzungen:** Verfügbare Geräte oder Browseransichten für Desktop, Tablet und Smartphone; zum Testzeitpunkt aktuelle Versionen von Chrome, Safari, Firefox und Edge; gültiges Testkonto und vorbereitete Beispielkonfiguration. Gerätemodelle, Mindestbreiten und eine feste Betriebssystemmatrix sind nicht vorgegeben. Die tatsächlich verwendeten Umgebungen protokollieren.
 - **Testdaten:** Dieselbe gültige Beispielkonfiguration und derselbe Formularsatz für jede Umgebung; dokumentierte Browser-Versionen und Ansichtsgrößen.
 - **Schritte:**
   1. Für jede vereinbarte Kombination aus Gerät/Ansichtsgröße und Browser eine neue Sitzung öffnen.
@@ -171,15 +171,15 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
 
 - **Anforderungen:** Q-05
 - **Ziel:** Die Zeit zwischen einer Auswahländerung und der dazugehörigen Aktualisierung von Vorschau und Preis unter vereinbarten Bedingungen erfassen.
-- **Voraussetzungen:** Vereinbarter Zielwert; festgelegtes Gerät, Browser, Ansichtsgröße und Netzwerk; repräsentative Testkonfiguration; messbare Anzeige oder vereinbartes Messverfahren.
+- **Voraussetzungen:** Festgelegte Grenze von jeweils maximal 3 Sekunden für Preis und Vorschau; dokumentiertes Gerät, Browser, Ansichtsgröße und Netzwerk; repräsentative Testkonfiguration; messbare Anzeige oder vereinbartes Messverfahren.
 - **Testdaten:** Dieselbe Ausgangskonfiguration und dieselbe Folge von preis- und vorschauwirksamen Änderungen für jeden Messlauf.
 - **Schritte:**
   1. Gerät, Browser-Version, Ansichtsgröße, Netzwerkbedingung, Testkonfiguration und Messverfahren protokollieren.
   2. Ausgangskonfiguration laden und sicherstellen, dass Vorschau und Preis stabil angezeigt werden.
-  3. Eine festgelegte Option ändern und die Zeit vom Auslösen der Änderung bis zur sichtbaren Aktualisierung von Vorschau und Preis messen.
+  3. Eine festgelegte Option ändern und die Zeit vom Auslösen der Änderung bis zur sichtbaren Aktualisierung des Preises und separat bis zur sichtbaren Aktualisierung der Vorschau messen. Beide müssen den neuen Auswahlstand zeigen. Eine Ladeanzeige zählt nicht als Aktualisierung.
   4. Für jede weitere festgelegte Änderung wiederholen; Anzahl der Messläufe und Pausen gemäß vereinbartem Messplan einhalten.
-  5. Einzelmesswerte und zusammengefasste Kennzahl nach vereinbarter Methode dokumentieren und mit dem Zielwert vergleichen.
-- **Erwartetes Ergebnis:** Die dokumentierten Messwerte erfüllen den vereinbarten Zielwert. Testbedingungen und Messmethode erlauben eine Wiederholung; Abweichungen sind einer konkreten Auswahländerung zuordenbar.
+  5. Einzelmesswerte für Preis und Vorschau dokumentieren und jeweils mit der Grenze von 3 Sekunden vergleichen. Durchschnittswerte ersetzen die Prüfung der Einzelwerte nicht.
+- **Erwartetes Ergebnis:** Jeder dokumentierte Einzelmesswert für Preis und Vorschau beträgt höchstens 3 Sekunden. Testbedingungen und Messmethode erlauben eine Wiederholung; Abweichungen sind einer konkreten Auswahländerung zuordenbar.
 
 ### UAT-10 – Kontoabläufe nach bestätigter Festlegung prüfen
 
@@ -198,26 +198,27 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
 - **Anforderungen:** F-12.1, Q-04
 - **Ziel:** Prüfen, dass nur Admin/Vertrieb die vorgesehenen Verwaltungsfunktionen ausführen kann.
 - **Voraussetzungen:** Admin-/Vertriebskonto, Kundenkonto und Sitzung ohne Anmeldung; bekannte Verwaltungsseiten und zugehörige API-Endpunkte; rücksetzbare Testdaten in der Testumgebung.
-- **Testdaten:** Testoption, Testpreis und Testanfrage; Liste der Funktionen zum Anlegen, Bearbeiten, Deaktivieren und Löschen von Optionen, Ändern von Preisen sowie Lesen und Bearbeiten von Anfragen.
+- **Testdaten:** Testoption, Testpreis und Testanfrage; Liste der Funktionen zum Anlegen, Bearbeiten, Deaktivieren und Löschen von Optionen, Ändern von Preisen sowie Lesen und Bearbeiten von Anfragen; Dokument-ID und Adminlink aus einer Benachrichtigung gemäß F-06.7.
 - **Schritte:**
   1. Als Admin/Vertrieb die vorgesehenen Funktionen ausführen und ihre Wirksamkeit anhand der Testdaten prüfen. Für Anfrageänderungen ausschließlich den bereits vereinbarten Umfang aus UAT-06 verwenden.
   2. Mit dem Kundenkonto jede Verwaltungsseite direkt aufrufen und die zugehörigen lesenden sowie schreibenden API-Aufrufe mit den vorbereiteten Testdaten versuchen.
   3. Dieselben direkten Seiten- und API-Aufrufe ohne Anmeldung wiederholen.
   4. Nach jedem abgelehnten Schreibversuch den tatsächlichen Datenstand mit dem Ausgangszustand vergleichen.
+  5. Den Adminlink aus einer PDF-Benachrichtigung als Admin, Kunde und Gast sowie den zugehörigen direkten PDF-API-Aufruf prüfen. Nur die Adminrolle darf die Adminansicht öffnen. Fremde Kunden-PDFs und öffentliche Abrufe ohne Anmeldung bleiben gesperrt. Die zulässige eigene Kundenansicht wird getrennt nach UAT-04 geprüft.
 - **Erwartetes Ergebnis:** Admin/Vertrieb kann die vorgesehenen Funktionen ausführen. Kunden und Gäste erhalten über Verwaltungsseiten und API weder fremde Anfragedaten noch Verwaltungszugriff; ihre Änderungsversuche verändern keine Daten. Das bloße Ausblenden von Schaltflächen gilt nicht als ausreichender Nachweis.
 
 ### UAT-12 – Verständlichkeit ohne Anleitung prüfen
 
 - **Anforderungen:** Q-02
 - **Ziel:** Prüfen, ob repräsentative Kunden die Kernabläufe ohne technische Anleitung verstehen und bewältigen.
-- **Voraussetzungen:** Vereinbarte Anzahl repräsentativer Testpersonen; bestätigtes Erfolgskriterium und Beobachtungsbogen; keine vorherige Schulung an den zu prüfenden Abläufen.
+- **Voraussetzungen:** Verfügbare Testpersonen ohne technische Vorkenntnisse; Beobachtungsprotokoll; keine vorherige Schulung an den zu prüfenden Abläufen.
 - **Testdaten:** Neutrale Aufgabenbeschreibung mit gewünschter Ofenausführung und künstlichen Kontaktdaten; freigegebene Sollkonfiguration; gültige Testkonten.
 - **Schritte:**
   1. Jeder Testperson dieselbe Aufgabe geben: Ofen zusammenstellen, Vorschau und Preis prüfen, eine Auswahl aus der Zusammenfassung korrigieren und eine Anfrage absenden.
   2. Die Testperson ohne Bedienanleitung arbeiten lassen. Rückfragen, Missverständnisse, Abbrüche und benötigte Hilfe protokollieren; eingegriffene Abläufe nicht als selbstständig abgeschlossen zählen.
   3. Eine vorbereitete fehlende Pflichtangabe und, sofern bestätigt, eine inkompatible Auswahl prüfen lassen. Festhalten, ob die Person die Rückmeldung versteht und die Ursache beheben kann.
-  4. Aufgabenerfolg und Hilfebedarf je Person dokumentieren und gemeinsam mit den beobachteten Verständlichkeitsproblemen gegen das vereinbarte Erfolgskriterium auswerten.
-- **Erwartetes Ergebnis:** Das bestätigte Erfolgskriterium wird erreicht. Ergebnisse belegen die Verständlichkeit durch Nutzerbeobachtung; fehlende Personenanzahl oder Kriterien machen die Bewertung nicht prüfbar. UAT-07 liefert zusätzlich den getrennten Geräte- und Browsernachweis.
+  4. Aufgabenerfolg und Hilfebedarf je Person dokumentieren und gemeinsam mit den beobachteten Verständlichkeitsproblemen anhand der Kernabläufe auswerten. Es gibt keine vorgegebene Personenzahl oder quantitative Erfolgsquote.
+- **Erwartetes Ergebnis:** Die Beobachtungen zeigen, ob die Kernabläufe ohne technische Anleitung verstanden werden. Hilfebedarf und Verständlichkeitsprobleme werden dokumentiert. Eine feste Personenzahl oder quantitative Erfolgsquote ist keine Voraussetzung für diese Bewertung. UAT-07 liefert zusätzlich den getrennten Geräte- und Browsernachweis.
 
 ### UAT-13 – Einstieg über die Firmenhomepage prüfen
 
@@ -244,6 +245,36 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
   3. Gleichwertige Fälle mit Konfigurator und PDF-Konfigurationsübersicht bearbeiten; dieselben Tätigkeitsgrenzen und Messbedingungen verwenden.
   4. Einzelwerte und vereinbarte zusammengefasste Kennzahl gegenüberstellen und mit der angestrebten Verbesserung vergleichen. Unterschiede der Bedingungen und mögliche Übungseffekte dokumentieren.
 - **Erwartetes Ergebnis:** Der Aufwand beider Abläufe ist nachvollziehbar verglichen und erfüllt das bestätigte Verbesserungsziel. Ohne vereinbarten Ausgangswert bzw. Zielwert darf aus einer bloßen Zeitmessung keine bestandene Abnahme abgeleitet werden.
+
+### UAT-15 – Bestätigungs-E-Mail nach einer Anfrage prüfen
+
+- **Anforderungen:** F-06.5; Einrichtung nach F-06.6 und TECH-06.
+- **Ziel:** Die Bestätigung einer gespeicherten Anfrage per Brevo von faschang@backöfen.at nachweisen.
+- **Voraussetzungen:** Eingerichteter Versand gemäß TECH-06; kontrolliertes Empfängerpostfach; gültige Testkonfiguration und Testkonto; kontrollierte Fehlersimulation für PDF, Speicherung und Brevo-Aufruf ausschließlich in der Testumgebung. Die Empfängeradresse stammt aus dem Konto des angemeldeten Kunden und wird am Versandauftrag festgehalten. Für Neustart-, Parallelitäts- und Übergabefehler die nachgebildete Brevo-Schnittstelle aus dem README verwenden. Die Freigabe des Nachrichtentextes und die Entscheidung über einen PDF-Anhang sind separat zu dokumentieren.
+- **Testdaten:** Künstliche Anfrage- und Kontaktdaten; eigener vollständiger Datensatz je Fehlerfall; erwartete Anfragekennung und kontrollierte Empfängeradresse.
+- **Schritte:**
+  1. Gültige Anfrage gemäß UAT-03 absenden. Die gemeinsam gespeicherte Anfrage, das PDF und genau einen Kunden-Versandauftrag mit der festgehaltenen Konto-Adresse prüfen. Erst nach erfolgreichem Commit darf ein Brevo-Aufruf erfolgen. Die Anfragekennung in der Webbestätigung ist unabhängig vom noch ausstehenden Versand sichtbar.
+  2. Eingang im Empfängerpostfach prüfen. Absenderadresse faschang@backöfen.at und Zuordnung zur gespeicherten Anfrage abgleichen. Eine angenommene Brevo-API-Anfrage allein belegt den Postfacheingang nicht.
+  3. Die Bestätigung mit dem freigegebenen Nachrichtentext vergleichen. Einen PDF-Anhang nur prüfen, falls dieser ausdrücklich vereinbart wurde. Fehlende Inhaltsfreigabe als noch nicht prüfbaren Teil festhalten.
+  4. In getrennten Versuchen einen PDF-Erstellungsfehler und einen Speicherfehler vor erfolgreicher Speicherung auslösen. Nachweisen, dass für beide Versuche weder Anfrage, PDF noch Versandauftrag gespeichert wurden und kein Bestätigungsversand angestoßen wurde.
+  5. Für eine erfolgreich gespeicherte Anfrage den Brevo-Aufruf kontrolliert scheitern lassen. Nachweisen, dass die Anfrage samt PDF erhalten bleibt und der Versandfehler von einem Speicherfehler unterscheidbar ist. Eine fehlgeschlagene E-Mail darf keinen erneuten Absendevorgang mit doppelter Anfrage erzeugen.
+- **Erwartetes Ergebnis:** Der Versand erfolgt erst nach erfolgreicher Speicherung und verwendet den festgelegten Absender. Empfang und API-Annahme sind getrennt nachgewiesen. Fehlgeschlagene PDF-Erstellung oder Speicherung lösen keine Bestätigungs-E-Mail aus. Ein Versandfehler löscht oder dupliziert keine gespeicherte Anfrage. Offene Text- oder Anhangentscheidungen werden nicht eigenständig ergänzt.
+
+### UAT-16 – Adminbenachrichtigung zu einem gespeicherten PDF prüfen
+
+- **Anforderungen:** F-06.7, F-07.4, F-12.1; Einrichtung nach F-06.6 und TECH-06.
+- **Ziel:** Die eindeutigen Versandaufträge je Dokument-ID und Admin-Konto sowie deren kontrollierte Übergabe an Brevo nachweisen.
+- **Voraussetzungen:** Eingerichteter Brevo-Versand; mindestens zwei Konten mit Adminrolle und kontrollierten Postfächern; Kundenkonto; kontrollierte Fehlersimulation und Testumgebung. Empfängerkonten mit Adminrolle beim Speichern ermitteln und am Auftrag festhalten. Vor der Übergabe die Rolle erneut prüfen.
+- **Testdaten:** Neue PDF-Dokument-IDs, zugehörige Anfragekennungen, kontrollierte Adminadressen und ein separat vorbereiteter fehlerhafter Empfänger.
+- **Schritte:**
+  1. Ein neues PDF erfolgreich erstellen und gemeinsam mit den Versandaufträgen dauerhaft speichern. Je Dokument-ID und damals vorhandenem Admin-Konto genau einen Auftrag einschließlich Empfängeradresse nachweisen. Erfolgreiche Übergaben von faschang@backöfen.at und den Empfang in den kontrollierten Postfächern prüfen. API-Annahme und tatsächlichen Postfacheingang getrennt nachweisen.
+  2. Den Link aus der E-Mail als Admin öffnen. Er muss zur zugehörigen Adminansicht mit dem gespeicherten PDF führen. Ohne Anmeldung und als Kunde prüfen, dass der Adminlink keinen Zugriff auf die Adminansicht oder fremde PDFs ermöglicht. Ein öffentlicher PDF-Link ist unzulässig.
+  3. Dasselbe PDF mehrfach öffnen und den Auslöser für dieselbe Dokument-ID erneut verarbeiten. Es dürfen weder neue Versandaufträge noch weitere Übergaben bereits von Brevo angenommener Aufträge entstehen. Zwei parallele Verarbeiter dürfen denselben Auftrag nicht gleichzeitig übernehmen.
+  4. Ein weiteres PDF mit neuer Dokument-ID erstellen und erfolgreich speichern. Für diese neue Dokument-ID müssen je aktuell vorhandenem Admin-Konto neue eindeutige Versandaufträge entstehen. Zwei Konten mit derselben Adresse gelten als getrennte Empfängerkonten.
+  5. PDF-Erstellung und PDF-Speicherung in getrennten Versuchen kontrolliert scheitern lassen. Für diese Versuche dürfen weder gespeicherte PDFs noch Versandaufträge oder Adminbenachrichtigungen entstehen.
+  6. Für ein neues gespeichertes PDF den Versand an einen vorbereiteten Empfänger scheitern lassen. Nachweisen, dass die übrigen Admins benachrichtigt werden und das PDF erhalten bleibt. Fehler und Versandstatus je Empfänger nachvollziehen, ohne vollständige Kundendaten in Logs auszugeben.
+  7. Die Verarbeitung nach dem Speichern anhalten. Einen Adminzugriff entziehen und ein weiteres Konto erst jetzt zur Adminrolle hinzufügen. Nach Fortsetzung wird der Auftrag des ehemaligen Admins als Übersprungen mit Grund geführt. Für den nachträglich hinzugefügten Admin entsteht zu diesem Dokument kein Auftrag; für ein danach neu gespeichertes PDF gehört er zur Empfängermenge.
+- **Erwartetes Ergebnis:** Jede neue erfolgreich gespeicherte Dokument-ID erzeugt je beim Speichern vorhandenem Admin-Konto einen eindeutigen Versandauftrag. Vor der Übergabe wird die Rolle erneut geprüft. Reines Öffnen löst keinen Versand aus. Eine exakt einmalige externe Zustellung wird nicht behauptet. Bei unklarer Übergabe gilt die Prüfung nach TECH-06. Fehler eines Empfängers verhindern den Versand an andere nicht. Die Links erfordern Anmeldung und Adminberechtigung. Gespeicherte PDFs bleiben unabhängig vom Versandergebnis unverändert abrufbar.
 
 ## Technische Abnahmenachweise
 
@@ -288,16 +319,16 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
 
 ### TECH-04 – Backup und Wiederherstellung nachweisen
 
-- **Anforderungen:** Q-07
+- **Anforderungen:** Q-07, F-07.4
 - **Ziel:** Prüfen, ob zuvor gespeicherte Testanfragen nach dem dokumentierten Wiederherstellungsverfahren wieder verfügbar sind.
 - **Voraussetzungen:** Genehmigte Testumgebung; dokumentiertes Backup- und Wiederherstellungsverfahren; festgelegtes Testfenster; berechtigte Person; Wiederherstellung ohne Beeinträchtigung produktiver Daten; bestätigtes Backup-Intervall, Aufbewahrung, maximale Wiederherstellungszeit und zulässiger Datenverlust; Zugriff auf Zeitplan, Backup-Bestand und Ausführungsnachweise.
 - **Testdaten:** Mindestens zwei gespeicherte Testanfragen mit bekannten Kennungen, Kontaktdaten, Konfigurationen und Preisständen vor dem Backup; eindeutig protokollierte Testanfragen und Zeitstände vor bzw. nach dem Sicherungszeitpunkt zur Bewertung des möglichen Datenverlusts.
 - **Schritte:**
   1. Testanfragen öffnen und die zu prüfenden Werte sowie Kennungen protokollieren.
   2. Die automatische Backup-Ausführung im vereinbarten Testfenster abwarten. Zeitplan, tatsächlichen Ausführungszeitpunkt, Ergebnisprotokoll und erzeugtes Backup prüfen. Ein manuell gestartetes Backup allein erfüllt den Nachweis der Automatisierung nicht.
-  3. Backup in der vorgesehenen Testumgebung nach dem dokumentierten Wiederherstellungsverfahren einspielen.
+  3. Den Versand vor der Wiederherstellung pausieren. Backup in der vorgesehenen Testumgebung nach dem dokumentierten Wiederherstellungsverfahren einspielen. Prüfen, dass mit den PDF-Binärdaten und Metadaten auch die Versandaufträge einschließlich ihres Zustands wiederhergestellt wurden. Vor Wiederaufnahme bereits vor oder nach dem Backup erfolgte Übergaben mit Brevo-Nachweisen abgleichen. Bereits angenommene und ungeklärte Aufträge dürfen nicht ungeprüft erneut übergeben werden.
   4. Nach Abschluss jede zuvor notierte Anfrage anhand ihrer Kennung suchen und öffnen.
-  5. Kontaktdaten, Konfiguration, Preisstand und PDF-Verfügbarkeit mit dem protokollierten Ausgangsstand vergleichen.
+  5. Kontaktdaten, Konfiguration, Preisstand und gespeicherte PDFs mit dem protokollierten Ausgangsstand vergleichen. Für jede vorbereitete Dokument-ID nachweisen, dass die PDF-Bytes aus PostgreSQL nach Wiederherstellung unverändert vorhanden sind und das Dokument in der Adminansicht geöffnet werden kann. Ein bloß erneut erzeugbares Dokument genügt für F-07.4 nicht.
   6. Dauer, Fehlermeldungen und Abweichungen dokumentieren.
   7. Tatsächliches Backup-Intervall und vorhandene Aufbewahrung anhand der Konfiguration und Ausführungsnachweise prüfen. Wiederherstellungsdauer mit dem bestätigten Zeitlimit vergleichen; anhand gesicherter Zeitstände und dokumentierter Testanfragen den möglichen Datenverlust gegenüber dem bestätigten Grenzwert bewerten.
 - **Erwartetes Ergebnis:** Das Backup wird automatisch im bestätigten Intervall erstellt und entsprechend der festgelegten Aufbewahrung vorgehalten. Alle geprüften Anfragen aus dem gesicherten Stand sind nach der Wiederherstellung auffindbar; Kontaktdaten, Konfiguration, Preisstand und PDF-Verfügbarkeit entsprechen dem protokollierten Ausgangsstand. Ergebnis, Wiederherstellungsdauer und möglicher Datenverlust sind dokumentiert und liegen innerhalb der bestätigten Grenzen. Fehlende Zielwerte oder Nachweise werden für die betroffenen Teilprüfungen als „Nicht prüfbar“ ausgewiesen.
@@ -315,6 +346,23 @@ Für F-01 und F-02 den [Sprint-2-Ablauf mit Beispieldaten](../Sprint-2.md) verwe
   4. Bei Cookie-Anmeldung das HttpOnly-Attribut des Anmeldecookies anhand der Konfiguration und Browserinformationen nachweisen. Die abgestimmten CSRF-Token-Cookie-/Headernamen und die serverseitige Tokenprüfung anhand von Konfiguration und Implementierung abgleichen; den vorgesehenen Token-/Headerfluss einer regulären schreibenden Testanfrage nachvollziehen. Ohne Cookie-Anmeldung diesen bedingten Teil als nicht zutreffend begründen.
   5. Für jede Maßnahme Fundstelle, verwendeten Nachweis und Bewertung dokumentieren; sensible Inhalte in beigefügten Auszügen entfernen. Fehlender Zugriff oder fehlende Nachweise ergeben für den betroffenen Teil „Nicht prüfbar“.
 - **Erwartetes Ergebnis:** Die Nachweise entsprechen den genannten Sicherheitsfestlegungen des dokumentierten Solution-Design-Stands. HTTPS, externe Secret-Verwaltung und datensparsames technisches Logging sind belegt; bei Cookie-Anmeldung zusätzlich HttpOnly und der vorgesehene CSRF-Schutz. Dieser Nachweis ergänzt die Passwort- und Berechtigungsprüfungen, ohne sie zu ersetzen; eine Durchführung oder bestandene Prüfung wird durch die Planung nicht behauptet.
+
+### TECH-06 – Brevo-Versand einrichten und nachweisen
+
+- **Anforderungen:** F-06.6, Q-04; Brevo-Anbindung gemäß Solution Design.
+- **Ziel:** Versandkonto, Absenderfreigabe und sichere Backend-Konfiguration für den Bestätigungsversand nachweisen.
+- **Voraussetzungen:** Brevo-Konto; berechtigter Zugriff für die Einrichtung und Verifizierung von faschang@backöfen.at sowie die benötigten Domain-Einstellungen; Zugriff auf lokale Konfiguration und Railway-Variablen. Ausschließlich kontrollierte Testempfänger verwenden.
+- **Testdaten:** Bereinigte Konfigurationsnachweise, Versandkonfiguration und kontrollierter Testaufruf. API-Schlüssel weder ausgeben noch im Testprotokoll speichern.
+- **Schritte:**
+  1. Brevo-Konto und Freigabe des festgelegten Absenders anhand der Anbieteroberfläche prüfen. Ausstehende Verifizierungen dokumentieren.
+  2. Backend-Konfiguration des Brevo-HTTP-API-Zugriffs prüfen. Lokal liegt der API-Schlüssel in .NET User Secrets, auf Railway in der Secret-/Variablenverwaltung. Nachweisen, dass er weder Repository noch Frontend-Build oder Browserantworten erreicht.
+  3. Testversand über das Backend an den kontrollierten Empfänger auslösen und Absender sowie Empfang prüfen. Den API-Annahmenachweis getrennt vom tatsächlichen Postfacheingang protokollieren.
+  4. Fehlenden oder ungültigen API-Schlüssel in der Testumgebung prüfen. Der Fehler muss technisch nachvollziehbar sein, ohne Schlüssel oder vollständige Kundendaten in Antworten oder Logs auszugeben.
+  5. Mit angehaltenem BackgroundService eine neue Anfrage speichern. Nach einem Neustart vor der ersten Übergabe müssen Anfrage, gespeicherte PDF-Bytes und ausstehende Kunden- sowie Adminaufträge unverändert vorhanden sein. Erst nach Fortsetzung werden sie verarbeitet.
+  6. Mehrere Verarbeiter gleichzeitig auf denselben Auftrag zugreifen lassen. Die exklusive Übernahme und die datenbankseitige Eindeutigkeit der Aufträge je Anfrage/Kundenkonto bzw. Dokument/Adminkonto prüfen. Nur eine Übergabe darf gleichzeitig stattfinden.
+  7. Die Brevo-Nachbildung einen Timeout nach möglicher Annahme auslösen lassen. Auch einen Neustart während eines nicht abschließend protokollierten Aufrufs prüfen. Der Auftrag bleibt Unklar, ohne automatischen erneuten Versand. Nach Abgleich mit den Anbieter-Nachweisen entweder die Annahme samt Nachrichtenkennung festhalten oder eine begründete erneute Freigabe dokumentieren.
+  8. Eine eindeutige Ablehnung und eine fehlende Konfiguration prüfen. Der Auftrag wird Fehlgeschlagen mit bereinigtem Grund geführt. Nach Behebung denselben Auftrag kontrolliert freigeben. Keinen neuen Anfrage- oder PDF-Datensatz anlegen. Ein bereits Angenommener Auftrag wird nicht erneut versendet.
+- **Erwartetes Ergebnis:** Die eingerichtete Brevo-Anbindung kann vom Backend mit dem freigegebenen Absender versenden. Versandaufträge überstehen Neustarts, werden exklusiv verarbeitet und behalten ihren nachvollziehbaren Zustand. Unklare Übergaben lösen keine automatische Wiederholung aus. Secrets bleiben serverseitig. Noch nicht eingerichtete Konten, fehlende Berechtigungen oder Verifizierungen werden als ausstehende Voraussetzungen ausgewiesen.
 
 ## Offene Festlegungen
 

@@ -148,6 +148,26 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende für die Demo
 - **Priorität:** Soll
 - **Akzeptanzkriterien:** Bei Erfolg wird eine eindeutige Bestätigung angezeigt. Bei einem Fehler erklärt die Website, dass die Übermittlung fehlgeschlagen ist und wie der Kunde fortfahren kann. Bei einem PDF-Fehler nennt sie ausdrücklich die fehlgeschlagene PDF-Erstellung und deren Ursache in verständlicher Sprache. Die gewählten Komponenten und Formulareingaben bleiben sichtbar erhalten und können für einen erneuten Absendeversuch verwendet werden.
 
+### F-06.5 – Eingang einer Anfrage per E-Mail bestätigen
+
+- **Beschreibung:** Nach erfolgreicher Speicherung gemäß F-06.3 sendet das Backend über Brevo eine Eingangsbestätigung an die E-Mail-Adresse des anfragenden Kunden. Absender ist `faschang@backöfen.at`.
+- **Priorität:** Muss
+- **Akzeptanzkriterien:** Erst nach erfolgreicher PDF-Erstellung und Speicherung wird der Versand ausgelöst. Bei vorherigem Abbruch erfolgt kein Versand. Ein Versandfehler verändert die gespeicherte Anfrage nicht und führt nicht zu einer zweiten Anfrage. Die Website unterscheidet erfolgreiche Speicherung von fehlgeschlagenem oder unbestätigtem E-Mail-Versand. Wiederholtes Absenden erzeugt keinen weiteren Versand für denselben erfolgreichen Absendevorgang. Ein Timeout darf nicht als sichere Nichtzustellung behandelt werden. Inhalt, Anzeigename und PDF-Anhang sind noch abzustimmen. Prüfung gemäß UAT-15.
+
+### F-06.6 – Brevo-Versand einrichten
+
+- **Beschreibung:** Für F-06.5 und F-06.7 werden ein Brevo-Konto, ein freigegebener Absender und die Backend-Konfiguration bereitgestellt.
+- **Priorität:** Muss
+- **Akzeptanzkriterien:** Der Kontozugang ist für die Übergabe an Faschang dokumentiert, ohne Zugangsdaten im Repository abzulegen. `faschang@backöfen.at` und die zugehörige Domain sind gemäß Brevo-Vorgaben verifiziert. Ein API-Schlüssel ist erzeugt und ausschließlich im Backend verfügbar, lokal über .NET User Secrets und gehostet über Railway-Variablen. Ein Versand an ein kontrolliertes Testpostfach ist nachgewiesen. Fehlende oder ungültige Konfiguration wird als Versandfehler behandelt. Die Einrichtung ist vor echtem Versand erforderlich und gehört zur Umsetzung dieser Anforderung. Prüfung gemäß TECH-06.
+
+### F-06.7 – Alle Admins über neue PDFs benachrichtigen
+
+- **Beschreibung:** Nach jeder erfolgreichen Erstellung und dauerhaften Speicherung eines neuen PDF-Dokuments gemäß F-07.4 sendet das Backend über Brevo von `faschang@backöfen.at` eine Benachrichtigung an alle Benutzerkonten mit Adminrolle.
+- **Priorität:** Muss
+- **Akzeptanzkriterien:** Bei der Speicherung der neuen Dokument-ID wird die Empfängermenge aus allen Konten mit Adminrolle ermittelt und ein Versandauftrag je Admin angelegt. Vor der Übergabe an Brevo wird die Adminrolle erneut geprüft. Für jede neue Dokument-ID wird pro Admin genau ein Auftrag ausgelöst. Die Mail nennt die zugehörige Anfrage und verlinkt auf die geschützte Admin-Detailansicht. Ein Öffnen oder Herunterladen desselben PDFs löst keinen Versand aus. Bei fehlgeschlagener Erstellung oder Speicherung erfolgt keine Benachrichtigung. Ein Fehler bei einem Empfänger verhindert die Benachrichtigung der übrigen Admins nicht. Anfrage und gespeichertes PDF bleiben bei Versandfehlern erhalten. Fehlende Empfängeradressen und unklare Versandresultate werden protokolliert. Es gelten die Konfiguration aus F-06.6 und die Versandfehlerregeln aus dem Solution Design. Prüfung gemäß UAT-16.
+
+**Abhängigkeiten und Abgrenzung für F-06.5 bis F-06.7.** F-06.3 und F-07.4 müssen Speicherung und PDF bereitstellen. F-09 liefert das anfragende Kundenkonto, F-12 die Adminrollen. Die Versandschnittstelle bleibt im Backend. [Solution Design, Abschnitt 4.6](../Solution-Design.md#46-verbindlicher-ablauf-für-speicherung-und-versand) legt Transaktion, Eindeutigkeit, Zustände und Fehlerbehandlung fest. Ein offener Mailauftrag nach Neustart muss erhalten bleiben. Eine Annahme durch Brevo wird von einer Postfachzustellung unterschieden. Kundenbestätigung und Adminbenachrichtigung sind getrennte Aufträge. Eine spätere PDF-Version löst nur die neue Adminbenachrichtigung aus. E-Mails für Passwortreset oder Registrierung werden durch diese Anforderungen nicht zusätzlich festgelegt.
+
 ## F-07 – PDF-Konfigurationsübersicht erzeugen
 
 **Umsetzung und Prüfung (UAT-03, UAT-06).** Der PDF-Generator erhält die geprüften Anfragewerte aus F-06 und liefert ein lesbares PDF oder einen Fehler an den Absendeablauf zurück. Er versendet selbst keine Anfrage. Teste den Generator unabhängig mit Beispieldaten. Die vollständige Feldabnahme setzt die abgestimmte Feldliste für F-11.4 voraus.
@@ -169,6 +189,12 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende für die Demo
 - **Beschreibung:** Das PDF wird als Konfigurationsübersicht und nicht als offizielles Angebot ausgegeben.
 - **Priorität:** Muss
 - **Akzeptanzkriterien:** Das PDF ist für den Kunden eindeutig als unverbindliche Konfigurationsübersicht erkennbar. Es behauptet nicht, ein verbindliches Angebot zu sein. Eine Nennung des intern verwendeten ERP-Systems ist dafür nicht erforderlich.
+
+### F-07.4 – PDF-Dokumente dauerhaft speichern
+
+- **Beschreibung:** Die Webapp speichert die erzeugte PDF-Datei mit Dokument-ID, Anfragezuordnung, Erstellungszeitpunkt und Version dauerhaft. Admins können das gespeicherte Dokument in der Adminansicht öffnen.
+- **Priorität:** Muss
+- **Akzeptanzkriterien:** Nach Neuladen, Neustart und Deployment ist dieselbe gespeicherte PDF-Datei weiterhin abrufbar. Ein Abruf erzeugt kein neues PDF. Neue Versionen erhalten neue Dokument-IDs, bisherige Dateien werden nicht überschrieben. Das Backend prüft vor jedem Abruf die Berechtigung gemäß F-09 und F-12. Admins können die Dokumente einer Anfrage in F-11.2 öffnen. Die Dateien werden in Sicherung und Wiederherstellung gemäß Q-07 einbezogen. Für jedes neue gespeicherte Dokument gilt F-06.7. Aufbewahrung und Löschung bleiben gemäß Q-08 abzustimmen.
 
 ## F-08 – Historische Anfragewerte erhalten
 
@@ -274,7 +300,7 @@ Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende für die Demo
 
 - **Beschreibung:** Admin/Vertrieb kann die vollständigen gespeicherten Angaben einer Anfrage öffnen.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Die Detailansicht enthält Konfiguration, Kontaktdaten und den Preisstand, die mit der Anfrage gespeichert wurden.
+- **Akzeptanzkriterien:** Die Detailansicht enthält Konfiguration, Kontaktdaten und den Preisstand, die mit der Anfrage gespeichert wurden. Alle gespeicherten PDF-Versionen werden mit Dokument-ID, Version und Erstellungszeitpunkt angezeigt und lassen sich gemäß F-07.4 öffnen.
 
 ### F-11.3 – Anfrage im vereinbarten Umfang bearbeiten
 
