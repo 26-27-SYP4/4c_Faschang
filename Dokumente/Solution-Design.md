@@ -142,6 +142,34 @@ Admins pflegen Optionen und Preise und bearbeiten eingegangene Anfragen. Als mö
 - API-Datenmodelle und Endpunkte werden über OpenAPI beschrieben. Datenbankentitäten werden nicht ungeprüft als API-Vertrag verwendet.
 - Datenbankzugang und andere Secrets bleiben im Backend.
 
+## Sprint-2-API
+
+Dieser Vertrag gilt für den [Demobestand und die acht Aufgaben](Sprint-2.md). Die Umgebungsvariable `DemoCatalog__Enabled=true` aktiviert ihn lokal oder in der Railway-Testumgebung. Ohne explizite Aktivierung keine Demodaten ausliefern. Beide Endpunkte sind ohne Anmeldung aufrufbar und speichern nichts. JSON verwendet camelCase und IDs als Zeichenketten mit exakter Schreibweise.
+
+**GET /api/catalog** liefert HTTP 200. Beispiel für das Antwortformat mit einer einzelnen Kategorie (im Sprint alle vier liefern):
+
+```json
+{"categories":[{"id":"body","name":"Grundkorpus","required":true,"options":[{"id":"B1","name":"Korpus A"},{"id":"B2","name":"Korpus B"}]}]}
+```
+
+Das Backend filtert nach Aktivstatus. Eine Kategorie ohne aktive Optionen enthält `"options":[]`. Pflichtwert und Bezeichnungen kommen ausschließlich aus dem Katalog.
+
+**POST /api/configurations/validate** nimmt den vollständigen aktuellen Auswahlstand entgegen, auch wenn noch Pflichtoptionen fehlen. Beispiel einer Anfrage mit zwei Konflikten:
+
+```json
+{"optionIds":["B1","S1","D2","Z1"]}
+```
+
+HTTP 200 bedeutet, dass die Prüfung ausgeführt wurde. Die Reihenfolge der Konflikte und ihrer IDs ist unerheblich.
+
+```json
+{"conflicts":[{"ruleId":"R1","optionIds":["B1","D2"]},{"ruleId":"R2","optionIds":["S1","D2"]}]}
+```
+
+- Bei kompatibler Auswahl, auch bei leerer Liste, lautet die Antwort `{"conflicts":[]}`. Das ist keine Freigabe zum Absenden.
+- HTTP 400 bei fehlender oder fehlerhafter Liste, doppelten, unbekannten oder nicht aktiven IDs sowie mehreren Optionen derselben Demo-Kategorie. Beispiel einer Fehlerantwort im ProblemDetails-Format: `{"status":400,"title":"Ungültige Auswahl"}`.
+- Wenn keine Katalogquelle verfügbar ist, antworten beide Endpunkte mit HTTP 503. Fehler und ausstehende Antworten gelten nie als bestandene Prüfung. Der Browser behält die Auswahl und wertet nur die Antwort des jüngsten Prüfaufrufs zum aktuellen Stand aus.
+
 # 6. Umsetzung und Prüfung
 
 Die Umsetzung folgt dem dokumentierten Sprint- und Git-Ablauf: kleine Aufgaben, Feature-Branches, Build und Tests, Pull Request und Prüfung durch mindestens eine andere Person vor dem Merge.
@@ -158,10 +186,10 @@ Besonders relevante Prüffälle sind korrekte Preise nach den vereinbarten Länd
 
 | Entscheidung | Noch zu klären | Spätestens erforderlich |
 | --- | --- | --- |
-| Testumgebung | Konkrete Railway-Test-URL und genaue PostgreSQL-Hauptversion. Railway als Testplattform und der kostenlose Testbetrieb sind im README festgelegt. | URL vor gemeinsamen Tests; Datenbankversion vor den ersten Migrationen. |
+| Testumgebung | Die Railway-Test-URL steht im [README](../README.md). Offen ist die PostgreSQL-Hauptversion. | Vor den ersten Migrationen. |
 | Produktivhosting und Homepage | Anbieter, Budget, Domain und Einbindung in die bestehende Homepage. | Vor der Veröffentlichung für Kunden und der endgültigen Cookie-Konfiguration. |
 | Kontoabläufe | Registrierung (F-09.4), Passwortzurücksetzung (F-09.5) und Kontolöschung einschließlich der Behandlung bestehender Anfragen und PDFs (F-09.6). Für das Absenden gilt F-09.3. | Jeweils vor Umsetzung der betroffenen Kontoaktion. |
-| Kombinationsregeln | Ob sich Komponenten ausschließen und welche Einschränkungen tatsächlich gelten. | Vor Umsetzung einer Regelverwaltung oder entsprechender Auswahlprüfung. |
+| Kombinationsregeln | Ob sich Komponenten ausschließen und welche Einschränkungen tatsächlich gelten. | Vor produktiver Regelverwaltung oder Prüfung mit realen Daten. |
 | Preisberechnung | Verkaufsland, Netto-/Bruttopreise, Steuerregeln, Rundung und Berücksichtigung möglicher Lieferkosten; Besonderheiten der Schweiz. | Vor dem endgültigen Preismodell und der fachlichen Abnahme der Preisberechnung. |
 | PDF-Inhalt, Lizenz und Speicherung | Benötigte Angaben, QuestPDF-Lizenzberechtigung der Firma, Speicherung der PDF-Dateien oder reproduzierbare Erzeugung sowie Versionierung und Aufbewahrung. | Vor Umsetzung der Dokumenterstellung; Lizenz vor produktiver Verwendung klären. |
 | E-Mail-Versand | Ob ein Versand benötigt wird und welcher Dienst ihn gegebenenfalls übernimmt. | Vor Umsetzung einer Versandfunktion; ein Versanddienst wäre eine zusätzliche externe Schnittstelle. |

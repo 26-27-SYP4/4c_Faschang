@@ -1,6 +1,5 @@
 # Antwortvorschläge zu den Anforderungsfragen
 
-**Arbeitsstand:** Branch `19-offene-fragen-bezüglich-dem-anforderungsdokument-klären`  
 **Bewertung:** „Vollständig“ bedeutet, dass die vorhandenen Projektunterlagen eine inhaltlich vollständige Antwort tragen. „Teilweise“ bedeutet, dass ein sinnvoller Vorschlag möglich ist, aber eine Firmen- oder Teamentscheidung fehlt. „Kein Antwortvorschlag“ bedeutet, dass die erforderlichen Fakten im Repository fehlen.
 
 Die Vorschläge sind Arbeitsgrundlagen und keine bestätigten Geschäftsentscheidungen. Die Projektunterlagen nennen konkrete Optionen, Preise, Kontaktdaten und Fristen nur teilweise; solche Werte werden daher nicht erfunden.
@@ -29,7 +28,7 @@ Die Vorschläge sind Arbeitsgrundlagen und keine bestätigten Geschäftsentschei
 | F-10.4: zusätzliche Optionsfelder? | Teilweise | Datenmodell nennt Kategorie, Bezeichnung, Beschreibung/Details, Preis, Vorschaubild und Aktivstatus; weitere Felder nur bei fachlichem Bedarf ergänzen. Welche zusätzlichen Angaben gebraucht werden, muss die Firma bestimmen. Beleg: F-10.4 und Solution Design, Datenmodell. |
 | F-11.3: Bearbeitungsumfang, Originaldaten/PDF, Notizen/Zuweisung und Statusübergänge? | Teilweise | Vorgeschlagene Statuswerte im Solution Design: Neu, In Bearbeitung, In AMS-ERP übernommen, Abgeschlossen. Die Anfrage soll die ursprüngliche Konfiguration und Preiswerte behalten; Änderungen an Kundeneingaben sollten nachvollziehbar getrennt werden. Welche Admin-Felder, Notizen, Zuweisungen und Übergänge erlaubt sind, muss das Unternehmen bestätigen. Beleg: F-08, F-11.3, Solution Design 4.3 und offene Entscheidung Bearbeitungsstatus. |
 | F-11.5: ERP-Übernahme markieren? | Teilweise | Das Solution Design schlägt eine manuelle Markierung „In AMS-ERP übernommen“ vor; ein automatischer Abgleich ist ausgeschlossen. Vorschlag: Markierung samt Zeitpunkt und bearbeitendem Admin speichern, falls das Team diesen Status bestätigt. Beleg: F-11.5 und Solution Design 4.3. |
-| F-13.1: Produktivhosting, Domain/Pfad, Homepage-Einstieg? | Teilweise | Für Tests ist Railway vorgesehen; Produktivhosting, Domain und Homepage-Einbindung sind offen. Eine konkrete URL oder Navigation ist nicht dokumentiert. Firma muss Hosting/Domain und gewünschten Einstieg festlegen; danach Link über den vereinbarten Menüpunkt oder Unterpfad einbinden. Beleg: Solution Design 1.1/7 und README „Gemeinsame Testversion auf Railway“. |
+| F-13.1: Produktivhosting, Domain/Pfad, Homepage-Einstieg? | Teilweise | Für Tests ist Railway vorgesehen; Produktivhosting, Domain und Homepage-Einbindung sind offen. Eine konkrete Produktiv-URL oder Navigation ist nicht dokumentiert. Firma muss Hosting/Domain und gewünschten Einstieg festlegen; danach Link über den vereinbarten Menüpunkt oder Unterpfad einbinden. Beleg: Solution Design 1.1/7 und README „Gemeinsame Testversion auf Railway“. |
 
 ## Dokument: Qualitätsanforderungen.md
 
@@ -60,7 +59,7 @@ Die Test-IDs beziehen sich auf den ausführlichen Testplan aus PR #31. Der früh
 | TECH-04: Backupverfahren und Zielwerte? | Teilweise | Backup erstellen, in vorgesehener Testumgebung wiederherstellen und Beispieldaten vergleichen. Intervall, Aufbewahrung, RTO/RPO und genauer Ablauf müssen vor dem Test vereinbart werden. Beleg: TECH-04, Q-07, Solution Design 1.1/7. |
 | UAT-09: Preisreaktion messen? | Kein Antwortvorschlag | Messung ist vorgesehen, aber Grenzwert, Testgerät, Netzwerk, repräsentative Daten, Laufanzahl und Auswertung sind nicht festgelegt. Diese Bedingungen müssen gemeinsam bestimmt werden. Beleg: UAT-09/Q-05. |
 | TECH-03 / Q-08: Aufbewahrung/Löschung bestätigen? | Kein Antwortvorschlag | Projektdokumente enthalten keine bestätigte Frist oder Löschregel. Es braucht eine fachliche Entscheidung einschließlich Backups und Nutzerhinweisen. Beleg: Q-08 und Solution Design Abschnitt 7. |
-| UAT-13 / F-13.1: Link/URL? | Teilweise | Der Konfigurator soll über einen vereinbarten Homepage-Link erreichbar sein; konkrete Domain, URL und Menüposition fehlen. Railway-URL ist nur für die Testumgebung vorgesehen und derzeit nicht eingerichtet. Beleg: F-13.1, README, Solution Design 7. |
+| UAT-13 / F-13.1: Link/URL? | Teilweise | Der Konfigurator soll über einen vereinbarten Homepage-Link erreichbar sein; konkrete Domain, URL und Menüposition fehlen. Die Railway-URL im README gilt nur für die Testumgebung. Beleg: F-13.1, README, Solution Design 7. |
 | UAT-14 / Product Goal Abschnitt 4: Vergleichsmessung und Abnahmetermin? | Kein Antwortvorschlag | Die Ziele benennen die zu messenden Ergebnisse, aber weder Ausgangswerte, Stichprobe, Verbesserungsziel noch Termin. Team/Firma müssen diese Werte vereinbaren. Beleg: Product Goal Abschnitte 4/5. |
 
 ## Ergebnis und Grenzen
@@ -134,5 +133,5 @@ Für die folgenden Punkte liegen noch keine vollständig bestätigten Testdaten,
 - **TECH-04 / Q-07:** Welches automatische Backup-Intervall, welche Aufbewahrung, welche maximale Wiederherstellungszeit und welcher zulässige Datenverlust gelten? Welches konkrete Backup- und Wiederherstellungsverfahren wird in der Testumgebung eingesetzt?
 - **UAT-09 / Q-05:** Welcher Zeitgrenzwert gilt für Vorschau und Preis, unter welchen Geräte-, Netzwerk- und Datenbedingungen wird gemessen, und welche Anzahl von Messläufen und Auswertungsmethode werden vereinbart?
 - **TECH-03 / Q-08:** Welche der vorgeschlagenen Datenschutz-, Aufbewahrungs- und Löschregeln einschließlich des Umgangs mit Backup-Daten werden bestätigt und anschließend geprüft?
-- **UAT-13 / F-13.1:** Über welchen konkreten Link oder Navigationseintrag wird der Konfigurator geöffnet? Welche konkrete URL dient zur Prüfung des Homepage-Einstiegs? Railway ist als gemeinsame Testplattform bereits festgelegt; die Test-URL ist noch nicht eingerichtet.
+- **UAT-13 / F-13.1:** Über welchen konkreten Link oder Navigationseintrag wird der Konfigurator geöffnet? Welche konkrete URL dient zur Prüfung des Homepage-Einstiegs? Railway ist als gemeinsame Testplattform bereits festgelegt; die Test-URL steht im README.
 - **UAT-14 / Product Goal, Abschnitt 4:** Welche vergleichbaren Beratungsfälle, Messgrenzen, Anzahl von Durchläufen, Ausgangsaufwände und Zielwerte werden für die Bewertung des Bearbeitungsaufwands verwendet? Welcher Abnahmetermin gilt?
