@@ -42,21 +42,21 @@ Hinterlege die beiden Ausschlusspaare als austauschbare Testdaten mit eindeutige
 
 #### S2-06
 
-**Kombination auswerten · F-02.1 · Backend · nutzt S2-01 und S2-05**
+**Kombination auswerten · F-02.2 · Backend · nutzt S2-01 und S2-05**
 
 Implementiere eine vom HTTP-Aufruf unabhängige Prüfung. Prüfe zuerst die Eingabe gegen den Katalog, dann alle Testregeln. Liefere pro verletzter Regel genau einen Konflikt. Teste die Fälle der Tabelle einschließlich umgekehrter ID-Reihenfolge, leerer Auswahl und leerer Regelliste. Keine UI-Texte in der Prüflogik.
 
 #### S2-07
 
-**Auswahlprüfung anbinden · F-02.1, Vorbereitung F-02.3 · API und Angular · nutzt S2-04 und S2-06**
+**Auswahlprüfung anbinden · F-02.3 · API und Angular · nutzt S2-04 und S2-06**
 
 Verbinde den POST-Endpunkt mit der vorhandenen Prüfung und beschreibe ihn in OpenAPI. Rufe ihn bei jeder Auswahländerung auf. Nur die Antwort zur jüngsten Auswahl darf den Prüfstatus verändern. Teste einen direkten ungültigen API-Aufruf, verspätete Antworten und einen Verbindungsfehler. Stelle Prüfstatus, Konflikte und erneuten Prüfaufruf für S2-08 bereit. Keine Anfrage absenden.
 
 #### S2-08
 
-**Konflikte erklären · F-02.2 · Angular · nutzt S2-07**
+**Konflikte erklären · F-02.4 · Angular · nutzt S2-07**
 
-Setze die Meldung und Markierung gemäß F-02.2 um. Verknüpfe den Hinweis lesbar mit allen betroffenen Optionen. Entferne beim Wechsel veraltete Hinweise. Zeige während der Prüfung einen ausstehenden Status und bei technischem Fehler „Prüfung nicht möglich“ mit Wiederholen an. Teste insbesondere zwei gleichzeitige Konflikte und deren schrittweise Korrektur ohne Verlust anderer Auswahlen.
+Setze die Meldung und Markierung gemäß F-02.4 um. Verknüpfe den Hinweis lesbar mit allen betroffenen Optionen. Entferne beim Wechsel veraltete Hinweise. Zeige während der Prüfung einen ausstehenden Status und bei technischem Fehler „Prüfung nicht möglich“ mit Wiederholen an. Teste insbesondere zwei gleichzeitige Konflikte und deren schrittweise Korrektur ohne Verlust anderer Auswahlen.
 
 ## Gemeinsame Testdaten
 
@@ -84,4 +84,4 @@ Für den Leerfall nur im jeweiligen Test D1 und D2 deaktivieren. R1 schließt B1
 | D2 ersatzlos entfernen versuchen | B2 D2 Z1 | keine | keine |
 | Z1 abwählen | B2 D2 | keine | keine |
 
-Für beide Regeln muss „Komponente inkompatibel“ erscheinen, sobald mindestens ein Konflikt besteht. Bei keinem Konflikt verschwindet die Meldung. Protokolliere den Durchlauf als Teilprüfung von [UAT-01](Anforderungen/Abnahmetests.md#uat-01--konfiguration-auswählen-und-vorschau-abgleichen). Die fachliche Freigabe mit echten Optionen und Regeln sowie die Ablehnung beim Absenden (F-02.3 mit F-06) bleiben separat nachzuweisen.
+Für beide Regeln muss „Komponente inkompatibel“ erscheinen, sobald mindestens ein Konflikt besteht. Bei keinem Konflikt verschwindet die Meldung. Protokolliere den Durchlauf als Teilprüfung von [UAT-01](Anforderungen/Abnahmetests.md#uat-01--konfiguration-auswählen-und-vorschau-abgleichen). Die fachliche Freigabe mit echten Optionen und Regeln sowie die Ablehnung beim Absenden (F-02.5 mit F-06) bleiben separat nachzuweisen.

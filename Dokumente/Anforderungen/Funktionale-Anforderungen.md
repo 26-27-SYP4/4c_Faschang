@@ -28,25 +28,37 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-02 – Zulässige Kombinationen prüfen
 
-**Umsetzung und Prüfung (UAT-01).** Nutze die Options-IDs aus F-01.3. Das Backend ermittelt Konflikte, das Frontend ordnet sie der aktuellen Auswahl zu. [S2-05 bis S2-08](../Sprint-2.md) prüfen den Ablauf mit synthetischen Regeln. Bei F-06 muss das Backend vor der PDF-Erstellung die übermittelte Auswahl erneut prüfen und bei Konflikten abbrechen. Ein früheres Prüfergebnis des Browsers genügt für F-02.3 nicht.
+Für [Sprint 2](../Sprint-2.md) gelten F-02.1 bis F-02.4. Verwende bis zur Freigabe ausschließlich gekennzeichnete Testregeln. Prüfe jede Teilanforderung im zugehörigen Issue anhand von [UAT-01](Abnahmetests.md#uat-01--konfiguration-auswählen-und-vorschau-abgleichen). Die fachliche Abnahme erfordert bestätigte Regeln oder die Bestätigung, dass keine Einschränkungen gelten.
 
-### F-02.1 – Kombinationsregeln anwenden
+### F-02.1 – Kombinationsregeln abbilden
+
+- **Beschreibung:** Das Backend bildet Ausschlüsse zwischen Optionen als austauschbare Daten anhand der Options-IDs aus F-01 ab.
+- **Priorität:** Muss
+- **Akzeptanzkriterien:** Jede Regel hat eine eindeutige ID und verweist auf unterschiedliche, vorhandene Optionen. Fehlerhafte Referenzen werden beim Laden erkannt. Je Regel liegen ein erlaubtes und, falls zutreffend, ein verbotenes Beispiel vor. Ein leerer Regelsatz ist darstellbar.
+
+### F-02.2 – Kombinationsregeln serverseitig anwenden
 
 - **Beschreibung:** Der Konfigurator prüft die Auswahl anhand der vom Unternehmen bestätigten Kombinationsregeln.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Für jede bestätigte Regel gibt es mindestens eine erlaubte und, falls zutreffend, eine verbotene Beispielkombination. Die Anwendung bewertet diese Beispiele wie in der Regel festgelegt.
+- **Akzeptanzkriterien:** Das Backend bewertet die Beispiele aus F-02.1 unabhängig von der Reihenfolge der Auswahl korrekt. Es liefert für jede verletzte Regel genau einen Konflikt mit Regel-ID und allen beteiligten Options-IDs. Bei einer erlaubten Kombination oder leerem Regelsatz ist die Konfliktliste leer.
 
-### F-02.2 – Ungültige Auswahl erklären
+### F-02.3 – Kombinationsprüfung in den Auswahlablauf integrieren
+
+- **Beschreibung:** Nach Auswahl, Wechsel oder Abwahl gemäß F-01.3 übermittelt das Frontend den aktuellen Stand an die serverseitige Prüfung aus F-02.2.
+- **Priorität:** Muss
+- **Akzeptanzkriterien:** Die Prüfung funktioniert ohne Anmeldung auch für unvollständige Zwischenstände. Nur die Antwort zur jüngsten Auswahl aktualisiert den Prüfstatus. Bei einem Verbindungsfehler bleibt die Auswahl erhalten und die Prüfung kann wiederholt werden. Eine ausstehende oder fehlgeschlagene Prüfung gilt nicht als erfolgreiche Prüfung.
+
+### F-02.4 – Inkompatible Komponenten kennzeichnen
 
 - **Beschreibung:** Wenn eine Kombination nicht zulässig ist, zeigt der Konfigurator an, welche Auswahl geändert werden muss.
 - **Priorität:** Soll
 - **Akzeptanzkriterien:** Bei einer ungültigen Kombination erscheint die Meldung „Komponente inkompatibel“. Die Oberfläche markiert jede betroffene Komponente direkt in der Auswahl. Nach einer Änderung passen die Markierungen zu den noch bestehenden Konflikten. Sobald die Kombination gültig ist, verschwinden Meldung und Markierungen.
 
-### F-02.3 – Ungültige Anfrage verhindern
+### F-02.5 – Absenden ungültiger Anfragen verhindern
 
 - **Beschreibung:** Eine Konfiguration, die bestätigten Kombinationsregeln widerspricht, kann nicht als Anfrage abgesendet werden.
 - **Priorität:** Muss
-- **Akzeptanzkriterien:** Der Absendevorgang wird für jede verbotene Beispielkombination abgelehnt; die Auswahl bleibt sichtbar und kann korrigiert werden.
+- **Akzeptanzkriterien:** Beim Absenden in F-06 prüft das Backend die Auswahl vor der PDF-Erstellung erneut gemäß F-02.2. Jede verbotene Beispielkombination wird auch bei direktem API-Aufruf abgelehnt. Die Anfrage wird weder gespeichert noch übermittelt. Die Auswahl bleibt sichtbar und kann korrigiert werden.
 
 ## F-03 – Visuelle Vorschau anzeigen
 
@@ -110,7 +122,7 @@ Die Anforderungen sind in kleine Teilanforderungen zerlegt. Jede Teilanforderung
 
 ## F-06 – Anfrage erfassen und speichern
 
-**Umsetzung und Prüfung (UAT-03, für Kombinationen UAT-01).** Verwende bis zur Freigabe der Kontaktfelder ein Testformular mit einem Pflichtfeld und einem optionalen Feld. Prüfe serverseitig Anmeldung (F-09.3), Pflichtangaben, Verfügbarkeit, Kombinationen (F-02.3) und Preis (F-04). Übergib denselben geprüften Stand an F-07 und nach erfolgreicher PDF-Erstellung an F-08. Teste PDF-Fehler und erneutes Absenden gemeinsam. Die fachliche Behandlung zwischenzeitlicher Preisänderungen bleibt bis zur Klärung offen.
+**Umsetzung und Prüfung (UAT-03, für Kombinationen UAT-01).** Verwende bis zur Freigabe der Kontaktfelder ein Testformular mit einem Pflichtfeld und einem optionalen Feld. Prüfe serverseitig Anmeldung (F-09.3), Pflichtangaben, Verfügbarkeit, Kombinationen (F-02.5) und Preis (F-04). Übergib denselben geprüften Stand an F-07 und nach erfolgreicher PDF-Erstellung an F-08. Teste PDF-Fehler und erneutes Absenden gemeinsam. Die fachliche Behandlung zwischenzeitlicher Preisänderungen bleibt bis zur Klärung offen.
 
 ### F-06.1 – Kontaktdaten erfassen
 
