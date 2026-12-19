@@ -89,3 +89,9 @@ Schließe jede bearbeitete Aufgabe mit drei Punkten pro ID ab.
 ## 13. Unklarheiten und Widersprüche
 
 Prüfe zuerst, ob Code, Issue oder Dokumentation die Frage beantworten. Wenn eine fehlende Entscheidung die Umsetzung beeinflusst, frage vor dem betroffenen Schritt gezielt nach. Nenne bei Widersprüchen beide Fundstellen und erkläre die Auswirkung. Bearbeite unabhängige Teile weiter und benenne den blockierten Teil samt ID.
+
+## 14. Sprintplanung und Issue-Erstellung
+
+Ermittle bei einer Sprintaufgabe vor dem Implementierungsplan aus dem Issue-Link oder der Aufgaben-ID die zugehörige Datei `Dokumente/Sprint-<Nummer>.md`. Lies sie vollständig einschließlich Testdaten und Reviewablauf. Nenne Datei, Aufgaben-ID und Abhängigkeiten. Bei mehreren Issues zur selben ID gilt der vereinbarte Teilumfang des beauftragten Issues. Kläre fehlende oder widersprüchliche Zuordnungen gemäß Abschnitt 13. Die höchste Sprintnummer allein bestimmt keine Zuordnung.
+
+Folge bei einem neuen Sprint der [Sprintplanung](Dokumente/Sprint-Planung.md). Schlage Ziel, Umfang, Abhängigkeiten und Zuständigkeiten vor. Veröffentliche erst nach Zustimmung und im vereinbarten Umfang. Nutze für manuelle und automatisch erstellte Aufgaben dieselben [Issue-Felder](.github/ISSUE_TEMPLATE/implementierung.yml). Prüfe anschließend die tatsächlichen GitHub-Beziehungen und Zuweisungen.
