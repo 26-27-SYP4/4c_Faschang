@@ -35,3 +35,6 @@ app.MapFallback((HttpContext context) =>
 app.Run();
 
 record HelloResponse(string Message);
+
+// WebApplicationFactory benötigt Zugriff auf den Einstiegspunkt der API.
+public partial class Program { }
