@@ -60,17 +60,27 @@ Prüfe Eingaben und Berechtigungen im Backend. Behandle Fehler erkennbar und erh
 
 ## 10. Tests und Qualitätssicherung
 
-Teste den Erfolgsfall sowie relevante Grenz- und Fehlerfälle. Führe für die geänderten Anwendungsteile die passenden Schritte aus [Build und Test](README.md#build-und-test) und der [CI](.github/workflows/ci.yml) aus. Prüfe, ob tatsächlich Tests ausgeführt wurden. Ein erfolgreicher Build allein belegt das nicht.
+Schreibe oder erweitere für jede neue oder geänderte Funktion im selben Pull Request automatisierte Tests. Leite Erfolgs-, Grenz- und Fehlerfälle aus den Akzeptanzkriterien und den vereinbarten Beispielen ab. Ergänze bei Fehlerbehebungen einen Regressionstest, der den Fehler vor der Korrektur reproduziert.
+
+Führe für die betroffenen Anwendungsteile die Schritte aus [Build und Test](README.md#build-und-test) und der [CI](.github/workflows/ci.yml) lokal aus. Prüfe in der Testausgabe, ob die neuen Tests tatsächlich mitlaufen. Stelle sicher, dass GitHub Actions sie beim Pull Request ebenfalls ausführt. Melde fehlende Testprojekte, übersprungene Tests oder fehlende CI-Nachweise ausdrücklich. Ein grüner Build allein belegt keine Testausführung.
+
+Untersuche fehlgeschlagene Prüfungen, behebe die Ursache im beauftragten Bereich und teste erneut. Deaktiviere oder entschärfe keine Tests, um einen grünen Status zu erzielen.
 
 Prüfe bei reinen Dokumentänderungen stattdessen Links, IDs und inhaltliche Konsistenz.
 
 ## 11. Git und GitHub
 
-Folge dem [Git-Workflow](Dokumente/Git%20Commands.md). Arbeite auf einem eigenen Feature-Branch auf Basis des aktuellen Projektstands. Prüfe vor dem Commit den Diff und nimm nur auftragsbezogene Änderungen auf. Beachte den vereinbarten Umfang für Commit, Push und Pull Request. Vor dem Merge in `main` prüft mindestens eine andere Person die Änderungen.
+Folge dem [Git-Workflow](Dokumente/Git%20Commands.md). Arbeite auf einem eigenen Feature-Branch auf Basis des aktuellen Projektstands. Prüfe vor dem Commit den Diff und nimm nur auftragsbezogene Änderungen auf. Beachte den vereinbarten Umfang für Commit, Push und Pull Request.
+
+Prüfe nach jedem Push zu einem offenen Pull Request die GitHub Actions für den neuesten Commit. Ein Merge in `main` setzt voraus, dass alle erforderlichen Checks grün sind und mindestens ein anderes Teammitglied die Änderungen geprüft und freigegeben hat. Weise auf fehlende oder laufende Prüfungen hin.
 
 ## 12. Dokumentation und Abschlussbericht
 
-Aktualisiere betroffene Dokumentation und bereite für jedes bearbeitete Issue eine kurze Zusammenfassung mit Links zu den Kriterien vor. Verwende dafür die folgenden drei Punkte auch als Abschlussbericht pro ID. Veröffentliche den Text auf GitHub nur im vereinbarten Rahmen.
+Aktualisiere die betroffene Dokumentation. Bereite für jedes bearbeitete Issue automatisch eine kurze Beschreibung nach der [PR-Vorlage](.github/pull_request_template.md) vor. Verlinke die Kriterien und gib dem Reviewer konkrete Prüfschritte mit erwarteten Ergebnissen. Trenne lokale Testergebnisse vom Status auf GitHub.
+
+Verwende den Text beim Erstellen des Pull Requests und aktualisiere ihn bei weiteren Änderungen. Erhalte dabei die Beiträge anderer Personen. Falls die Veröffentlichung nicht beauftragt ist, stelle den Entwurf im Chat bereit.
+
+Schließe jede bearbeitete Aufgabe mit drei Punkten pro ID ab.
 
 - **Geändert** – Welche Dateien hast du geändert und warum?
 - **Geprüft** – Welche Prüfungen liefen mit welchem Ergebnis? Was konntest du nicht prüfen?
