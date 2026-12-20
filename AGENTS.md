@@ -95,3 +95,10 @@ Prüfe zuerst, ob Code, Issue oder Dokumentation die Frage beantworten. Wenn ein
 Ermittle bei einer Sprintaufgabe vor dem Implementierungsplan aus dem Issue-Link oder der Aufgaben-ID die zugehörige Datei `Dokumente/Sprint-<Nummer>.md`. Lies sie vollständig einschließlich Testdaten und Reviewablauf. Nenne Datei, Aufgaben-ID und Abhängigkeiten. Bei mehreren Issues zur selben ID gilt der vereinbarte Teilumfang des beauftragten Issues. Kläre fehlende oder widersprüchliche Zuordnungen gemäß Abschnitt 13. Die höchste Sprintnummer allein bestimmt keine Zuordnung.
 
 Folge bei einem neuen Sprint der [Sprintplanung](Dokumente/Sprint-Planung.md). Schlage Ziel, Umfang, Abhängigkeiten und Zuständigkeiten vor. Veröffentliche erst nach Zustimmung und im vereinbarten Umfang. Nutze für manuelle und automatisch erstellte Aufgaben dieselben [Issue-Felder](.github/ISSUE_TEMPLATE/implementierung.yml). Prüfe anschließend die tatsächlichen GitHub-Beziehungen und Zuweisungen.
+
+## 15. Automatische Sicherheitsprüfungen
+
+- **CodeQL** – Prüfe bei jedem Pull Request und Code-Review die verfügbaren Sicherheitsprüfungen für den neuesten Commit. Vergleiche neue CodeQL-Warnungen mit den Änderungen. Halte im Prüfbericht fest, welche Scans abgeschlossen sind, noch laufen oder nicht einsehbar sind.
+- **Dependabot** – Prüfe bei Paketänderungen die betroffenen Warnungen und Versionsänderungen. Teste auch automatische Sicherheitsupdates und lasse sie vor dem Merge wie andere Änderungen prüfen.
+- **Secret Scanning und Push Protection** – Prüfe vor dem Commit den Diff auf Zugangsdaten und API-Schlüssel. Umgehe keine Push-Sperre. Entferne erkannte Geheimnisse aus den betroffenen lokalen Commits vor dem Push. Melde bereits offengelegte Zugangsdaten sofort vertraulich zur Sperrung und Erneuerung. Gib die Werte weder im Chat noch auf GitHub wieder.
+- **Umgang mit Befunden** – Behebe bei der Umsetzung neue Sicherheitsprobleme im beauftragten Bereich und prüfe die Korrektur. Melde bei einem reinen Review die Befunde ohne Codeänderungen. Unterdrücke oder schließe Warnungen nur nach Abstimmung und mit dokumentierter Begründung.
