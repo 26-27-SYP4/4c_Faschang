@@ -1,5 +1,12 @@
+using Faschang.Api.Catalog;
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
+
+if (bool.TryParse(builder.Configuration["DemoCatalog:Enabled"], out var enabled) && enabled)
+{
+    builder.Services.AddSingleton<ICatalogSource, DemoCatalogSource>();
+}
 
 var app = builder.Build();
 
