@@ -1,0 +1,59 @@
+name: Implementierung
+description: Eine abgegrenzte Sprintaufgabe mit Anforderungen und Tests planen
+body:
+  - type: input
+    id: sprint-id
+    attributes:
+      label: Sprint-ID
+      placeholder: S2-03
+    validations:
+      required: true
+  - type: input
+    id: anforderungen
+    attributes:
+      label: Anforderungsbezug
+      description: Betroffene F-IDs und gegebenenfalls Q-IDs
+      placeholder: F-01.1
+    validations:
+      required: true
+  - type: input
+    id: bereich
+    attributes:
+      label: Bereich
+      placeholder: Angular
+    validations:
+      required: true
+  - type: textarea
+    id: umfang
+    attributes:
+      label: Umfang
+      description: Was soll fertig sein? Bei geteilter Arbeit die Zuständigkeiten abgrenzen.
+      placeholder: Katalog laden und Kategorien einbinden. Die Optionsliste entsteht separat.
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: Erfolgsfall, Grenzfälle und Fehler mit erwarteten Ergebnissen angeben.
+      placeholder: Eine leere Kategorie bleibt sichtbar und ist nicht bedienbar.
+    validations:
+      required: true
+  - type: textarea
+    id: abhaengigkeiten
+    attributes:
+      label: Abhängigkeiten
+      description: Vorgänger und parallel mögliche Arbeit nennen. Ohne Vorgänger „Keine“ eintragen.
+      placeholder: "#56 liefert den Katalog. Im Test kann die API nachgebildet werden."
+    validations:
+      required: true
+  - type: textarea
+    id: kriterien
+    attributes:
+      label: Links zu den Kriterien
+      description: Sprintabschnitt, Anforderung, Schnittstellen und passende Abnahmetests verlinken.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Nach dem Erstellen das Über-Issue, die tatsächlichen Abhängigkeiten und die vereinbarten Zuständigen in GitHub setzen.
