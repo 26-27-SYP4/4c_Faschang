@@ -34,6 +34,12 @@ Die Backend-Solution liegt unter `backend/Faschang.sln`. Unter `http://localhost
 
 Wenn „Die API ist nicht erreichbar“ erscheint, prüfen, ob Terminal 1 noch läuft und Port 5000 verwendet. Zum Beenden in beiden Terminals `Strg+C` drücken.
 
+### Demokatalog für Sprint 2
+
+Für [S2-01](Dokumente/Sprint-2.md#s2-01) vor dem Backendstart lokal oder in der Railway-Testumgebung die Umgebungsvariable `DemoCatalog__Enabled=true` setzen. Zum Abschalten die Variable entfernen oder auf `false` setzen und das Backend neu starten. Bei fehlendem oder ungültigem Wert bleibt die Demo aus.
+
+Die [Katalogquelle](backend/Faschang.Api/Catalog/ICatalogSource.cs) liefert den [Testbestand](Dokumente/Sprint-2.md#gemeinsame-testdaten) im Speicher. `CatalogCategory.Required` ist der boolesche Pflichtwert für F-01.3 (TECH-02, Schritt 4). Die Quelle enthält auch inaktive Optionen für die Auswahlprüfung. Der öffentliche Abruf mit Filterung folgt in S2-02. Die [Katalogtests](backend/Faschang.Tests/DemoCatalogTests.cs) aktivieren die Demo selbst.
+
 ### Build und Test
 
 ```powershell
