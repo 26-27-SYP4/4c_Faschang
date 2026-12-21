@@ -37,7 +37,9 @@ Wenn „Die API ist nicht erreichbar“ erscheint, prüfen, ob Terminal 1 noch l
 ### Build und Test
 
 ```powershell
-dotnet build backend/Faschang.sln
+dotnet restore backend/Faschang.sln
+dotnet build backend/Faschang.sln --configuration Release --no-restore
+dotnet test backend/Faschang.sln --configuration Release --no-build
 cd frontend
 npm ci
 npm run build
@@ -50,7 +52,9 @@ Bei jedem Pull Request gegen `main` und nach jedem Push auf `main` startet GitHu
 
 Das Ergebnis steht im Pull Request unter **Checks** und im Repository unter **Actions**. Ein grüner Haken bedeutet, dass alle Schritte erfolgreich waren. Bei einem roten Kreuz den fehlgeschlagenen Job (**Backend** oder **Frontend**) öffnen und den ersten roten Schritt aufklappen. Dort steht die Fehlermeldung. Nach einer Korrektur und einem neuen Push läuft der Workflow erneut.
 
-Für das Backend gibt es noch kein Testprojekt; der Backend-Testschritt wird relevant, sobald eines zur Solution hinzugefügt wird. Der vorhandene Angular-Test prüft, ob die Antwort der API auf der Startseite angezeigt wird.
+Das [Backend-Testprojekt](backend/Faschang.Tests/) startet die API im Testprozess. Dafür muss kein separater Server laufen. Der [Healthcheck-Test](backend/Faschang.Tests/HelloTests.cs) prüft bei `GET /api/hello` den Status 200, den JSON-Inhaltstyp und die Nachricht `Hello World 1`. Der Angular-Test prüft die Anzeige auf der Startseite.
+
+Im Job **Backend** zeigt `dotnet test` die Testergebnisse an. Ein fehlgeschlagener Test stoppt den Job. Zusätzlich wertet GitHub Actions die TRX-Ergebnisdateien aus und verlangt mindestens einen bestandenen Test. Fehlende Berichte, null gefundene oder ausschließlich übersprungene Tests lassen den Job ebenfalls fehlschlagen.
 
 ### Gemeinsame Testversion auf Railway
 

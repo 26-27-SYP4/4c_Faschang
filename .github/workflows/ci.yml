@@ -20,7 +20,21 @@ jobs:
           global-json-file: global.json
       - run: dotnet restore backend/Faschang.sln
       - run: dotnet build backend/Faschang.sln --configuration Release --no-restore
-      - run: dotnet test backend/Faschang.sln --configuration Release --no-build
+      - run: dotnet test backend/Faschang.sln --configuration Release --no-build --logger trx --results-directory "${{ runner.temp }}/backend-tests"
+      - name: Mindestens einen bestandenen Backend-Test nachweisen
+        working-directory: ${{ runner.temp }}
+        shell: python
+        run: |
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          passed = 0
+          for report in Path("backend-tests").glob("*.trx"):
+              counters = ElementTree.parse(report).find("./{*}ResultSummary/{*}Counters")
+              passed += int(counters.attrib["passed"])
+          if passed == 0:
+              raise SystemExit("Kein bestandener Backend-Test nachgewiesen.")
+          print(f"Bestandene Backend-Tests: {passed}")
 
   frontend:
     name: Frontend
