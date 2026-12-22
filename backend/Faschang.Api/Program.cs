@@ -6,7 +6,7 @@ using Faschang.Api.Compatibility.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
-if (bool.TryParse(builder.Configuration["DemoCatalog:Enabled"], out var enabled) && enabled)
+if (bool.TryParse(builder.Configuration["DemoCatalog:Enabled"], out var demoEnabled) && demoEnabled)
 {
     builder.Services.AddSingleton<ICatalogSource, DemoCatalogSource>();
     builder.Services.AddSingleton(services => new CompatibilityRuleSet(

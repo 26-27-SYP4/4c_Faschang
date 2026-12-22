@@ -8,7 +8,7 @@ public sealed class CompatibilityRuleSet
 {
     public CompatibilityRuleSet(ICatalogSource catalog, IEnumerable<ExclusionRule> rules)
     {
-        var activeOptionCategories = catalog.Categories
+        var categoryByOptionId = catalog.Categories
             .SelectMany(category => category.Options
                 .Where(option => option.Status == OptionStatus.Active)
                 .Select(option => (OptionId: option.Id, CategoryId: category.Id)))
@@ -24,9 +24,9 @@ public sealed class CompatibilityRuleSet
                 throw new InvalidOperationException($"Ungültige oder doppelte Regel-ID '{rule.Id}'.");
             }
 
-            if (!activeOptionCategories.TryGetValue(rule.FirstOptionId, out var firstCategory) ||
-                !activeOptionCategories.TryGetValue(rule.SecondOptionId, out var secondCategory) ||
-                firstCategory == secondCategory)
+            if (!categoryByOptionId.TryGetValue(rule.FirstOptionId, out var firstCategoryId) ||
+                !categoryByOptionId.TryGetValue(rule.SecondOptionId, out var secondCategoryId) ||
+                firstCategoryId == secondCategoryId)
             {
                 throw new InvalidOperationException(
                     $"Regel '{rule.Id}' muss zwei aktive Optionen aus unterschiedlichen Kategorien " +
