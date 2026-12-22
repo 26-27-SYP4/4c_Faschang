@@ -48,6 +48,8 @@ Frage vor dem Hinzufügen oder Aktualisieren von Paketen nach Zustimmung und beg
 
 ## 7. Codequalität
 
+Lies vor jeder Implementierung und jedem Code-Review die [Coding Standards](Dokumente/Coding-Standards.md). Wende sie auf neue und geänderte Dateien an und prüfe im Review auch die Zuordnung der Tests.
+
 Folge den vorhandenen Namens- und Formatierungskonventionen. Verwende verständliche Namen und kleine Funktionen mit klarer Aufgabe. Erkläre an komplexen Stellen auf Deutsch, warum eine Lösung nötig ist. Vermeide doppelte Logik und sachfremde Umbauten.
 
 ## 8. Zusammenarbeit und Schnittstellen
