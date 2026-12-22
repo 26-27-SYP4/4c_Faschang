@@ -9,7 +9,7 @@ namespace Faschang.Tests;
 public class HelloTests
 {
     [Fact]
-    public async Task GetHelloReturnsExpectedJson()
+    public async Task ReturnHelloJsonAsync()
     {
         await using var factory = new WebApplicationFactory<Program>();
         using var client = factory.CreateClient(new() { AllowAutoRedirect = false });

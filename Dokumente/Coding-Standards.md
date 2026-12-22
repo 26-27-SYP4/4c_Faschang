@@ -41,6 +41,11 @@ Komponenten beziehen Fachdaten über Services. Verbindliche Regeln zu Berechtigu
 
 Schreibe Code und Dateinamen auf Englisch, Oberfläche, Dokumentation und erklärende Kommentare auf Deutsch. Kommentiere an komplexen Stellen den Grund für die Entscheidung. Verwende kurze Funktionen mit einer klaren Aufgabe.
 
+- **Bezeichner** sollen kurz und sprechend sein. Verzichte auf lange Erklärungen und Bedingungen im Namen, wenn sie sich aus dem Code oder dem Testfall ergeben.
+- **Methoden** können mit einem Verb in der Grundform beginnen, wenn es den Zweck verständlich macht, etwa `LoadRules` oder `ValidateSelection`. Methoden mit einem booleschen Ergebnis können eine Frage ausdrücken, etwa `IsOptionActive`.
+- **Variablen** benennen den Wert und seine fachliche Rolle. Verwende etwa `selectedOptionIds` für die gewählten IDs und `rules` für eine Sammlung von Regeln. Boolesche Werte lesen sich als Aussage, etwa `hasConflicts`. Gib die Einheit an, wenn sie für die Interpretation wichtig ist, etwa `timeoutSeconds`.
+- **Testmethoden** benennen den geprüften Fall knapp, etwa `LoadDemoRules` oder `RejectInvalidReferences`. Die konkreten Eingaben, Bedingungen und Erwartungen stehen im Testcode.
+
 | Bereich | Konvention | Beispiele |
 | --- | --- | --- |
 | C# | PascalCase für Typen, Methoden und Eigenschaften. Interfaces mit `I`, asynchrone Methoden mit `Async`. Lokale Variablen und Parameter in camelCase. | `ICatalogSource`, `GetCatalogAsync`, `selectedIds` |

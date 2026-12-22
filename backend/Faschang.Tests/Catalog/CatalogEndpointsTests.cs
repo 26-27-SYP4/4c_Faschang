@@ -27,7 +27,7 @@ public class CatalogEndpointsTests
     }
 
     [Fact]
-    public async Task GetCatalogReturnsOrderedCategoriesAndOnlyActiveOptionsAsync()
+    public async Task ReturnActiveOptionsAsync()
     {
         using var factory = CreateFactory(true);
         var categories = await GetCategoriesAsync(factory);
@@ -56,28 +56,28 @@ public class CatalogEndpointsTests
     }
 
     [Fact]
-    public async Task GetCatalogKeepsRoofWhenBothOptionsAreDisabledAsync()
+    public async Task KeepEmptyCategoryAsync()
     {
         using var factory = CreateFactory(true);
         var source = factory.Services.GetRequiredService<ICatalogSource>();
-        var categories = source.Categories.Select(category => category.Id == "roof"
+        var categoriesWithoutActiveRoof = source.Categories.Select(category => category.Id == "roof"
             ? category with
             {
                 Options = [.. category.Options.Select(option => option with { Status = OptionStatus.Disabled })]
             }
             : category);
-        using var modified = factory.WithWebHostBuilder(builder =>
+        using var testFactory = factory.WithWebHostBuilder(builder =>
             builder.ConfigureServices(services =>
-                services.AddSingleton<ICatalogSource>(new TestSource([.. categories]))));
+                services.AddSingleton<ICatalogSource>(new TestCatalogSource([.. categoriesWithoutActiveRoof]))));
 
-        var result = await GetCategoriesAsync(modified);
+        var categories = await GetCategoriesAsync(testFactory);
 
-        Assert.Equal(4, result.Length);
-        AssertCategory(result[2], "roof", "Dach", true);
+        Assert.Equal(4, categories.Length);
+        AssertCategory(categories[2], "roof", "Dach", true);
     }
 
     [Fact]
-    public async Task GetCatalogWithoutSourceReturnsServiceUnavailableAsync()
+    public async Task Return503WithoutCatalogAsync()
     {
         using var factory = CreateFactory(false);
         using var client = factory.CreateClient();
@@ -91,7 +91,7 @@ public class CatalogEndpointsTests
     }
 
     [Fact]
-    public async Task OpenApiDescribesCatalogResponsesWithoutSourceAsync()
+    public async Task DescribeCatalogResponsesAsync()
     {
         using var factory = CreateFactory(false);
         using var client = factory.CreateClient();
@@ -104,5 +104,5 @@ public class CatalogEndpointsTests
         Assert.True(responses.GetProperty("503").GetProperty("content").TryGetProperty("application/problem+json", out _));
     }
 
-    private record TestSource(ImmutableArray<CatalogCategory> Categories) : ICatalogSource;
+    private record TestCatalogSource(ImmutableArray<CatalogCategory> Categories) : ICatalogSource;
 }

@@ -11,7 +11,7 @@ namespace Faschang.Tests.Compatibility;
 public class CompatibilityRuleSetTests
 {
     [Fact]
-    public void DemoLoadsBothDocumentedExclusionsAgainstTheCatalog()
+    public void LoadDemoRules()
     {
         using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             builder.UseSetting("DemoCatalog:Enabled", "true"));
@@ -24,7 +24,7 @@ public class CompatibilityRuleSetTests
     }
 
     [Fact]
-    public void DemoRulesRequireExplicitActivation()
+    public void RequireDemoActivation()
     {
         using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             builder.UseSetting("DemoCatalog:Enabled", "false"));
@@ -39,7 +39,7 @@ public class CompatibilityRuleSetTests
     [InlineData("S3", "D2")]
     [InlineData("B1", "B1")]
     [InlineData("B1", "B2")]
-    public void RejectsInvalidReferencesWhenLoading(string firstOptionId, string secondOptionId)
+    public void RejectInvalidReferences(string firstOptionId, string secondOptionId)
     {
         var exception = Assert.Throws<InvalidOperationException>(() =>
             new CompatibilityRuleSet(new TestCatalogSource(), [new("R1", firstOptionId, secondOptionId)]));
@@ -49,7 +49,7 @@ public class CompatibilityRuleSetTests
     }
 
     [Fact]
-    public void RejectsDuplicateRuleIds()
+    public void RejectDuplicateRuleIds()
     {
         var exception = Assert.Throws<InvalidOperationException>(() =>
             new CompatibilityRuleSet(new TestCatalogSource(),
@@ -59,7 +59,7 @@ public class CompatibilityRuleSetTests
     }
 
     [Fact]
-    public void LoadsAnEmptyRuleSet()
+    public void LoadEmptyRuleSet()
     {
         var ruleSet = new CompatibilityRuleSet(new TestCatalogSource(), []);
 

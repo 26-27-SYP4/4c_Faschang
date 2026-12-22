@@ -15,7 +15,7 @@ public class DemoCatalogTests
     [InlineData(null)]
     [InlineData("false")]
     [InlineData("invalid")]
-    public void DemoRequiresExplicitActivation(string? enabled)
+    public void RequireDemoActivation(string? enabled)
     {
         using var factory = CreateFactory(enabled);
 
@@ -23,7 +23,7 @@ public class DemoCatalogTests
     }
 
     [Fact]
-    public void CategoriesHaveExpectedOrderNamesAndRequirements()
+    public void MatchDemoCategories()
     {
         using var factory = CreateFactory("true");
         var catalog = factory.Services.GetRequiredService<ICatalogSource>();
@@ -39,12 +39,12 @@ public class DemoCatalogTests
     }
 
     [Fact]
-    public void OptionIdsAreGloballyUniqueAndBelongToTheirCategory()
+    public void MatchUniqueDemoOptions()
     {
         using var factory = CreateFactory("true");
         var catalog = factory.Services.GetRequiredService<ICatalogSource>();
         var options = catalog.Categories.SelectMany(category =>
-            category.Options.Select(option => (Category: category.Id, Option: option))).ToArray();
+            category.Options.Select(option => (CategoryId: category.Id, Option: option))).ToArray();
 
         Assert.Distinct(options.Select(item => item.Option.Id));
         (string, string, string, OptionStatus)[] expected =
@@ -60,6 +60,6 @@ public class DemoCatalogTests
             ("extras", "Z1", "Zubehör A", OptionStatus.Active)
         ];
         Assert.Equal(expected, options.Select(item =>
-            (item.Category, item.Option.Id, item.Option.Name, item.Option.Status)));
+            (item.CategoryId, item.Option.Id, item.Option.Name, item.Option.Status)));
     }
 }
