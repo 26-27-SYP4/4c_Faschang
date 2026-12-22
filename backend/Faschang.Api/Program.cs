@@ -1,5 +1,7 @@
 using Faschang.Api.Catalog;
 using Faschang.Api.Catalog.Endpoints;
+using Faschang.Api.Compatibility.Data;
+using Faschang.Api.Compatibility.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
@@ -7,6 +9,9 @@ builder.Services.AddOpenApi();
 if (bool.TryParse(builder.Configuration["DemoCatalog:Enabled"], out var enabled) && enabled)
 {
     builder.Services.AddSingleton<ICatalogSource, DemoCatalogSource>();
+    builder.Services.AddSingleton(services => new CompatibilityRuleSet(
+        services.GetRequiredService<ICatalogSource>(),
+        DemoCompatibilityRules.Rules));
 }
 
 var app = builder.Build();
