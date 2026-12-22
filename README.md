@@ -38,7 +38,13 @@ Wenn „Die API ist nicht erreichbar“ erscheint, prüfen, ob Terminal 1 noch l
 
 Für [S2-01](Dokumente/Sprint-2.md#s2-01) vor dem Backendstart lokal oder in der Railway-Testumgebung die Umgebungsvariable `DemoCatalog__Enabled=true` setzen. Zum Abschalten die Variable entfernen oder auf `false` setzen und das Backend neu starten. Bei fehlendem oder ungültigem Wert bleibt die Demo aus.
 
-Die [Katalogquelle](backend/Faschang.Api/Catalog/ICatalogSource.cs) liefert den [Testbestand](Dokumente/Sprint-2.md#gemeinsame-testdaten) im Speicher. `CatalogCategory.Required` ist der boolesche Pflichtwert für F-01.3 (TECH-02, Schritt 4). Die Quelle enthält auch inaktive Optionen für die Auswahlprüfung. Der öffentliche Abruf mit Filterung folgt in S2-02. Die [Katalogtests](backend/Faschang.Tests/DemoCatalogTests.cs) aktivieren die Demo selbst.
+Die [Katalogquelle](backend/Faschang.Api/Catalog/ICatalogSource.cs) liefert den [Testbestand](Dokumente/Sprint-2.md#gemeinsame-testdaten) im Speicher. `CatalogCategory.Required` ist der boolesche Pflichtwert für F-01.3 (TECH-02, Schritt 4). Die Quelle enthält auch inaktive Optionen für die Auswahlprüfung. Die [Katalogtests](backend/Faschang.Tests/DemoCatalogTests.cs) aktivieren die Demo selbst.
+
+### Katalog abrufen
+
+Für [S2-02](Dokumente/Sprint-2.md#s2-02) bei laufendem Backend [GET /api/catalog](http://localhost:5000/api/catalog) ohne Anmeldung öffnen. Mit aktivierter Demo liefert HTTP 200 alle vier Kategorien in Sprintreihenfolge und sieben aktive Optionen. B3 und S3 bleiben intern. Eine Kategorie ohne aktive Optionen behält ihre Position und enthält `"options":[]`.
+
+Ohne registrierte Quelle liefert die API HTTP 503 mit einer Fehlerbeschreibung. Die [Integrationstests](backend/Faschang.Tests/Catalog/CatalogEndpointsTests.cs) prüfen beide Antworten, die leere Dachkategorie und die OpenAPI-Beschreibung gemäß [API-Vertrag](Dokumente/Solution-Design.md#sprint-2-api).
 
 ### Build und Test
 
