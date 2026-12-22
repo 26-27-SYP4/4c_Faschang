@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Collections.Immutable;
 using Faschang.Api.Catalog;
 using Faschang.Api.Compatibility.Models;
@@ -8,11 +9,11 @@ public sealed class CompatibilityRuleSet
 {
     public CompatibilityRuleSet(ICatalogSource catalog, IEnumerable<ExclusionRule> rules)
     {
-        var categoryByOptionId = catalog.Categories
+        CategoryByOptionId = catalog.Categories
             .SelectMany(category => category.Options
                 .Where(option => option.Status == OptionStatus.Active)
                 .Select(option => (OptionId: option.Id, CategoryId: category.Id)))
-            .ToDictionary(option => option.OptionId, option => option.CategoryId, StringComparer.Ordinal);
+            .ToFrozenDictionary(option => option.OptionId, option => option.CategoryId, StringComparer.Ordinal);
 
         var ruleIds = new HashSet<string>(StringComparer.Ordinal);
         Rules = rules.ToImmutableArray();
@@ -24,8 +25,8 @@ public sealed class CompatibilityRuleSet
                 throw new InvalidOperationException($"Ungültige oder doppelte Regel-ID '{rule.Id}'.");
             }
 
-            if (!categoryByOptionId.TryGetValue(rule.FirstOptionId, out var firstCategoryId) ||
-                !categoryByOptionId.TryGetValue(rule.SecondOptionId, out var secondCategoryId) ||
+            if (!CategoryByOptionId.TryGetValue(rule.FirstOptionId, out var firstCategoryId) ||
+                !CategoryByOptionId.TryGetValue(rule.SecondOptionId, out var secondCategoryId) ||
                 firstCategoryId == secondCategoryId)
             {
                 throw new InvalidOperationException(
@@ -36,4 +37,5 @@ public sealed class CompatibilityRuleSet
     }
 
     public ImmutableArray<ExclusionRule> Rules { get; }
+    internal FrozenDictionary<string, string> CategoryByOptionId { get; }
 }

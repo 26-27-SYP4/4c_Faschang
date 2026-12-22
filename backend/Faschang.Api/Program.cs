@@ -12,6 +12,7 @@ if (bool.TryParse(builder.Configuration["DemoCatalog:Enabled"], out var demoEnab
     builder.Services.AddSingleton(services => new CompatibilityRuleSet(
         services.GetRequiredService<ICatalogSource>(),
         DemoCompatibilityRules.Rules));
+    builder.Services.AddSingleton<CompatibilityValidator>();
 }
 
 var app = builder.Build();
