@@ -1,7 +1,9 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #242424;
-  background: #f7f7f4;
+  color: #173a32;
+  background: #fcfbf8;
+  --line: #dfdfd6;
+  --header-height: 5.25rem;
 }
 
 body {

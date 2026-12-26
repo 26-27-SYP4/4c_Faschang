@@ -1,0 +1,150 @@
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(24rem, 2fr);
+}
+.scene {
+  position: sticky;
+  top: 0;
+  height: clamp(36rem, calc(100svh - var(--header-height)), 76vw);
+  color: #11372e;
+  background: #e2ebee;
+}
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 52%;
+}
+.intro {
+  position: absolute;
+  top: 7%;
+  left: 6%;
+}
+.intro p {
+  margin: 0 0 0.8rem;
+  font-size: clamp(0.65rem, 0.86vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+h1,
+h2 {
+  font:
+    normal clamp(2rem, 3.55vw, 4.7rem)/1.07 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.scene span {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 6%;
+  background: #fffdf6e8;
+  font-size: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 2rem;
+}
+.catalog {
+  padding: clamp(1.5rem, 3vw, 4rem);
+  overflow-wrap: anywhere;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.heading span {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: #546359;
+}
+h2 {
+  font-size: clamp(1.8rem, 2.4vw, 2.65rem);
+}
+.catalog > .heading {
+  margin-bottom: 1.65rem;
+}
+section {
+  border-top: 1px solid var(--line);
+  padding: clamp(1.2rem, 2.8vh, 2rem) 0;
+}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+}
+h3 {
+  font-weight: 620;
+  font-size: 1.15rem;
+  margin: 0;
+}
+.requirement {
+  background: #e8ede6;
+  padding: 0.3rem 0.65rem;
+  border-radius: 1rem;
+}
+section p {
+  color: #646964;
+}
+button {
+  background: #173a32;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+button:hover {
+  background: #316148;
+}
+@media (max-width: 60rem) {
+  main {
+    display: block;
+  }
+  .scene {
+    position: relative;
+    height: 75vw;
+  }
+  h1 {
+    font-size: 5.7vw;
+  }
+  .intro p {
+    font-size: 1.45vw;
+    margin-bottom: 0.5rem;
+  }
+  img {
+    object-position: center 45%;
+  }
+  .catalog {
+    padding: 1.5rem 5%;
+  }
+}
+@media (max-width: 34rem) {
+  .scene {
+    height: 95vw;
+  }
+  h1 {
+    font-size: 6.4vw;
+  }
+  .intro p {
+    font-size: 2vw;
+  }
+  .scene span {
+    bottom: 0.75rem;
+    font-size: 0.65rem;
+  }
+  .heading {
+    gap: 0.4rem;
+  }
+  h3 {
+    font-size: 1rem;
+  }
+  .heading span {
+    font-size: 0.76rem;
+  }
+}
