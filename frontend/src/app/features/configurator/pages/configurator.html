@@ -1,0 +1,32 @@
+<main>
+  <div class="banner">
+    <p>Holzbackofen-Konfigurator</p>
+    <h1>Ihr Holzbackofen</h1>
+  </div>
+  <h2>Kategorien</h2>
+  @let state = catalog();
+  @if (state === 'loading') {
+    <p role="status">Katalog wird geladen …</p>
+  } @else if (state === 'error') {
+    <div class="error">
+      <p role="alert">Der Katalog konnte nicht geladen werden.</p>
+      <button type="button" (click)="loadCatalog()">Erneut versuchen</button>
+    </div>
+  } @else {
+    <div class="categories">
+      @for (category of state.categories; track category.id) {
+        <section>
+          <span aria-hidden="true">{{ $index + 1 | number: '2.0-0' }}</span>
+          <h3>{{ category.name }}</h3>
+          @if (category.options.length) {
+            <app-option-list [options]="category.options" />
+          } @else {
+            <p>Keine Optionen verfügbar</p>
+          }
+        </section>
+      } @empty {
+        <p role="status">Derzeit sind keine Kategorien verfügbar.</p>
+      }
+    </div>
+  }
+</main>

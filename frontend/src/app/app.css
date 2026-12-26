@@ -1,18 +1,28 @@
-.page {
-  max-width: 46rem;
-  margin: 4rem auto;
-  padding: 0 1.5rem;
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 0;
+  font:
+    bold 1.65rem Georgia,
+    serif;
 }
 
-.status {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  border: 1px solid #d5d5ce;
-  border-radius: 0.75rem;
-  background: white;
+svg {
+  color: #b74921;
 }
 
-.status p {
-  font-size: 1.25rem;
-  font-weight: 600;
+.origin {
+  margin-left: auto;
+  font:
+    500 0.9rem system-ui,
+    sans-serif;
+}
+
+@media (max-width: 32rem) {
+  .origin {
+    max-width: 8rem;
+    font-size: 0.8rem;
+    text-align: right;
+  }
 }

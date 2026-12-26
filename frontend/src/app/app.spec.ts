@@ -1,30 +1,24 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
 
 describe('App', () => {
-  let http: HttpTestingController;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
+  it('loads the catalog once on the home page', async () => {
+    TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
-    })
-      .compileComponents();
-    http = TestBed.inject(HttpTestingController);
-  });
-
-  afterEach(() => http.verify());
-
-  it('shows the response from the API', () => {
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+    });
     const fixture = TestBed.createComponent(App);
+    const http = TestBed.inject(HttpTestingController);
+    await TestBed.inject(Router).navigateByUrl('/');
+    fixture.detectChanges();
+    http.expectOne({ method: 'GET', url: '/api/catalog' }).flush({ categories: [] });
     fixture.detectChanges();
 
-    http.expectOne('/api/hello').flush({ message: 'Hello World 1' });
-    fixture.detectChanges();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.status p')?.textContent).toContain('Hello World 1');
+    expect(fixture.nativeElement.textContent).toContain('Derzeit sind keine Kategorien verfügbar');
+    http.verify();
   });
 });

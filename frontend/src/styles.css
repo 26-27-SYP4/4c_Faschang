@@ -1,9 +1,11 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #242424;
-  background: #f7f7f4;
+  color: #203d34;
+  background: #faf8f3;
 }
 
 body {
-  margin: 0;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 5vw, 4rem) 3rem;
 }

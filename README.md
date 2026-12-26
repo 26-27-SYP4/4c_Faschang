@@ -1,8 +1,8 @@
 # 4c_Faschang
 
-## Hello World 1 lokal starten
+## Holzbackofen-Konfigurator lokal starten
 
-Diese erste Version prüft die Verbindung zwischen Angular und ASP.NET Core. Die Datenbank wird dafür noch nicht benötigt.
+Die Startseite lädt die Kategorien über die ASP.NET-Core-API. Für den Demokatalog wird keine Datenbank benötigt.
 
 ### Voraussetzungen
 
@@ -17,7 +17,7 @@ Das Repository klonen und im Projektverzeichnis zwei Terminals öffnen:
 **Terminal 1 – Backend:**
 
 ```powershell
-dotnet run --project backend/Faschang.Api --environment Development --urls http://localhost:5000
+dotnet run --project backend/Faschang.Api --environment Development --urls http://localhost:5000 --DemoCatalog:Enabled=true
 ```
 
 **Terminal 2 – Frontend:**
@@ -28,15 +28,15 @@ npm ci
 npm start
 ```
 
-Anschließend `http://localhost:4200` im Browser öffnen. Die Seite soll unter „Antwort vom Backend“ **Hello World 1** anzeigen. Das Angular-Frontend leitet Anfragen unter `/api` während der lokalen Entwicklung an `http://localhost:5000` weiter.
+Anschließend `http://localhost:4200` im Browser öffnen. Grundkorpus, Seitenwände, Dach und Zubehör erscheinen in dieser Reihenfolge. Das Angular-Frontend leitet Anfragen unter `/api` während der lokalen Entwicklung an `http://localhost:5000` weiter.
 
-Die Backend-Solution liegt unter `backend/Faschang.sln`. Unter `http://localhost:5000/swagger` könnt ihr den API-Endpunkt im Browser ausprobieren. Die maschinenlesbare OpenAPI-Beschreibung liegt unter `http://localhost:5000/openapi/v1.json`. Beide Seiten sind nur in der lokalen Entwicklungsumgebung aktiviert. Der Angular-Aufruf ist momentan noch direkt eingebaut; ein daraus generierter Angular-Client ist der nächste Schritt.
+Die Backend-Solution liegt unter `backend/Faschang.sln`. Unter `http://localhost:5000/swagger` könnt ihr die API ausprobieren. Die maschinenlesbare OpenAPI-Beschreibung liegt unter `http://localhost:5000/openapi/v1.json`. Beide Seiten sind nur in der lokalen Entwicklungsumgebung aktiviert.
 
-Wenn „Die API ist nicht erreichbar“ erscheint, prüfen, ob Terminal 1 noch läuft und Port 5000 verwendet. Zum Beenden in beiden Terminals `Strg+C` drücken.
+Bei „Der Katalog konnte nicht geladen werden“ prüfen, ob das Backend mit aktivierter Demo auf Port 5000 läuft. Dann „Erneut versuchen“ wählen. Zum Beenden in beiden Terminals `Strg+C` drücken.
 
 ### Demokatalog für Sprint 2
 
-Für [S2-01](Dokumente/Sprint-2.md#s2-01) vor dem Backendstart lokal oder in der Railway-Testumgebung die Umgebungsvariable `DemoCatalog__Enabled=true` setzen. Zum Abschalten die Variable entfernen oder auf `false` setzen und das Backend neu starten. Bei fehlendem oder ungültigem Wert bleibt die Demo aus.
+Für [S2-01](Dokumente/Sprint-2.md#s2-01) aktiviert der Startbefehl oben die Demo mit `--DemoCatalog:Enabled=true`. Alternativ lässt sich vor dem Backendstart lokal oder in der Railway-Testumgebung die Umgebungsvariable `DemoCatalog__Enabled=true` setzen. Zum Abschalten den Startparameter und die Variable entfernen und das Backend neu starten. Bei fehlendem oder ungültigem Wert bleibt die Demo aus.
 
 Die [Katalogquelle](backend/Faschang.Api/Catalog/ICatalogSource.cs) liefert den [Testbestand](Dokumente/Sprint-2.md#gemeinsame-testdaten) im Speicher. `CatalogCategory.Required` ist der boolesche Pflichtwert für F-01.3 (TECH-02, Schritt 4). Die Quelle enthält auch inaktive Optionen für die Auswahlprüfung. Die [Katalogtests](backend/Faschang.Tests/DemoCatalogTests.cs) aktivieren die Demo selbst.
 
@@ -45,6 +45,12 @@ Die [Katalogquelle](backend/Faschang.Api/Catalog/ICatalogSource.cs) liefert den 
 Für [S2-02](Dokumente/Sprint-2.md#s2-02) bei laufendem Backend [GET /api/catalog](http://localhost:5000/api/catalog) ohne Anmeldung öffnen. Mit aktivierter Demo liefert HTTP 200 alle vier Kategorien in Sprintreihenfolge und sieben aktive Optionen. B3 und S3 bleiben intern. Eine Kategorie ohne aktive Optionen behält ihre Position und enthält `"options":[]`.
 
 Ohne registrierte Quelle liefert die API HTTP 503 mit einer Fehlerbeschreibung. Die [Integrationstests](backend/Faschang.Tests/Catalog/CatalogEndpointsTests.cs) prüfen beide Antworten, die leere Dachkategorie und die OpenAPI-Beschreibung gemäß [API-Vertrag](Dokumente/Solution-Design.md#sprint-2-api).
+
+### Kategorien anzeigen
+
+Für [S2-03](Dokumente/Sprint-2.md#s2-03) ruft die Startseite über den [CatalogService](frontend/src/app/features/configurator/services/catalog-service.ts) einmal `GET /api/catalog` auf. Ein erneuter Versuch nach einem Fehler löst genau einen weiteren Abruf aus. Leere Kategorien bleiben mit dem Hinweis „Keine Optionen verfügbar“ sichtbar.
+
+Bis zur Einbindung von [#45](https://github.com/26-27-SYP4/4c_Faschang/issues/45) zeigt eine Übergangskomponente die Optionsnamen an. Die [Konfiguratorseite](frontend/src/app/features/configurator/pages/configurator.html) übergibt je Kategorie `category.options` als Input `options` an `app-option-list`. Die Liste braucht keinen eigenen HTTP-Aufruf. Die Auswahl folgt in S2-04.
 
 ### Build und Test
 
@@ -70,7 +76,7 @@ Im Job **Backend** zeigt `dotnet test` die Testergebnisse an. Ein fehlgeschlagen
 
 ### Gemeinsame Testversion auf Railway
 
-Der `Dockerfile` im Repository-Hauptordner baut Angular und ASP.NET Core zu einem Webdienst. Die fertige App liefert die Oberfläche unter `/` und die API unter `/api` aus. Der Container hört auf dem von Railway vorgegebenen `PORT`. Eine Datenbank wird für Hello World noch nicht benötigt.
+Der `Dockerfile` im Repository-Hauptordner baut Angular und ASP.NET Core zu einem Webdienst. Die fertige App liefert die Oberfläche unter `/` und die API unter `/api` aus. Der Container hört auf dem von Railway vorgegebenen `PORT`. Für die Sprint-Demo die Variable `DemoCatalog__Enabled=true` explizit setzen.
 
 Für die Einrichtung ein Railway-Projekt im vereinbarten Testkonto erstellen und das Repository `26-27-SYP4/4c_Faschang` als GitHub-Quelle verbinden. Den Webdienst mit Branch `main` und dem Dockerfile im Repository-Hauptordner betreiben. In den Service-Einstellungen **Wait for CI** einschalten, damit ein neuer Stand erst nach erfolgreichen GitHub-Actions-Prüfungen bereitgestellt wird. Als Healthcheck-Pfad `/api/hello` verwenden und eine Railway-Domain erzeugen.
 
