@@ -1,28 +1,82 @@
-header {
+header,
+ol,
+li {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 1.5rem 0;
+}
+header {
+  box-sizing: border-box;
+  min-height: var(--header-height);
+  padding: 1rem 3.2vw;
+  border-bottom: 1px solid var(--line);
+  gap: 0.75rem;
+}
+.brand {
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
   font:
-    bold 1.65rem Georgia,
+    bold 1.5rem Georgia,
     serif;
 }
-
-svg {
-  color: #b74921;
-}
-
-.origin {
-  margin-left: auto;
+small {
+  display: block;
   font:
-    500 0.9rem system-ui,
+    550 0.55rem system-ui,
     sans-serif;
+  letter-spacing: 0.115em;
 }
-
-@media (max-width: 32rem) {
-  .origin {
-    max-width: 8rem;
-    font-size: 0.8rem;
-    text-align: right;
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  gap: clamp(1rem, 3vw, 4rem);
+  counter-reset: step;
+  font-size: 0.85rem;
+  color: #646964;
+}
+li {
+  gap: 0.55rem;
+  counter-increment: step;
+}
+li::before {
+  content: counter(step);
+  border: 1px solid #cccfc9;
+  width: 1.9rem;
+  line-height: 1.9rem;
+  text-align: center;
+  border-radius: 50%;
+}
+[aria-current] {
+  color: #173a32;
+  font-weight: 650;
+}
+[aria-current]::before {
+  background: #173a32;
+  border-color: #173a32;
+  color: white;
+}
+@media (max-width: 60rem) {
+  ol {
+    margin: 0 0 0 auto;
+  }
+  li:not([aria-current]) {
+    display: none;
+  }
+}
+@media (max-width: 26rem) {
+  header {
+    gap: 0.35rem;
+  }
+  .brand {
+    font-size: 1.1rem;
+  }
+  small {
+    font-size: 0.42rem;
+  }
+  ol {
+    font-size: 0.75rem;
+  }
+  li::before {
+    display: none;
   }
 }

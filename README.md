@@ -48,6 +48,8 @@ Ohne registrierte Quelle liefert die API HTTP 503 mit einer Fehlerbeschreibung. 
 
 ### Kategorien anzeigen
 
+Die Aufteilung orientiert sich am [visuellen Entwurf](Dokumente/Visueller%20Entwurf.md). Das KI-generierte Ofenbild ist eine statische Beispielabbildung. Die Schrittanzeige zeigt den geplanten Ablauf. Pflichtstatus und Anzahl der Optionen stammen aus dem geladenen Katalog.
+
 Für [S2-03](Dokumente/Sprint-2.md#s2-03) ruft die Startseite über den [CatalogService](frontend/src/app/features/configurator/services/catalog-service.ts) einmal `GET /api/catalog` auf. Ein erneuter Versuch nach einem Fehler löst genau einen weiteren Abruf aus. Leere Kategorien bleiben mit dem Hinweis „Keine Optionen verfügbar“ sichtbar.
 
 Bis zur Einbindung von [#45](https://github.com/26-27-SYP4/4c_Faschang/issues/45) zeigt eine Übergangskomponente die Optionsnamen an. Die [Konfiguratorseite](frontend/src/app/features/configurator/pages/configurator.html) übergibt je Kategorie `category.options` als Input `options` an `app-option-list`. Die Liste braucht keinen eigenen HTTP-Aufruf. Die Auswahl folgt in S2-04.

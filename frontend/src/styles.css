@@ -1,11 +1,11 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #203d34;
-  background: #faf8f3;
+  color: #173a32;
+  background: #fcfbf8;
+  --line: #dfdfd6;
+  --header-height: 5.25rem;
 }
 
 body {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 5vw, 4rem) 3rem;
+  margin: 0;
 }

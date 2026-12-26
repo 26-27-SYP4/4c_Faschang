@@ -61,8 +61,12 @@ describe('Configurator', () => {
 
     const sections = fixture.debugElement.queryAll(By.css('section'));
     expect(sections).toHaveLength(4);
+    expect(page.textContent).toContain('7 Optionen');
     sections.forEach((section, index) => {
       expect(section.nativeElement.querySelector('h3').textContent).toBe(categories[index].name);
+      expect(section.nativeElement.textContent).toContain(
+        categories[index].required ? 'Pflicht' : 'Optional',
+      );
       const list = section.query(By.css('app-option-list'));
       expect(list.componentInstance.options()).toEqual(categories[index].options);
       for (const option of categories[index].options) {
@@ -80,6 +84,7 @@ describe('Configurator', () => {
     fixture.detectChanges();
 
     const roof = page.querySelectorAll('section')[2];
+    expect(page.textContent).toContain('5 Optionen');
     expect(roof.textContent).toContain('Dach');
     expect(roof.textContent).toContain('Keine Optionen verfügbar');
     expect(roof.querySelector('app-option-list, button, input, select, a, [tabindex]')).toBeNull();

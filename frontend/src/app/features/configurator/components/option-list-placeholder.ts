@@ -14,12 +14,16 @@ import { CatalogOption } from '../models/catalog';
   styles: `
     ul {
       padding: 0;
-      margin: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
       list-style: none;
     }
     li {
-      padding: 0.8rem 0;
-      border-top: 1px solid #e6e5dc;
+      padding: 0.85rem 1rem;
+      background: #f1efe9;
+      border-radius: 0.5rem;
     }
   `,
 })
