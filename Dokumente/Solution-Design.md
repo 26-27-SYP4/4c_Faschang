@@ -248,6 +248,8 @@ HTTP 200 bedeutet, dass die Prüfung ausgeführt wurde. Die Reihenfolge der Konf
 - HTTP 400 bei fehlender oder fehlerhafter Liste, doppelten, unbekannten oder nicht aktiven IDs sowie mehreren Optionen derselben Demo-Kategorie. Beispiel einer Fehlerantwort im ProblemDetails-Format: `{"status":400,"title":"Ungültige Auswahl"}`.
 - Wenn keine Katalogquelle verfügbar ist, antworten beide Endpunkte mit HTTP 503. Fehler und ausstehende Antworten gelten nie als bestandene Prüfung. Der Browser behält die Auswahl und wertet nur die Antwort des jüngsten Prüfaufrufs zum aktuellen Stand aus.
 
+Im Backend prüft `CompatibilityValidator.TryValidate` den Auswahlstand gegen den Katalogstand, mit dem der Regelsatz geladen wurde. Der Rückgabewert gibt an, ob die Eingabe gültig war. Für gültige Eingaben enthält das Ergebnis je verletzter Regel die Regel-ID und beide Options-IDs. Die Anbindung in S2-07 bildet das Ergebnis auf die vereinbarten HTTP-Antworten ab.
+
 # 6. Umsetzung und Prüfung
 
 Die Umsetzung folgt dem dokumentierten Sprint- und Git-Ablauf: kleine Aufgaben, Feature-Branches, Build und Tests, Pull Request und Prüfung durch mindestens eine andere Person vor dem Merge.
